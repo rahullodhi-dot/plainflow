@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/*
+  Design tokens taken from the Plainflow prototype.
+  Every value here becomes a Tailwind utility, for example
+  --color-brand gives bg-brand, text-brand and border-brand.
+*/
+@theme {
+  /* Brand red, used for primary actions and accents */
+  --color-brand: #8b000d;
+  --color-brand-hover: #ae1015;
+
+  /* Blue family, used for eyebrows, dividers and soft backgrounds */
+  --color-sky-soft: #a9cbea;
+  --color-sky: #4e9fd8;
+  --color-sky-deep: #2b6ca3;
+
+  /* Neutrals, from darkest to lightest */
+  --color-ink: #0a0a0b;
+  --color-ink-soft: #1c1c1f;
+  --color-body: #3f3f46;
+  --color-muted: #6b6b74;
+  --color-line: #e4e4e7;
+  --color-line-strong: #cfcfd4;
+  --color-surface: #f5f5f6;
+  --color-surface-strong: #ededef;
+  --color-panel: #f8f8f9;
+
+  /* Status colours, used on the product dashboard mockups */
+  --color-success: #17794d;
+  --color-warning: #f2b544;
+  --color-warning-text: #9a6a00;
+
+  /* Fonts are loaded with next/font in layout.tsx and exposed as CSS variables */
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-poppins), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* The prototype uses this one easing curve for almost every transition */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Entry animation for the mobile menu panel */
+  --animate-menu-in: menu-in 0.35s var(--ease-out-expo) both;
+
+  /* Hero entrance: the heading line rises out of a mask, other text fades up */
+  --animate-line-rise: line-rise 0.95s var(--ease-out-expo) both;
+  --animate-fade-up: fade-up 0.8s var(--ease-out-expo) both;
+
+  @keyframes line-rise {
+    from {
+      transform: translateY(108%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(0.875rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  /*
+    Desktop hero scale. Keeps header, hero text, laptop and proof strip in the first screen.
+    The hero is designed 828px tall below the 72px header, at 1440px wide. On a shorter screen
+    it shrinks by K, the same formula the prototype uses:
+
+      visible design height = screen height * 1440 / screen width
+      K = (visible design height - 72 header - 6 spare) / 828, kept between 0.55 and 1
+
+    tan(atan2(100vh, 100vw)) is the screen height divided by the width as a plain number,
+    which lets CSS do this without any JavaScript. Browsers without that maths keep K = 1.
+  */
+  :root {
+    --hero-fit: 1;
+  }
+
+  @media (min-width: 64rem) {
+    @supports (scale: tan(atan2(1px, 1px))) {
+      :root {
+        --hero-fit: clamp(0.55, (tan(atan2(100vh, 100vw)) * 1440 - 78) / 828, 1);
+      }
+    }
+  }
+
+  /*
+    The prototype designs desktop at 1440px wide and scales the whole page with the
+    screen width (zoom = screen width / 1440). We get the same result by scaling the
+    root font size: 1rem is 16px at 1440px and grows or shrinks in proportion.
+    Every size in the components is in rem, so text, spacing and the logo all follow.
+    Below 1024px the mobile and tablet layouts use normal fixed sizes, as in the prototype.
+  */
+  @media (min-width: 64rem) {
+    html {
+      font-size: calc(100vw * 16 / 1440);
+    }
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+
+  /* One consistent keyboard focus ring across the whole site */
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline-2 outline-offset-3 outline-ink;
+  }
+}
+
+/* Visitors who ask for reduced motion get no transitions or animations at all */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    /* Without this, delayed entrance animations would keep text hidden for the delay */
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

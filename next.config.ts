@@ -1,0 +1,71 @@
+import type { NextConfig } from "next";
+
+const isDev = process.env.NODE_ENV === "development";
+
+/*
+  Content Security Policy: tells the browser which sources it may load code and assets from.
+  Everything is served from our own domain (fonts are self-hosted by next/font), so the
+  policy only allows 'self'.
+
+  'unsafe-inline' for scripts is required by Next.js for its own hydration scripts when pages
+  are statically rendered. The stricter nonce-based setup forces every page to render on each
+  request, which a static marketing site does not need. See the Next.js CSP guide in
+  node_modules/next/dist/docs/01-app/02-guides/content-security-policy.md.
+  'unsafe-eval' is only added in development, where React needs it for debugging.
+
+  When adding analytics, a video host, a form service or any third-party script,
+  add its domain to the matching directive here, or the browser will block it.
+*/
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' blob: data:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "media-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
+/* Security headers sent with every response */
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
+  /*
+    Only ever load this site over HTTPS, for two years. includeSubDomains and preload are left
+    out on purpose: they would also force HTTPS on every other subdomain of the final domain.
+    Add them once all subdomains are confirmed to support HTTPS.
+  */
+  { key: "Strict-Transport-Security", value: "max-age=63072000" },
+  // Stop browsers guessing file types, which can turn an upload into a script
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  // Do not allow the site inside frames on other domains (clickjacking); older browsers read this one
+  { key: "X-Frame-Options", value: "DENY" },
+  // Send only the domain, not the full URL, when linking to other sites
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  // Turn off device features the site never uses
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+];
+
+const nextConfig: NextConfig = {
+  cacheComponents: true,
+  partialPrefetching: true,
+  // Do not advertise the framework in an X-Powered-By header
+  poweredByHeader: false,
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+  async headers() {
+    return [{ source: "/(.*)", headers: securityHeaders }];
+  },
+};
+
+export default nextConfig;
