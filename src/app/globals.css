@@ -55,6 +55,7 @@
 
   /* Section content rising into view the first time it scrolls on screen */
   --animate-reveal: reveal 0.8s var(--ease-out-expo) both;
+  --animate-page-enter: pageEnter 0.35s var(--ease-out-expo) both;
 
   /*
     How it works panel. Every scene element uses these with its own animation-delay.
@@ -99,6 +100,17 @@
     }
   }
 
+
+  @keyframes pageEnter {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 
   @keyframes reveal {
     from {

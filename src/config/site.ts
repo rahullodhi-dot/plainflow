@@ -15,6 +15,7 @@ export const siteConfig = {
     width: 908,
     height: 173,
   },
-  // Book a demo has its own route for now. It can later open as a modal from the same link.
+  calendlyUrl: "https://calendly.com/plainflow-intro/30min",
+  // Book a demo links point to /book-a-demo, which redirects directly to Calendly
   bookDemoHref: "/book-a-demo",
 } as const;

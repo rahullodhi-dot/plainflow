@@ -34,7 +34,7 @@ function getSharedObserver() {
         });
       },
       {
-        rootMargin: "60px 0px",
+        rootMargin: "80px 0px",
       },
     );
   }
@@ -43,8 +43,9 @@ function getSharedObserver() {
 
 /**
  * Fades and lifts its content into place the first time it scrolls on screen.
- * Uses a single shared IntersectionObserver across all components to eliminate
- * main-thread overhead and avoid repeated style recalculations.
+ * Optimized to eliminate Flash of Invisible Content (FOIC):
+ * - If already in or near the viewport on mount, it reveals immediately without observer delay.
+ * - Below-the-fold content observes and animates smoothly as the visitor scrolls down.
  */
 export function Reveal({
   children,
@@ -53,17 +54,25 @@ export function Reveal({
   immediate = false,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(
-    () => immediate || (typeof window !== "undefined" && !("IntersectionObserver" in window)),
-  );
+  const [isVisible, setIsVisible] = useState(() => immediate);
 
   useEffect(() => {
-    if (immediate) return;
+    if (immediate || isVisible) return;
     const element = ref.current;
     if (!element) return;
 
     const observer = getSharedObserver();
-    if (!observer) return;
+    if (!observer) {
+      requestAnimationFrame(() => setIsVisible(true));
+      return;
+    }
+
+    // Check if element is already intersecting on mount
+    const rect = element.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 100) {
+      requestAnimationFrame(() => setIsVisible(true));
+      return;
+    }
 
     observerCallbacks.set(element, () => setIsVisible(true));
     observer.observe(element);
@@ -72,7 +81,7 @@ export function Reveal({
       observerCallbacks.delete(element);
       observer.unobserve(element);
     };
-  }, [immediate]);
+  }, [immediate, isVisible]);
 
   return (
     <div

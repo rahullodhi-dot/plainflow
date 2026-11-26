@@ -69,6 +69,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/book-a-demo",
+        destination: "https://calendly.com/plainflow-intro/30min",
+        permanent: false,
+      },
+      {
+        source: "/book",
+        destination: "https://calendly.com/plainflow-intro/30min",
+        permanent: false,
+      },
+      {
         source: "/solution",
         destination: "/product-and-solutions",
         permanent: true,

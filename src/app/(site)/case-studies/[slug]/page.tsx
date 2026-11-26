@@ -15,6 +15,8 @@ interface CaseStudyPageProps {
   }>;
 }
 
+export const instant = false;
+
 export function generateStaticParams() {
   return caseStudiesContent.studies.map((study) => ({
     slug: study.slug,

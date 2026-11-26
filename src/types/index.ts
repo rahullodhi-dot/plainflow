@@ -451,6 +451,208 @@ export interface CfoGuidesPageContent {
   };
 }
 
+// -----------------------------------------------------------------------------
+// Blog
+// -----------------------------------------------------------------------------
+
+export interface BlogAuthor {
+  name: string;
+  role: string;
+  avatar: string;
+  initials?: string;
+}
+
+export interface BlogArticleItem {
+  slug: string;
+  title: string;
+  description: string;
+  category: string;
+  date: string;
+  isoDate: string;
+  readTime: string;
+  image: string;
+  author: BlogAuthor;
+  featured?: boolean;
+  artType?: "Grid" | "Bars" | "Spark" | "Fx" | "Flow" | "Ring" | "Check";
+  tone?: "dark" | "light";
+  detail?: BlogArticleDetail;
+}
+
+export interface BlogFeaturedArticle {
+  slug: string;
+  badge: string;
+  category: string;
+  date: string;
+  isoDate: string;
+  readTime: string;
+  title: string;
+  description: string;
+  author: BlogAuthor;
+  plannedMultiple: string;
+  actualMultiple: string;
+  tagline: {
+    lead: string;
+    highlight: string;
+  };
+  detail?: BlogArticleDetail;
+}
+
+export interface BlogArticleFaq {
+  question: string;
+  answer: string;
+}
+
+export interface BlogArticleSource {
+  source: string;
+  date: string;
+}
+
+export interface BlogArticleSection {
+  id: string;
+  num: string;
+  title: string;
+  summary?: string;
+  paragraphs: string[];
+}
+
+export interface BlogArticleDetail {
+  shortAnswer: {
+    question: string;
+    answer: string;
+  };
+  keyTakeaways: string[];
+  leadParagraphs: string[];
+  sections: BlogArticleSection[];
+  faqs: BlogArticleFaq[];
+  sources: BlogArticleSource[];
+  sourcesCheckedDate: string;
+  tags: string[];
+  authorBio: {
+    name: string;
+    role: string;
+    avatar: string;
+    bio: string;
+    publishedDate: string;
+    updatedDate: string;
+  };
+}
+
+// -----------------------------------------------------------------------------
+// About
+// -----------------------------------------------------------------------------
+
+export interface AboutStat {
+  value: string;
+  label: string;
+}
+
+export interface AboutPrinciple {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface AboutTeamMember {
+  name: string;
+  role: string;
+  bio: string;
+  avatar: string;
+  initials?: string;
+}
+
+export interface AboutPageContent {
+  metadata: {
+    title: string;
+    description: string;
+  };
+  hero: {
+    eyebrow: string;
+    title: {
+      lead: string;
+      highlight: string;
+    };
+    description: string;
+    stats: AboutStat[];
+  };
+  story: {
+    eyebrow: string;
+    title: string;
+    paragraphs: string[];
+    founderQuote: string;
+    founder: {
+      name: string;
+      role: string;
+      avatar: string;
+    };
+  };
+  principles: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: AboutPrinciple[];
+  };
+  team: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    members: AboutTeamMember[];
+  };
+  cta: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    buttonLabel: string;
+    buttonHref: string;
+  };
+}
+
+
+export interface BlogPageContent {
+  metadata: {
+    title: string;
+    description: string;
+  };
+  hero: {
+    eyebrow: string;
+    title: {
+      lead: string;
+      highlight: string;
+    };
+    description: string;
+    badge: string;
+    articlesCount: number;
+    topicsCount: number;
+    mostReadTitle: string;
+  };
+  featured: BlogFeaturedArticle;
+  categories: string[];
+  articles: BlogArticleItem[];
+  guideBand: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    pagesCount: number;
+    coverImage: string;
+    primaryCta: {
+      label: string;
+      href: string;
+    };
+    secondaryCta: {
+      label: string;
+      href: string;
+    };
+  };
+  newsletter: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    privacyNote: string;
+    buttonLabel: string;
+    successMessage: string;
+  };
+}
+
+
 
 /** A key metric in a case study. */
 export interface CaseStudyMetric {
@@ -691,10 +893,4 @@ export interface CfoGuidesPageContent {
     items: FaqItem[];
   };
 }
-
-
-
-
-
-
 
