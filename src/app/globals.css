@@ -392,6 +392,19 @@
   }
 }
 
+/*
+  Utility toggled by IntersectionObserver to pause CSS keyframe animations
+  while a section is fully off-screen. Avoids continuous compositing work
+  for content the visitor cannot see (e.g. the case-studies hero loop while
+  the user has scrolled down to read articles).
+*/
+.animations-paused,
+.animations-paused *,
+.animations-paused *::before,
+.animations-paused *::after {
+  animation-play-state: paused !important;
+}
+
 /* Visitors who ask for reduced motion get no transitions or animations at all */
 @media (prefers-reduced-motion: reduce) {
   *,

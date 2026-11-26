@@ -459,6 +459,24 @@ export interface CaseStudyMetric {
 }
 
 /** A single case study deep-dive item on the Case Studies page. */
+export interface CaseStudyStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface CaseStudyDetail {
+  challengeParagraphs: string[];
+  steps: CaseStudyStep[];
+  outcomeStatement: string;
+  before: string[];
+  after: string[];
+  videoTitle: string;
+  videoPoster: string;
+  videoSrc?: string;
+  customerTag: string;
+}
+
 export interface CaseStudyItem {
   id: string;
   number: string;
@@ -479,6 +497,7 @@ export interface CaseStudyItem {
     label: string;
   };
   metrics: CaseStudyMetric[];
+  detail?: CaseStudyDetail;
 }
 
 /** A customer video item in the voices section. */

@@ -111,6 +111,47 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         { label: "Countries", value: "8" },
         { label: "Close", value: "Weeks → days" },
       ],
+      detail: {
+        customerTag: "MD",
+        challengeParagraphs: [
+          "A global medical device company was preparing for an IPO with 36 legal entities across 8 countries. Every division ran its own ledger, its own calendar and, often, its own spreadsheets.",
+          "Management reporting was assembled by hand, division by division. Every country closed at its own pace, so group numbers arrived weeks after month end and needed another round of checks before anyone would sign off on them.",
+        ],
+        steps: [
+          {
+            number: "01",
+            title: "Connect every entity",
+            description:
+              "Plainflow connected the ledgers of all 36 entities across 8 countries, without replacing a single system.",
+          },
+          {
+            number: "02",
+            title: "Consolidate in one flow",
+            description:
+              "One chart-of-accounts mapping, currency translation and intercompany eliminations, run in a single consolidation flow.",
+          },
+          {
+            number: "03",
+            title: "Report from one source",
+            description:
+              "Management reporting built from one trusted view, ready for the scrutiny that comes with an IPO.",
+          },
+        ],
+        outcomeStatement:
+          "The close now runs in days instead of weeks, and management reporting is consistent across every division and country.",
+        before: [
+          "Close took weeks after month end",
+          "Reporting assembled division by division",
+          "Group numbers needed rechecking before sign-off",
+        ],
+        after: [
+          "Close runs in days",
+          "One consolidation flow for all 36 entities",
+          "Consistent reporting across 8 countries",
+        ],
+        videoTitle: "How a medical device company runs one close across 36 entities",
+        videoPoster: "/images/case-studies/video-medical.jpg",
+      },
     },
     {
       id: "s2",
@@ -138,6 +179,47 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         { label: "Focus", value: "Data ingestion" },
         { label: "Outcome", value: "Consistency" },
       ],
+      detail: {
+        customerTag: "SL",
+        challengeParagraphs: [
+          "A student lending platform pulled loan data from many source systems. Each one described the same loan a little differently: different fields, different timings, different definitions.",
+          "Finance spent its time reconciling inputs instead of analysing the business, and every report started with the same question: which number is right?",
+        ],
+        steps: [
+          {
+            number: "01",
+            title: "Map every source",
+            description:
+              "Plainflow connected the systems feeding loan data and mapped every field to one shared model.",
+          },
+          {
+            number: "02",
+            title: "One data standard",
+            description:
+              "A single definition for each loan, applied consistently before anything reaches the ledger.",
+          },
+          {
+            number: "03",
+            title: "Report with confidence",
+            description:
+              "Reports built on clean, consistent data, so the conversation moves from reconciling to deciding.",
+          },
+        ],
+        outcomeStatement:
+          "Data ingestion is consistent, so the same loan means the same thing everywhere it is reported.",
+        before: [
+          "Every source described loans differently",
+          "Time spent reconciling inputs",
+          "Reports started with “which number is right?”",
+        ],
+        after: [
+          "One consistent data layer",
+          "Clean inputs before the ledger",
+          "Time spent on analysis, not clean-up",
+        ],
+        videoTitle: "How a student lending platform brought clarity to data ingestion",
+        videoPoster: "/images/case-studies/video-lending.jpg",
+      },
     },
     {
       id: "s3",
@@ -165,6 +247,47 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         { label: "Focus", value: "Fraud" },
         { label: "Outcome", value: "Real-time alerts" },
       ],
+      detail: {
+        customerTag: "IP",
+        challengeParagraphs: [
+          "An international payments company processes activity across many markets, around the clock.",
+          "Fraud was spreading faster than periodic reviews could catch it. By the time a pattern showed up in a report, the losses had already happened.",
+        ],
+        steps: [
+          {
+            number: "01",
+            title: "Watch every stream",
+            description:
+              "Plainflow monitors transaction activity continuously across every market the company operates in.",
+          },
+          {
+            number: "02",
+            title: "Flag anomalies as they appear",
+            description:
+              "Unusual patterns are detected and surfaced as real-time alerts, not end-of-period findings.",
+          },
+          {
+            number: "03",
+            title: "Act immediately",
+            description:
+              "Finance and risk teams see the same alert at the same moment and can respond straight away.",
+          },
+        ],
+        outcomeStatement:
+          "Fraud is caught as it happens, with real-time alerts replacing after-the-fact reviews.",
+        before: [
+          "Fraud found in periodic reviews",
+          "Patterns visible only after losses",
+          "Finance and risk working from different views",
+        ],
+        after: [
+          "Real-time alerts",
+          "Anomalies flagged as they appear",
+          "One shared view for finance and risk",
+        ],
+        videoTitle: "How an international payments company curbs fraud in real time",
+        videoPoster: "/images/case-studies/video-payments.jpg",
+      },
     },
   ],
   voices: {

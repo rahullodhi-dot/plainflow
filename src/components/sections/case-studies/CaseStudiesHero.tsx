@@ -1,8 +1,12 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Play } from "lucide-react";
 
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
+import { siteConfig } from "@/config/site";
 import type { CaseStudiesPageContent } from "@/types";
 
 interface CaseStudiesHeroProps {
@@ -15,9 +19,33 @@ interface CaseStudiesHeroProps {
  * Features a high-contrast dark atmosphere with glowing radial ambience,
  * proof metrics counter, and the signature 12-second choreographed
  * multi-entity consolidation animation matching CaseStudies.dc.html.
+ *
+ * Performance: the animation stage CSS keyframes are paused via
+ * `animation-play-state: paused` while the section is off-screen,
+ * eliminating compositing work for visitors who navigate away or
+ * arrive via a deep link.
  */
 export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
   const { eyebrow, title, description, metrics, stage } = hero;
+
+  // The animation stage element — CSS animations are paused while invisible
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // "paused" class sets animation-play-state: paused on all descendants
+        el.classList.toggle("animations-paused", !entry.isIntersecting);
+      },
+      { rootMargin: "200px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section className="relative overflow-hidden contain-paint bg-ink pt-14 pb-20 text-white sm:pt-16 sm:pb-24 lg:pt-[4.5rem] lg:pb-[5.5rem]">
@@ -67,7 +95,7 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
                   <span aria-hidden="true" className="text-xs">▶</span>
                 </Link>
                 <Link
-                  href="#book"
+                  href={siteConfig.bookDemoHref}
                   className="inline-flex h-11 items-center rounded-full border border-white/20 bg-white/5 px-5 font-sans text-sm font-semibold text-white backdrop-blur-sm transition-all hover:border-white/40 hover:bg-white/10"
                 >
                   Book a demo
@@ -103,7 +131,14 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
           <Reveal immediate delay={100}>
             <div className="relative mx-auto flex h-[32.5rem] w-full max-w-[40rem] items-center justify-center">
               {/* Responsive container scaling for mobile/tablet screens */}
-              <div className="relative h-[32.5rem] w-[40rem] scale-[0.68] xs:scale-[0.8] sm:scale-[0.92] md:scale-100 origin-center select-none">
+              {/*
+                animations-paused: utility class added/removed by the IntersectionObserver above.
+                When present, every CSS animation inside is paused via globals.css rule.
+              */}
+              <div
+                ref={stageRef}
+                className="relative h-[32.5rem] w-[40rem] scale-[0.68] xs:scale-[0.8] sm:scale-[0.92] md:scale-100 origin-center select-none"
+              >
                 {/* Radial ambient glow behind stage */}
                 <div
                   aria-hidden="true"
