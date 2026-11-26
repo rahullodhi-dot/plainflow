@@ -23,7 +23,7 @@ export function Hero() {
     <section
       aria-labelledby="hero-title"
       className={
-        "relative overflow-hidden px-5 pt-9 pb-2 text-center sm:px-10 sm:pt-14 " +
+        "relative overflow-hidden px-5 pt-9 pb-2 text-center sm:px-10 sm:pt-14 lg:overflow-visible " +
         // Desktop height is the 828px design scaled by --hero-fit, so the page below follows directly
         "lg:h-[calc(51.75rem*var(--hero-fit))] lg:px-20 lg:pt-0 lg:pb-0"
       }

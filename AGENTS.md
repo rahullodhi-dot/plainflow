@@ -26,6 +26,8 @@ before changing anything. Follow the existing patterns; do not invent new ones.
 ```
 src/
   app/                    Routes. One folder per page, each with its own metadata
+    page.tsx              Homepage. Renders its own header (see "Homepage scroll zoom")
+    (site)/               Every other page. (site)/layout.tsx adds the normal sticky header
   components/
     ui/                   Small generic pieces: ButtonLink, Eyebrow
     layout/               Header, Navigation, MobileMenu, Logo (Footer goes here too)
@@ -79,6 +81,27 @@ other items. Limits that exist because of the design:
 - `heroDashboard.sidebar`: up to 6 short labels fit on the laptop screen.
 - `heroProof` (strip under the hero): keep 2 stats and 2 claims. The strip is one
   fixed-height row on desktop and must stay inside the first screen.
+
+### How it works section (`howItWorksContent` in `src/data/home.ts`)
+- `steps`: exactly 3 (Connect, Consolidate, Report). Each has a title, description and caption.
+- `connect.sources` comes from `heroSources`, so it always has 4 items. Change sources in `heroSources`.
+- `consolidate.entities`: keep 6. The table is sized for six rows. The consolidated total is
+  the sum of the balances, so it updates by itself.
+- `consolidate.statuses`: exactly 4, in order; the last one is the finished state.
+- `report.financials`: only revenue, cost of sales and operating expenses are stored. Gross
+  profit, expenses and net profit are calculated, so never add them as separate numbers.
+- `report.chart`: 8 bar heights between 0 and 1. The last bar is highlighted. Mobile shows the last 5.
+- Animation timings live in the scene components (`how-it-works/scenes/`), not in the data.
+
+### Homepage scroll zoom (desktop only)
+On desktop the hero zooms into the laptop screen and settles onto the How it works panel as
+the visitor scrolls (`components/sections/home/scroll-zoom/`). Rules that keep it working:
+- The homepage header is part of the hero on desktop (`<Header variant="overlay" />`) and zooms
+  away with it, as in the prototype. New pages go in `app/(site)/` and get the sticky header.
+- Keep `data-zoom-source` on the laptop screen (`LaptopFrame.tsx`) and `data-zoom-target` on the
+  How it works panel (`StagePanel.tsx`). The zoom measures both to know where to start and land.
+- New homepage sections go after `<HomeScrollStage />` in `app/page.tsx`, never inside it.
+- The timeline (when each phase happens) is in `zoomMath.ts`; it contains no content.
 
 ### Desktop hero must fit the first screen
 The header, hero text, laptop and proof strip are designed to fit in one screen on desktop.

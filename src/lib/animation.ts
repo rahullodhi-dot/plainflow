@@ -25,6 +25,22 @@ export function smootherStep(value: number): number {
   return x * x * x * (x * (x * 6 - 15) + 10);
 }
 
+/**
+ * A slow organic wiggle for animated lines: two sine waves with different speeds.
+ * `f` is the position along the line (0 to 1); the wiggle fades to zero at both ends so
+ * lines stay pinned to what they connect. `seed` gives each line its own shape.
+ */
+export function organicWobble(f: number, seed: number, scale: number, time: number): number {
+  const amplitude = 16 + ((seed * 37) % 11) * 3.4;
+  const freqA = 1.0 + ((seed * 13) % 7) * 0.2;
+  const freqB = 2.1 + ((seed * 5) % 4) * 0.45;
+  const speed = 0.32 + ((seed * 3) % 5) * 0.05;
+  const wave =
+    Math.sin(2 * Math.PI * freqA * f + seed * 1.7 + time * speed) +
+    0.45 * Math.sin(2 * Math.PI * freqB * f + seed * 0.9 - time * speed * 1.25);
+  return ((scale * amplitude * wave) / 1.45) * Math.pow(Math.sin(Math.PI * f), 0.85);
+}
+
 /** Converts design pixels to rem, so values scale with the page like Tailwind classes do. */
 export function rem(px: number): string {
   return `${(px / 16).toFixed(4)}rem`;

@@ -1,0 +1,118 @@
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Reveal } from "@/components/ui/Reveal";
+import type { CfoGuidesPageContent } from "@/types";
+
+interface CfoGuidesHeroProps {
+  hero: CfoGuidesPageContent["hero"];
+}
+
+/**
+ * CFO Guides page hero section.
+ *
+ * Sourced directly from CFOGuides.dc.html:
+ * Features a clean editorial white atmosphere with subtle dotted grid,
+ * flowing multi-entity wave curves, headline, and quick stats badge box.
+ */
+export function CfoGuidesHero({ hero }: CfoGuidesHeroProps) {
+  const { eyebrow, title, description, stats } = hero;
+
+  return (
+    <section className="relative overflow-hidden bg-white pt-20 pb-16 sm:pt-24 sm:pb-20 lg:pt-[5.25rem] lg:pb-16">
+      {/* Ambient dotted texture */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 [background-image:radial-gradient(rgba(78,159,216,0.22)_1px,transparent_1.2px)] [background-size:1.625rem_1.625rem] [mask-image:radial-gradient(60%_80%_at_85%_30%,#000,transparent_70%)]"
+      />
+
+      {/* Decorative Wave Curves SVG */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 420"
+        fill="none"
+        className="pointer-events-none absolute top-0 left-0 h-[26.25rem] w-full [mask-image:linear-gradient(90deg,#000_88%,transparent)]"
+      >
+        <defs>
+          <linearGradient
+            id="cgw"
+            x1="700"
+            y1="0"
+            x2="1440"
+            y2="0"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0" stopColor="#A9CBEA" stopOpacity="0" />
+            <stop offset="0.45" stopColor="#4E9FD8" stopOpacity="0.4" />
+            <stop offset="1" stopColor="#8B000D" stopOpacity="0.5" />
+          </linearGradient>
+        </defs>
+        <g stroke="url(#cgw)" strokeWidth="0.9" strokeDasharray="1.2 4.2" strokeLinecap="round">
+          <path d="M1460 -20 C 1180 -40, 1000 184, 760 211.0" />
+          <path d="M1460 2 C 1180 -16, 1000 187, 760 211.3" />
+          <path d="M1460 24 C 1180 8, 1000 190, 760 211.6" />
+          <path d="M1460 46 C 1180 31, 1000 193, 760 211.9" />
+          <path d="M1460 68 C 1180 55, 1000 195, 760 212.1" />
+          <path d="M1460 90 C 1180 79, 1000 198, 760 212.4" />
+          <path d="M1460 111 C 1180 103, 1000 201, 760 212.7" />
+          <path d="M1460 133 C 1180 127, 1000 204, 760 213.0" />
+          <path d="M1460 155 C 1180 150, 1000 207, 760 213.3" />
+          <path d="M1460 177 C 1180 174, 1000 210, 760 213.6" />
+          <path d="M1460 199 C 1180 198, 1000 213, 760 213.9" />
+          <path d="M1460 221 C 1180 222, 1000 215, 760 214.1" />
+          <path d="M1460 243 C 1180 246, 1000 218, 760 214.4" />
+        </g>
+      </svg>
+
+      <div className="relative z-10 mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-20">
+        <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-20">
+          {/* Left Column: Heading & Description */}
+          <Reveal immediate>
+            <div>
+              <Eyebrow dashes="start">{eyebrow}</Eyebrow>
+
+              <h1 className="mt-5 font-display text-4xl font-semibold tracking-[-0.02em] text-ink sm:text-5xl lg:text-[4rem] lg:leading-[1.12]">
+                {title.lead}
+                <br />
+                <span className="text-brand">{title.highlight}</span>
+              </h1>
+
+              <p className="mt-6 max-w-[37.5rem] font-sans text-base leading-relaxed text-[#3F3F46] sm:text-lg">
+                {description}
+              </p>
+            </div>
+          </Reveal>
+
+          {/* Right Column: Stats Box */}
+          <Reveal delay={150}>
+            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[1.25rem] bg-[#E4E4E7] shadow-[0_0_0_1px_#E4E4E7]">
+              <div className="bg-white p-5 sm:p-6">
+                <p className="font-mono text-3xl font-medium tracking-tight text-ink sm:text-[2.125rem]">
+                  {stats.guidesCount}
+                </p>
+                <p className="mt-2 font-sans text-sm text-[#6B6B74]">
+                  {stats.guidesLabel}
+                </p>
+              </div>
+
+              <div className="bg-white p-5 sm:p-6">
+                <p className="font-mono text-3xl font-medium tracking-tight text-ink sm:text-[2.125rem]">
+                  {stats.topicsCount}
+                </p>
+                <p className="mt-2 font-sans text-sm text-[#6B6B74]">
+                  {stats.topicsLabel}
+                </p>
+              </div>
+
+              <div className="col-span-2 flex items-center gap-3 bg-[#FBFBFC] px-5 py-4 text-xs font-semibold text-ink sm:px-6">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 rounded-full bg-brand"
+                />
+                <span>{stats.updatedBadge}</span>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -66,6 +66,30 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
+  async redirects() {
+    return [
+      {
+        source: "/solution",
+        destination: "/product-and-solutions",
+        permanent: true,
+      },
+      {
+        source: "/product-and-solution",
+        destination: "/product-and-solutions",
+        permanent: true,
+      },
+      {
+        source: "/case-study",
+        destination: "/case-studies",
+        permanent: true,
+      },
+      {
+        source: "/cases",
+        destination: "/case-studies",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

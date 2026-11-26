@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from "react"
 
 import { clamp01, easeInOutCubic } from "@/lib/animation";
 
+import { heroScrollProgress } from "./scrollProgress";
+
 /** One snapshot of the hero animation. */
 export interface HeroFrame {
   /** Seconds since the hero appeared. Drives entrances and the wobbling lines. */
@@ -95,10 +97,14 @@ export function useHeroTimeline({ sourceCount, progress, containerRef, onFrame }
       current.time = (now - startedAt) / 1000;
 
       const scrollProgress = externalProgress.current;
+      // Automatic playback, pushed further along if the visitor scrolls into the zoom early
       current.progress =
         scrollProgress !== undefined && scrollProgress >= 0
           ? clamp01(scrollProgress / 100)
-          : easeInOutCubic((current.time - AUTO_PLAY_DELAY) / AUTO_PLAY_DURATION);
+          : Math.max(
+              easeInOutCubic((current.time - AUTO_PLAY_DELAY) / AUTO_PLAY_DURATION),
+              heroScrollProgress.current,
+            );
 
       // Ease each hover level towards its target, in place
       let isHoverFading = false;

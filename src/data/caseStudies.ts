@@ -1,0 +1,300 @@
+import type { CaseStudiesPageContent } from "@/types";
+
+/**
+ * Case studies page copy and structure.
+ * Sourced directly from CaseStudies.dc.html in the design prototype.
+ *
+ * Content is kept strictly separate from UI components per AGENTS.md.
+ */
+export const caseStudiesContent: CaseStudiesPageContent = {
+  metadata: {
+    title: "Case Studies | Plainflow",
+    description:
+      "What happens when enterprise finance teams run Plainflow in production: faster closes, automated exceptions, full auditability.",
+  },
+  hero: {
+    eyebrow: "Case studies · In production",
+    title: {
+      lead: "Proof, not promises.",
+      highlight: "Real closes, untangled.",
+    },
+    description:
+      "What happens when enterprise finance teams run Plainflow in production: faster closes, automated exceptions, full auditability.",
+    metrics: [
+      {
+        value: "36",
+        label: "Entities consolidated",
+      },
+      {
+        value: "8",
+        label: "Countries",
+      },
+      {
+        value: "Weeks → days",
+        label: "Time to close",
+      },
+    ],
+    stage: {
+      command: "Consolidate Q3 across 36 entities",
+      systems: [
+        { name: "SAP", country: "DE", x0: "25.4375rem", y0: "-14.75rem", x1: "0rem", y1: "-8.4375rem", delay: "0.0s" },
+        { name: "NetSuite", country: "US", x0: "32.125rem", y0: "-3.5rem", x1: "7rem", y1: "-7.3125rem", delay: "0.12s" },
+        { name: "Excel", country: "UK", x0: "30.25rem", y0: "8.75rem", x1: "12.1875rem", y1: "-4.25rem", delay: "0.24s" },
+        { name: "Oracle", country: "SG", x0: "20.1875rem", y0: "18.625rem", x1: "14.0625rem", y1: "0rem", delay: "0.36s" },
+        { name: "Xero", country: "AU", x0: "4.75rem", y0: "23.5rem", x1: "12.1875rem", y1: "4.1875rem", delay: "0.05s" },
+        { name: "QuickBooks", country: "CA", x0: "-11.9375rem", y0: "22.0625rem", x1: "7rem", y1: "7.3125rem", delay: "0.17s" },
+        { name: "Sage", country: "FR", x0: "-25.4375rem", y0: "14.75rem", x1: "0rem", y1: "8.4375rem", delay: "0.29s" },
+        { name: "Tally", country: "IN", x0: "-32.125rem", y0: "3.5rem", x1: "-7rem", y1: "7.3125rem", delay: "0.41s" },
+        { name: "Dynamics", country: "AE", x0: "-30.25rem", y0: "-8.75rem", x1: "-12.1875rem", y1: "4.25rem", delay: "0.1s" },
+        { name: "Excel", country: "JP", x0: "-20.1875rem", y0: "-18.625rem", x1: "-14.0625rem", y1: "0rem", delay: "0.22s" },
+        { name: "SAP", country: "BR", x0: "-4.75rem", y0: "-23.5rem", x1: "-12.1875rem", y1: "-4.25rem", delay: "0.34s" },
+        { name: "NetSuite", country: "MX", x0: "11.9375rem", y0: "-22.0625rem", x1: "-7.0625rem", y1: "-7.3125rem", delay: "0.46s" },
+      ],
+      plCard: {
+        title: "Consolidated P&L · Q3",
+        entitiesLabel: "36 entities",
+        rows: [
+          { label: "Revenue", value: "$482.6M", percent: 100, delay: "0.0s" },
+          { label: "Gross margin", value: "61.4%", percent: 61, delay: "0.1s" },
+          { label: "Operating expenses", value: "$171.2M", percent: 36, delay: "0.2s" },
+          { label: "EBITDA", value: "$124.9M", percent: 26, delay: "0.3s" },
+        ],
+        footer: {
+          label: "Close completed in",
+          value: "4 days",
+        },
+      },
+      chips: [
+        "Intercompany eliminated",
+        "FX translated",
+        "Board pack ready",
+      ],
+      videoCtaLabel: "Customer videos",
+      videoImages: [
+        "/images/case-studies/ct-1.jpg",
+        "/images/case-studies/ct-2.jpg",
+        "/images/case-studies/ct-3.jpg",
+        "/images/case-studies/ct-4.jpg",
+      ],
+    },
+  },
+  filterCategories: [
+    { id: "all", label: "All industries (3)" },
+    { id: "healthcare", label: "Healthcare (1)" },
+    { id: "fintech", label: "Fintech & Lending (1)" },
+    { id: "payments", label: "Payments (1)" },
+  ],
+  studies: [
+    {
+      id: "s1",
+      number: "01",
+      slug: "medical-device",
+      industry: "Healthcare · IPO",
+      company: "Medical device company",
+      heading: "One close across 36 entities and 8 countries.",
+      lead: "A global medical device company needed management reporting that held together across divisions, currencies and countries, without waiting weeks for the numbers.",
+      challenge:
+        "Reporting was assembled division by division. Every country closed at its own pace, so group numbers arrived late and were hard to trust going into an IPO.",
+      whatPlainflowDid:
+        "Plainflow brought every entity into one consolidation flow. Management reporting is now consistent across divisions and countries, and the close runs in days instead of weeks.",
+      quote: {
+        text: "Plainflow streamlined management reporting across divisions and countries.",
+        role: "Finance leader, medical device company",
+      },
+      image: "/images/case-studies/medical-device.jpg",
+      badge: {
+        value: "36",
+        label: "entities",
+      },
+      metrics: [
+        { label: "Entities", value: "36" },
+        { label: "Countries", value: "8" },
+        { label: "Close", value: "Weeks → days" },
+      ],
+    },
+    {
+      id: "s2",
+      number: "02",
+      slug: "student-lending",
+      industry: "Fintech · Lending",
+      company: "Student lending platform",
+      heading: "Clarity from messy data ingestion.",
+      lead: "A student lending platform pulled data from many systems, and each one described the same loan a little differently.",
+      challenge:
+        "Inconsistent feeds meant finance spent its time reconciling inputs instead of analysing the business.",
+      whatPlainflowDid:
+        "Plainflow put one consistent layer between the source systems and the ledger, so the same loan means the same thing everywhere it is reported.",
+      quote: {
+        text: "Bring clarity to our messy data ingestion systems.",
+        role: "Finance leader, student lending platform",
+      },
+      image: "/images/case-studies/student-lending.jpg",
+      badge: {
+        value: "Clean",
+        label: "data ingestion",
+      },
+      metrics: [
+        { label: "Industry", value: "Fintech" },
+        { label: "Focus", value: "Data ingestion" },
+        { label: "Outcome", value: "Consistency" },
+      ],
+    },
+    {
+      id: "s3",
+      number: "03",
+      slug: "international-payments",
+      industry: "Payments · Risk",
+      company: "International payments company",
+      heading: "Fraud caught as it happens.",
+      lead: "An international payments company needed to see risk as it appeared, across every market it operates in.",
+      challenge:
+        "Fraud was spreading faster than periodic reviews could catch it.",
+      whatPlainflowDid:
+        "Plainflow watches activity continuously and raises alerts in real time, so finance and risk teams can act immediately.",
+      quote: {
+        text: "Rapidly curb rampant fraud.",
+        role: "Finance leader, international payments company",
+      },
+      image: "/images/case-studies/international-payments.jpg",
+      badge: {
+        value: "Live",
+        label: "fraud alerts",
+      },
+      metrics: [
+        { label: "Industry", value: "Payments" },
+        { label: "Focus", value: "Fraud" },
+        { label: "Outcome", value: "Real-time alerts" },
+      ],
+    },
+  ],
+  voices: {
+    eyebrow: "Customer voices",
+    title: "Hear it from the people who run the close.",
+    subtitle:
+      "Finance leaders on what changed when consolidation stopped being a monthly fire drill.",
+    featured: {
+      id: "v-feat",
+      title: "A word from our customers",
+      speaker: "Finance leader",
+      role: "Medical device company",
+      tag: "Featured",
+      poster: "/images/case-studies/featured-video.jpg",
+      videoSrc: "/videos/founder-message.mp4",
+    },
+    videos: [
+      {
+        id: "v1",
+        title: "How a medical device company runs one close across 36 entities",
+        speaker: "Finance leader",
+        role: "Medical device company",
+        tag: "MD",
+        poster: "/images/case-studies/video-medical.jpg",
+      },
+      {
+        id: "v2",
+        title: "How a student lending platform brought clarity to data ingestion",
+        speaker: "Finance leader",
+        role: "Student lending platform",
+        tag: "SL",
+        poster: "/images/case-studies/video-lending.jpg",
+      },
+      {
+        id: "v3",
+        title: "How an international payments company curbs fraud in real time",
+        speaker: "Finance leader",
+        role: "International payments company",
+        tag: "IP",
+        poster: "/images/case-studies/video-payments.jpg",
+      },
+    ],
+  },
+  testimonials: {
+    eyebrow: "In their own words",
+    title: "What finance leaders say.",
+    quotes: [
+      {
+        quote: "Plainflow streamlined management reporting across divisions and countries.",
+        speaker: "Finance leader",
+        role: "Medical device company",
+        tag: "MD",
+      },
+      {
+        quote: "Bring clarity to our messy data ingestion systems.",
+        speaker: "Finance leader",
+        role: "Student lending platform",
+        tag: "SL",
+      },
+      {
+        quote: "Rapidly curb rampant fraud.",
+        speaker: "Finance leader",
+        role: "International payments company",
+        tag: "IP",
+      },
+    ],
+  },
+  faq: {
+    eyebrow: "Frequently asked",
+    title: "Straight answers about our results.",
+    subtitle:
+      "If it can’t be traced, it isn’t published. That goes for our answers too.",
+    card: {
+      title: "Still have a question?",
+      description: "Ask Naveen directly on a 30-minute call.",
+      buttonLabel: "Book a demo",
+      buttonHref: "/book-a-demo",
+      allQuestionsLabel: "All questions →",
+      allQuestionsHref: "/faq",
+    },
+    items: [
+      {
+        id: "results",
+        number: "01",
+        question: "What results have Plainflow customers seen?",
+        answer:
+          "A medical device company runs one close across 36 entities in 8 countries, in days instead of weeks. A student lending platform brought consistency to messy data ingestion. An international payments company catches fraud with real-time alerts.",
+      },
+      {
+        id: "time",
+        number: "02",
+        question: "How long until we see results?",
+        answer:
+          "Customers have moved their close from weeks to days. How fast you get there depends on how many entities and systems you run; we map that with you on the first call.",
+      },
+      {
+        id: "industries",
+        number: "03",
+        question: "Which industries does Plainflow work with?",
+        answer:
+          "Our published stories come from healthcare, fintech lending and international payments. The common thread isn’t the industry; it’s multi-entity complexity.",
+      },
+      {
+        id: "ref",
+        number: "04",
+        question: "Can we speak to a Plainflow customer?",
+        answer:
+          "Ask on your demo call. Where we can, we’ll connect you with a customer whose structure is close to yours.",
+      },
+      {
+        id: "diff",
+        number: "05",
+        question: "How is Plainflow different from other finance automation tools?",
+        answer:
+          "Most tools automate the documented SOP. The SOP is 80% of the work. The job is the messy 20%: the exceptions, workarounds and judgment calls your team carries in their heads. Plainflow captures those first, then automates.",
+      },
+    ],
+  },
+  cta: {
+    eyebrow: "Your story is next",
+    title: "See it run on your own entities.",
+    subtitle:
+      "Book a 30-minute walkthrough and we will show you what your close could look like.",
+    primaryCta: {
+      label: "Book a demo",
+      href: "/book-a-demo",
+    },
+    secondaryCta: {
+      label: "Browse CFO Guides",
+      href: "/cfo-guides",
+    },
+  },
+};

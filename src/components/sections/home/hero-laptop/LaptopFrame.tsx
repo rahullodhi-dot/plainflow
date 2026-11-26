@@ -46,6 +46,7 @@ export function LaptopFrame({ screenOpacity, children }: LaptopFrameProps) {
 
         {/* Screen */}
         <div
+          data-zoom-source
           className="absolute top-7.5 left-110 flex h-90.5 w-140 overflow-hidden rounded-[0.625rem] bg-white text-left text-ink"
           style={{ opacity: screenOpacity }}
         >

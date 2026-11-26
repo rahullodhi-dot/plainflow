@@ -12,6 +12,31 @@ export interface NavItem extends NavLink {
   children?: NavLink[];
 }
 
+/** A column of links in the site footer. */
+export interface FooterColumn {
+  title: string;
+  links: NavLink[];
+}
+
+/** Content for the global website footer. */
+export interface FooterContent {
+  tagline: string;
+  description: string;
+  services: FooterColumn;
+  company: FooterColumn;
+  contact: {
+    title: string;
+    ctaLabel: string;
+    ctaHref: string;
+  };
+  copyright: string;
+  compliance: {
+    code: string;
+    text: string;
+  };
+}
+
+
 /*
   Hero dashboard content. Kept as plain serialisable data (icons are string keys,
   not components) so the same shape can later be returned by an API or CMS.
@@ -43,6 +68,62 @@ export interface DashboardMetric {
   suffix?: string;
   /** Digits after the decimal point when the value is shown. */
   decimals: number;
+}
+
+/* How it works section */
+
+export interface HowItWorksStep {
+  number: string;
+  title: string;
+  /** Longer text shown under the active step. */
+  description: string;
+  /** Short line shown under the animated panel. */
+  caption: string;
+}
+
+/** One company in the consolidation example. Balances are in millions. */
+export interface ConsolidationEntity {
+  name: string;
+  country: string;
+  balance: number;
+}
+
+export interface HowItWorksContent {
+  eyebrow: string;
+  title: { lead: string; highlight: string; end: string };
+  steps: [HowItWorksStep, HowItWorksStep, HowItWorksStep];
+  panelBadge: string;
+  controls: { play: string; pause: string; stageLabel: string };
+  connect: {
+    sources: string[];
+    /** {done} and {total} are replaced with live numbers. */
+    progress: string;
+    connectedLabel: string;
+  };
+  consolidate: {
+    columns: { entity: string; country: string; status: string; balance: string };
+    /** Labels a row moves through, in order. The last one is the finished state. */
+    statuses: [string, string, string, string];
+    entities: ConsolidationEntity[];
+    total: { label: string; note: string; closedIn: string };
+  };
+  report: {
+    title: string;
+    period: string;
+    badge: string;
+    /** Figures in millions. Gross profit, expenses and net profit are worked out from these. */
+    financials: { revenue: number; costOfSales: number; operatingExpenses: number };
+    labels: {
+      revenue: string;
+      costOfSales: string;
+      grossProfit: string;
+      operatingExpenses: string;
+      expenses: string;
+      netProfit: string;
+    };
+    /** Bar chart heights from 0 to 1, oldest first. The last bar is highlighted. */
+    chart: number[];
+  };
 }
 
 /** The trust strip under the hero: counted stats first, then short claims with icons. */
@@ -86,3 +167,515 @@ export interface HeroDashboardContent {
     complete: string;
   };
 }
+
+/** Content for the founder video section on the homepage. */
+export interface FounderVideoContent {
+  eyebrow: string;
+  title: {
+    lead: string;
+    highlight: string;
+    end?: string;
+  };
+  description: string;
+  video: {
+    src: string;
+    poster: string;
+    posterAlt: string;
+    durationLabel: string;
+    ariaLabel: string;
+  };
+  founder: {
+    name: string;
+    role: string;
+    avatar: string;
+    liveBadge: string;
+    watchAction: string;
+  };
+}
+
+/** A single case study preview item on the homepage. */
+export interface HomeCaseStudyItem {
+  id: string;
+  tag: string;
+  title: string;
+  description: string;
+  quote: string;
+  href: string;
+  image: string;
+  imageAlt: string;
+  badge?: string;
+  liveBadge?: boolean;
+  stats?: { value: string | number; label: string }[];
+  pills?: string[];
+}
+
+/** Content for the case studies preview section on the homepage. */
+export interface HomeCaseStudiesContent {
+  eyebrow: string;
+  title: {
+    lead: string;
+    highlight: string;
+  };
+  description: string;
+  featured: HomeCaseStudyItem;
+  items: [HomeCaseStudyItem, HomeCaseStudyItem];
+}
+
+/** A single FAQ item with question and answer. */
+export interface FaqItem {
+  id: string;
+  number: string;
+  question: string;
+  answer: string;
+}
+
+/** Brand band banner copy ("The name, explained"). */
+export interface BrandBandContent {
+  eyebrow: string;
+  title: string;
+  description: string;
+}
+
+/** FAQ section content on the homepage. */
+export interface HomeFaqContent {
+  brandBand: BrandBandContent;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  card: {
+    title: string;
+    description: string;
+    buttonLabel: string;
+    buttonHref: string;
+    allQuestionsLabel: string;
+    allQuestionsHref: string;
+  };
+  items: FaqItem[];
+}
+
+/** A pillar card in the "Why Plainflow" strip. */
+export interface WhyPlainflowPillar {
+  title: string;
+  description: string;
+}
+
+/** Content for the closing CTA section on the homepage. */
+export interface ClosingCtaContent {
+  eyebrow: string;
+  title: {
+    lead: string;
+    badge: string;
+  };
+  description: string;
+  primaryCta: {
+    label: string;
+    href: string;
+  };
+  secondaryCta: {
+    label: string;
+    href: string;
+  };
+  trustStatement: string;
+  pillarsEyebrow: string;
+  pillars: [WhyPlainflowPillar, WhyPlainflowPillar, WhyPlainflowPillar, WhyPlainflowPillar];
+}
+
+/** A single use case on the Solutions page. */
+export interface UseCaseItem {
+  id: string;
+  number: string;
+  title: string;
+  shortDesc: string;
+  tag: string;
+  heading: string;
+  messyPart: {
+    label: string;
+    text: string;
+  };
+  handlesTitle: string;
+  steps: string[];
+  outcome: {
+    highlight: string;
+    linkText: string;
+    linkHref: string;
+  };
+  image: string;
+  chip: {
+    primary: string;
+    secondary: string;
+  };
+}
+
+/** Content for the Solutions page. */
+export interface SolutionsPageContent {
+  metadata: {
+    title: string;
+    description: string;
+  };
+  hero: {
+    eyebrow: string;
+    title: {
+      line1: string;
+      line2: string;
+      line3: string;
+    };
+    description: string;
+    primaryCta: {
+      label: string;
+      href: string;
+    };
+    secondaryCta: {
+      label: string;
+      href: string;
+    };
+    quickSolveHeading: string;
+  };
+  useCases: UseCaseItem[];
+  pillars: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    items: {
+      step: string;
+      title: string;
+      description: string;
+      highlight?: boolean;
+    }[];
+  };
+  faq: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    card: {
+      title: string;
+      description: string;
+      buttonLabel: string;
+      buttonHref: string;
+      allQuestionsLabel: string;
+      allQuestionsHref: string;
+    };
+    items: FaqItem[];
+  };
+  cta: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    primaryCta: {
+      label: string;
+      href: string;
+    };
+    secondaryCta: {
+      label: string;
+      href: string;
+    };
+  };
+}
+
+/** A single CFO guide in the library. */
+export interface CfoGuideItem {
+  id: string;
+  number: string;
+  title: string;
+  description: string;
+  category: string;
+  format: string;
+  pages: number;
+  readTime: string;
+  image: string;
+  pdfUrl?: string;
+}
+
+/** Content for the CFO Guides page. */
+export interface CfoGuidesPageContent {
+  metadata: {
+    title: string;
+    description: string;
+  };
+  hero: {
+    eyebrow: string;
+    title: {
+      lead: string;
+      highlight: string;
+    };
+    description: string;
+    stats: {
+      guidesCount: number;
+      guidesLabel: string;
+      topicsCount: number;
+      topicsLabel: string;
+      updatedBadge: string;
+    };
+  };
+  featured: {
+    badge: string;
+    title: string;
+    description: string;
+    edition: string;
+    format: string;
+    sectionsCount: string;
+    coverImage: string;
+    primaryCta: {
+      label: string;
+    };
+    secondaryCta: {
+      label: string;
+    };
+  };
+  library: {
+    eyebrow: string;
+    title: string;
+    searchPlaceholder: string;
+    categories: string[];
+    guides: CfoGuideItem[];
+  };
+  newsletter: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    privacyNote: string;
+    buttonLabel: string;
+  };
+  faq: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    card: {
+      title: string;
+      description: string;
+      buttonLabel: string;
+      buttonHref: string;
+      allQuestionsLabel: string;
+      allQuestionsHref: string;
+    };
+    items: FaqItem[];
+  };
+}
+
+
+/** A key metric in a case study. */
+export interface CaseStudyMetric {
+  label: string;
+  value: string;
+}
+
+/** A single case study deep-dive item on the Case Studies page. */
+export interface CaseStudyItem {
+  id: string;
+  number: string;
+  slug: string;
+  industry: string;
+  company: string;
+  heading: string;
+  lead: string;
+  challenge: string;
+  whatPlainflowDid: string;
+  quote: {
+    text: string;
+    role: string;
+  };
+  image: string;
+  badge: {
+    value: string;
+    label: string;
+  };
+  metrics: CaseStudyMetric[];
+}
+
+/** A customer video item in the voices section. */
+export interface CustomerVideoItem {
+  id: string;
+  title: string;
+  speaker: string;
+  role: string;
+  tag: string;
+  poster: string;
+  videoSrc?: string;
+}
+
+/** A customer quote item in the testimonials section. */
+export interface CustomerQuoteItem {
+  quote: string;
+  speaker: string;
+  role: string;
+  tag: string;
+}
+
+/** Content for the Case Studies directory page. */
+export interface CaseStudiesPageContent {
+  metadata: {
+    title: string;
+    description: string;
+  };
+  hero: {
+    eyebrow: string;
+    title: {
+      lead: string;
+      highlight: string;
+    };
+    description: string;
+    metrics: {
+      value: string;
+      label: string;
+    }[];
+    stage: {
+      command: string;
+      systems: {
+        name: string;
+        country: string;
+        x0?: string;
+        y0?: string;
+        x1?: string;
+        y1?: string;
+        delay?: string;
+      }[];
+      plCard: {
+        title: string;
+        entitiesLabel: string;
+        rows: {
+          label: string;
+          value: string;
+          percent: number;
+          delay?: string;
+        }[];
+        footer: {
+          label: string;
+          value: string;
+        };
+      };
+      chips: string[];
+      videoCtaLabel: string;
+      videoImages?: string[];
+    };
+  };
+  filterCategories: {
+    id: string;
+    label: string;
+  }[];
+  studies: CaseStudyItem[];
+  voices: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    featured: CustomerVideoItem;
+    videos: CustomerVideoItem[];
+  };
+  testimonials: {
+    eyebrow: string;
+    title: string;
+    quotes: CustomerQuoteItem[];
+  };
+  faq: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    card: {
+      title: string;
+      description: string;
+      buttonLabel: string;
+      buttonHref: string;
+      allQuestionsLabel: string;
+      allQuestionsHref: string;
+    };
+    items: FaqItem[];
+  };
+  cta: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    primaryCta: {
+      label: string;
+      href: string;
+    };
+    secondaryCta: {
+      label: string;
+      href: string;
+    };
+  };
+}
+
+/** A single CFO guide in the library. */
+export interface CfoGuideItem {
+  id: string;
+  number: string;
+  title: string;
+  description: string;
+  category: string;
+  format: string;
+  pages: number;
+  readTime: string;
+  image: string;
+  pdfUrl?: string;
+}
+
+/** Content for the CFO Guides page. */
+export interface CfoGuidesPageContent {
+  metadata: {
+    title: string;
+    description: string;
+  };
+  hero: {
+    eyebrow: string;
+    title: {
+      lead: string;
+      highlight: string;
+    };
+    description: string;
+    stats: {
+      guidesCount: number;
+      guidesLabel: string;
+      topicsCount: number;
+      topicsLabel: string;
+      updatedBadge: string;
+    };
+  };
+  featured: {
+    badge: string;
+    title: string;
+    description: string;
+    edition: string;
+    format: string;
+    sectionsCount: string;
+    coverImage: string;
+    primaryCta: {
+      label: string;
+    };
+    secondaryCta: {
+      label: string;
+    };
+  };
+  library: {
+    eyebrow: string;
+    title: string;
+    searchPlaceholder: string;
+    categories: string[];
+    guides: CfoGuideItem[];
+  };
+  newsletter: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    privacyNote: string;
+    buttonLabel: string;
+  };
+  faq: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    card: {
+      title: string;
+      description: string;
+      buttonLabel: string;
+      buttonHref: string;
+      allQuestionsLabel: string;
+      allQuestionsHref: string;
+    };
+    items: FaqItem[];
+  };
+}
+
+
+
+
+
+
+

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Poppins, Space_Grotesk } from "next/font/google";
 
-import { Header } from "@/components/layout/Header";
 import { siteConfig } from "@/config/site";
 
 import "./globals.css";
@@ -45,10 +44,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${poppins.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable}`}>
-      <body>
-        <Header />
-        {children}
-      </body>
+      {/* The header lives in the page layouts: (site)/layout.tsx and the homepage itself */}
+      <body>{children}</body>
     </html>
   );
 }

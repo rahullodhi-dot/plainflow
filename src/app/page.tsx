@@ -1,13 +1,40 @@
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { ClosingCta } from "@/components/sections/home/ClosingCta";
+import { FounderVideo } from "@/components/sections/home/FounderVideo";
 import { Hero } from "@/components/sections/home/Hero";
+import { HomeCaseStudies } from "@/components/sections/home/HomeCaseStudies";
+import { HomeFaq } from "@/components/sections/home/HomeFaq";
+import { HowItWorks } from "@/components/sections/home/how-it-works/HowItWorks";
+import { HomeScrollStage } from "@/components/sections/home/scroll-zoom/HomeScrollStage";
 
 /**
- * Homepage. Sections are added here one at a time as they are built
- * (how it works, founder video, case studies, FAQ, closing CTA).
+ * Homepage.
+ *
+ * Phones and tablets: a normal sticky header above stacked sections.
+ * Desktop: like the prototype, the header sits inside the hero and the two zoom together
+ * into How it works as the visitor scrolls (see HomeScrollStage).
  */
 export default function HomePage() {
   return (
-    <main id="main-content">
-      <Hero />
-    </main>
+    <>
+      <Header className="lg:hidden" />
+      <main id="main-content">
+        <HomeScrollStage
+          hero={
+            <>
+              <Header variant="overlay" className="hidden lg:block" />
+              <Hero />
+            </>
+          }
+          howItWorks={<HowItWorks bare />}
+        />
+        <FounderVideo />
+        <HomeCaseStudies />
+        <HomeFaq />
+        <ClosingCta />
+      </main>
+      <Footer />
+    </>
   );
 }

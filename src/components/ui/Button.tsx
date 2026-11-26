@@ -6,10 +6,13 @@ import { cn } from "@/lib/utils";
 
 type ButtonVariant = "primary" | "secondary";
 type ButtonSize = "sm" | "md";
+type ButtonShape = "rounded" | "pill";
 
 interface ButtonLinkProps extends ComponentProps<typeof Link> {
   variant?: ButtonVariant;
   size?: ButtonSize;
+  /** "pill" gives fully round ends, used on dark sections. */
+  shape?: ButtonShape;
   /** Shows a trailing arrow that nudges right on hover. */
   withArrow?: boolean;
 }
@@ -19,7 +22,7 @@ interface ButtonLinkProps extends ComponentProps<typeof Link> {
   ::before pseudo element, kept behind the label with -z-10 inside an isolated stack.
 */
 const baseClasses =
-  "group relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl font-sans font-semibold " +
+  "group relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden font-sans font-semibold " +
   "transition-[transform,box-shadow] duration-600 ease-out-expo hover:-translate-y-0.5 active:translate-y-0 " +
   "before:absolute before:inset-0 before:-z-10 before:-translate-x-[102%] before:transition-transform before:duration-700 before:ease-out-expo hover:before:translate-x-0";
 
@@ -35,6 +38,11 @@ const sizeClasses: Record<ButtonSize, string> = {
   md: "h-13 px-6.5 text-base",
 };
 
+const shapeClasses: Record<ButtonShape, string> = {
+  rounded: "rounded-xl",
+  pill: "rounded-full",
+};
+
 /**
  * Link styled as a button. Most calls to action on a marketing site navigate
  * somewhere, so this renders a Next.js Link rather than a <button>.
@@ -42,6 +50,7 @@ const sizeClasses: Record<ButtonSize, string> = {
 export function ButtonLink({
   variant = "primary",
   size = "md",
+  shape = "rounded",
   withArrow = false,
   className,
   children,
@@ -49,7 +58,7 @@ export function ButtonLink({
 }: ButtonLinkProps) {
   return (
     <Link
-      className={cn(baseClasses, variantClasses[variant], sizeClasses[size], className)}
+      className={cn(baseClasses, variantClasses[variant], sizeClasses[size], shapeClasses[shape], className)}
       {...linkProps}
     >
       <span>{children}</span>
