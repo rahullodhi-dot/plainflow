@@ -229,6 +229,110 @@ export interface FaqItem {
   answer: string;
 }
 
+/** A topic grouping on the full FAQ page. */
+export interface FaqCategory {
+  id: string;
+  number: string;
+  label: string;
+  title: string;
+  items: FaqItem[];
+}
+
+/** Content and labels for the full FAQ page. */
+export interface FaqPageContent {
+  metadata: {
+    title: string;
+    description: string;
+  };
+  hero: {
+    eyebrow: string;
+    title: {
+      lead: string;
+      highlight: string;
+    };
+    description: string;
+    searchLabel: string;
+    searchPlaceholder: string;
+    questionCountLabel: string;
+    matchCountLabel: string;
+    matchSingular: string;
+    matchPlural: string;
+  };
+  topicsLabel: string;
+  emptyState: string;
+  supportCard: {
+    title: string;
+    description: string;
+    buttonLabel: string;
+    buttonHref: string;
+  };
+  categories: FaqCategory[];
+}
+
+/** Video entry displayed in the video library. */
+export interface VideoLibraryItem {
+  id: string;
+  kind: "Long-form" | "Short";
+  title: string;
+  titleLead: string;
+  titleHighlight: string;
+  titleEnd?: string;
+  topic: string;
+  number: string;
+  desktopDriveId: string;
+  mobileDriveId: string;
+}
+
+/** Content and labels for the video library page. */
+export interface VideosPageContent {
+  metadata: {
+    title: string;
+    description: string;
+  };
+  hero: {
+    eyebrow: string;
+    title: {
+      lead: string;
+      highlight: string;
+    };
+    description: string;
+    featuredLabel: string;
+    watchLabel: string;
+    playAction: string;
+    videoCountLabel: string;
+    founderName: string;
+    founderRole: string;
+  };
+  library: {
+    eyebrow: string;
+    title: string;
+    filterLabel: string;
+    allLabel: string;
+    longLabel: string;
+    shortLabel: string;
+    longSectionTitle: string;
+    longSectionCountLabel: string;
+    shortSectionTitle: string;
+    shortSectionCountLabel: string;
+    watchCardLabel: string;
+  };
+  cta: {
+    title: {
+      lead: string;
+      highlight: string;
+    };
+    description: string;
+    backgroundImage: string;
+    buttonLabel: string;
+    buttonHref: string;
+  };
+  player: {
+    closeLabel: string;
+    openInDriveLabel: string;
+  };
+  videos: VideoLibraryItem[];
+}
+
 /** Brand band banner copy ("The name, explained"). */
 export interface BrandBandContent {
   eyebrow: string;

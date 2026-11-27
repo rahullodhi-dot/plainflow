@@ -52,6 +52,8 @@
   /* Hero entrance: the heading line rises out of a mask, other text fades up */
   --animate-line-rise: line-rise 0.95s var(--ease-out-expo) both;
   --animate-fade-up: fade-up 0.8s var(--ease-out-expo) both;
+  --animate-faq-drift: faq-drift 30s linear infinite;
+  --animate-video-ring: video-ring 2.6s var(--ease-out-expo) infinite;
 
   /* Section content rising into view the first time it scrolls on screen */
   --animate-reveal: reveal 0.8s var(--ease-out-expo) both;
@@ -120,6 +122,23 @@
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+
+  @keyframes faq-drift {
+    to {
+      background-position: 1.625rem 1.625rem;
+    }
+  }
+
+  @keyframes video-ring {
+    from {
+      transform: scale(0.9);
+      opacity: 0.9;
+    }
+    to {
+      transform: scale(1.9);
+      opacity: 0;
     }
   }
 

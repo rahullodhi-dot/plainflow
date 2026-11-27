@@ -29,8 +29,9 @@ export function Header({ variant = "sticky", className }: HeaderProps) {
   return (
     <header
       className={cn(
-        "relative z-40 border-b border-sky-soft/60",
+        "z-40 border-b border-sky-soft/60",
         variant === "sticky" && "sticky top-0 bg-white/92 backdrop-blur-md backdrop-saturate-140",
+        variant === "overlay" && "relative",
         className,
       )}
     >

@@ -4,8 +4,8 @@ const isDev = process.env.NODE_ENV === "development";
 
 /*
   Content Security Policy: tells the browser which sources it may load code and assets from.
-  Everything is served from our own domain (fonts are self-hosted by next/font), so the
-  policy only allows 'self'.
+  First-party assets are self-hosted by next/font. External origins are listed only in the
+  directives used by Google Tag Manager, Analytics beacons and Google Drive video previews.
 
   'unsafe-inline' for scripts is required by Next.js for its own hydration scripts when pages
   are statically rendered. The stricter nonce-based setup forces every page to render on each
@@ -18,12 +18,13 @@ const isDev = process.env.NODE_ENV === "development";
 */
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://www.google-analytics.com https://www.google.com",
   "media-src 'self'",
+  "frame-src 'self' https://drive.google.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

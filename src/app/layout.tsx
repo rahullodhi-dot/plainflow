@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Poppins, Space_Grotesk } from "next/font/google";
+import Script from "next/script";
 
 import { siteConfig } from "@/config/site";
 
@@ -45,7 +46,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${poppins.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable}`}>
       {/* The header lives in the page layouts: (site)/layout.tsx and the homepage itself */}
-      <body>{children}</body>
+      <body>
+        {children}
+        <Script id="google-tag-manager" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WLWZNJCZ');`}
+        </Script>
+      </body>
     </html>
   );
 }
