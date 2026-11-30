@@ -296,12 +296,16 @@ export interface VideosPageContent {
       highlight: string;
     };
     description: string;
-    featuredLabel: string;
     watchLabel: string;
     playAction: string;
     videoCountLabel: string;
-    founderName: string;
-    founderRole: string;
+    /** Featured talk thumbnail. The title and founder name are part of the image. */
+    thumbnail: {
+      src: string;
+      alt: string;
+      width: number;
+      height: number;
+    };
   };
   library: {
     eyebrow: string;
@@ -489,6 +493,57 @@ export interface CfoGuideItem {
   pdfUrl?: string;
 }
 
+/** The guide shown on the left of the download form. */
+export interface CfoGuideDownload {
+  title: string;
+  coverImage: string;
+  meta: string;
+  pdfUrl: string;
+}
+
+/** A labelled input in the guide download form. */
+export interface CfoFormField {
+  label: string;
+  placeholder: string;
+}
+
+/** Copy for the guide download form that opens from the CFO Guides page. */
+export interface CfoGuideDownloadFormContent {
+  eyebrow: string;
+  title: {
+    lead: string;
+    highlight: string;
+  };
+  description: string;
+  /** Meta line for library guides. Keep the {format} and {pages} placeholders. */
+  guideMetaTemplate: string;
+  coverAlt: string;
+  closeLabel: string;
+  fields: {
+    firstName: CfoFormField;
+    lastName: CfoFormField;
+    email: CfoFormField;
+    company: CfoFormField;
+    improve: CfoFormField & {
+      options: { value: string; label: string }[];
+    };
+    notes: CfoFormField & {
+      optionalLabel: string;
+    };
+  };
+  requiredError: string;
+  submitLabel: string;
+  privacyNote: string;
+  success: {
+    title: string;
+    /** Keep the {fileName} placeholder. */
+    description: string;
+    openLabel: string;
+    /** Keep the {firstName} placeholder. */
+    thanks: string;
+  };
+}
+
 /** Content for the CFO Guides page. */
 export interface CfoGuidesPageContent {
   metadata: {
@@ -518,6 +573,9 @@ export interface CfoGuidesPageContent {
     format: string;
     sectionsCount: string;
     coverImage: string;
+    /** Line under the title in the download form, e.g. "Edition 02 · 18 pages · PDF". */
+    downloadMeta: string;
+    pdfUrl: string;
     primaryCta: {
       label: string;
     };
@@ -532,6 +590,7 @@ export interface CfoGuidesPageContent {
     categories: string[];
     guides: CfoGuideItem[];
   };
+  downloadForm: CfoGuideDownloadFormContent;
   newsletter: {
     eyebrow: string;
     title: string;
@@ -917,84 +976,3 @@ export interface CaseStudiesPageContent {
     };
   };
 }
-
-/** A single CFO guide in the library. */
-export interface CfoGuideItem {
-  id: string;
-  number: string;
-  title: string;
-  description: string;
-  category: string;
-  format: string;
-  pages: number;
-  readTime: string;
-  image: string;
-  pdfUrl?: string;
-}
-
-/** Content for the CFO Guides page. */
-export interface CfoGuidesPageContent {
-  metadata: {
-    title: string;
-    description: string;
-  };
-  hero: {
-    eyebrow: string;
-    title: {
-      lead: string;
-      highlight: string;
-    };
-    description: string;
-    stats: {
-      guidesCount: number;
-      guidesLabel: string;
-      topicsCount: number;
-      topicsLabel: string;
-      updatedBadge: string;
-    };
-  };
-  featured: {
-    badge: string;
-    title: string;
-    description: string;
-    edition: string;
-    format: string;
-    sectionsCount: string;
-    coverImage: string;
-    primaryCta: {
-      label: string;
-    };
-    secondaryCta: {
-      label: string;
-    };
-  };
-  library: {
-    eyebrow: string;
-    title: string;
-    searchPlaceholder: string;
-    categories: string[];
-    guides: CfoGuideItem[];
-  };
-  newsletter: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    privacyNote: string;
-    buttonLabel: string;
-  };
-  faq: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    card: {
-      title: string;
-      description: string;
-      buttonLabel: string;
-      buttonHref: string;
-      allQuestionsLabel: string;
-      allQuestionsHref: string;
-    };
-    items: FaqItem[];
-  };
-}
-

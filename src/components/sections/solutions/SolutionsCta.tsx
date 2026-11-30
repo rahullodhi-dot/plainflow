@@ -24,7 +24,7 @@ export function SolutionsCta({ cta }: SolutionsCtaProps) {
           <div className="relative overflow-hidden contain-paint rounded-[1.75rem] px-6 py-16 text-center text-white shadow-[0_2.5rem_5rem_-2.75rem_rgba(10,10,14,0.75)] sm:px-12 sm:py-20 lg:px-20 lg:py-[5.5rem]">
             {/* Background photo */}
             <Image
-              src="/images/solutions/cta-bg.jpg"
+              src="/images/solutions/cta-bg.webp"
               alt=""
               fill
               className="object-cover"

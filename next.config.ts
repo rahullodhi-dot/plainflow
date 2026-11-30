@@ -20,9 +20,11 @@ const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' blob: data:",
+  // Google Tag Manager sends some tracking hits as image or fetch requests to its own
+  // domain (for example /td), so it is allowed in both img-src and connect-src.
+  "img-src 'self' blob: data: https://www.googletagmanager.com https://www.google-analytics.com",
   "font-src 'self'",
-  "connect-src 'self' https://www.google-analytics.com https://www.google.com",
+  "connect-src 'self' https://www.google-analytics.com https://www.google.com https://www.googletagmanager.com",
   "media-src 'self'",
   "frame-src 'self' https://drive.google.com",
   "object-src 'none'",
@@ -52,6 +54,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Allow temporary Cloudflare Quick Tunnel hostnames to request dev assets and HMR.
+  allowedDevOrigins: ["*.trycloudflare.com"],
   cacheComponents: true,
   partialPrefetching: true,
   // Do not advertise the framework in an X-Powered-By header

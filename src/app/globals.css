@@ -53,7 +53,6 @@
   --animate-line-rise: line-rise 0.95s var(--ease-out-expo) both;
   --animate-fade-up: fade-up 0.8s var(--ease-out-expo) both;
   --animate-faq-drift: faq-drift 30s linear infinite;
-  --animate-video-ring: video-ring 2.6s var(--ease-out-expo) infinite;
 
   /* Section content rising into view the first time it scrolls on screen */
   --animate-reveal: reveal 0.8s var(--ease-out-expo) both;
@@ -103,13 +102,16 @@
   }
 
 
+  /*
+    Page enter: a short slide up only. Do not fade the page from opacity 0 here. This wraps
+    every page (app/template.tsx), and while the whole page starts at opacity 0 Chrome never
+    records the First Contentful Paint, so Lighthouse fails with NO_FCP and LCP goes unmeasured.
+  */
   @keyframes pageEnter {
     from {
-      opacity: 0;
       transform: translateY(0.5rem);
     }
     to {
-      opacity: 1;
       transform: none;
     }
   }
@@ -128,17 +130,6 @@
   @keyframes faq-drift {
     to {
       background-position: 1.625rem 1.625rem;
-    }
-  }
-
-  @keyframes video-ring {
-    from {
-      transform: scale(0.9);
-      opacity: 0.9;
-    }
-    to {
-      transform: scale(1.9);
-      opacity: 0;
     }
   }
 

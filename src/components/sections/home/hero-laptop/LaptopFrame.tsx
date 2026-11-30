@@ -36,7 +36,7 @@ export function LaptopFrame({ screenOpacity, children }: LaptopFrameProps) {
 
         {/* Keyboard base */}
         <Image
-          src="/images/laptop-base.png"
+          src="/images/laptop-base.webp"
           alt=""
           width={1250}
           height={148}

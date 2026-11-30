@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import type { VideosPageContent } from "@/types";
 
 /** Video library content, including the Google Drive source for each talk. */
@@ -15,12 +16,15 @@ export const videosPageContent: VideosPageContent = {
     },
     description:
       "Talks from our founder on AI, finance teams and the real work of the close. Pick one and press play.",
-    featuredLabel: "Featured",
     watchLabel: "Watch the talk",
     playAction: "Play",
     videoCountLabel: "{count} videos · {long} long-form · {short} short",
-    founderName: "Naveen Agnihotri",
-    founderRole: "Founder & CEO, Plainflow",
+    thumbnail: {
+      src: "/images/videos-featured-naveen-agnihotri.webp",
+      alt: "Featured talk: What every finance person should know, with Naveen Agnihotri, Founder and CEO of Plainflow",
+      width: 1672,
+      height: 941,
+    },
   },
   library: {
     eyebrow: "The library",
@@ -41,9 +45,9 @@ export const videosPageContent: VideosPageContent = {
       highlight: "your numbers?",
     },
     description: "Book 30 minutes with Naveen. Bring your entities and your close calendar.",
-    backgroundImage: "/images/closing-cta-bg.jpg",
+    backgroundImage: "/images/closing-cta-bg.webp",
     buttonLabel: "Book a demo",
-    buttonHref: "/book-a-demo",
+    buttonHref: siteConfig.bookDemoHref,
   },
   player: {
     closeLabel: "Close video",

@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import type { CfoGuidesPageContent } from "@/types";
 
 /**
@@ -36,7 +37,9 @@ export const cfoGuidesContent: CfoGuidesPageContent = {
     edition: "Edition 02",
     format: "PDF · 18 pages",
     sectionsCount: "10 sections",
-    coverImage: "/images/cfo-guides/featured-guide.jpg",
+    coverImage: "/images/cfo-guides/featured-guide.webp",
+    downloadMeta: "Edition 02 · 18 pages · PDF",
+    pdfUrl: "/documents/Plainflow-CFO-Field-Guide.pdf",
     primaryCta: {
       label: "Read the guide",
     },
@@ -67,7 +70,7 @@ export const cfoGuidesContent: CfoGuidesPageContent = {
         format: "Guide",
         pages: 24,
         readTime: "12 min read",
-        image: "/images/cfo-guides/guide-month-end-close.jpg",
+        image: "/images/cfo-guides/guide-month-end-close.webp",
         pdfUrl: "/documents/Plainflow-CFO-Field-Guide.pdf",
       },
       {
@@ -80,7 +83,7 @@ export const cfoGuidesContent: CfoGuidesPageContent = {
         format: "Explainer",
         pages: 16,
         readTime: "9 min read",
-        image: "/images/cfo-guides/guide-intercompany-eliminations.jpg",
+        image: "/images/cfo-guides/guide-intercompany-eliminations.webp",
         pdfUrl: "/documents/Plainflow-CFO-Field-Guide.pdf",
       },
       {
@@ -93,7 +96,7 @@ export const cfoGuidesContent: CfoGuidesPageContent = {
         format: "Playbook",
         pages: 32,
         readTime: "15 min read",
-        image: "/images/cfo-guides/guide-ipo-ready.jpg",
+        image: "/images/cfo-guides/guide-ipo-ready.webp",
         pdfUrl: "/documents/Plainflow-CFO-Field-Guide.pdf",
       },
       {
@@ -106,7 +109,7 @@ export const cfoGuidesContent: CfoGuidesPageContent = {
         format: "Guide",
         pages: 14,
         readTime: "8 min read",
-        image: "/images/cfo-guides/guide-fx-translation.jpg",
+        image: "/images/cfo-guides/guide-fx-translation.webp",
         pdfUrl: "/documents/Plainflow-CFO-Field-Guide.pdf",
       },
       {
@@ -119,7 +122,7 @@ export const cfoGuidesContent: CfoGuidesPageContent = {
         format: "Template",
         pages: 20,
         readTime: "10 min read",
-        image: "/images/cfo-guides/guide-board-ready-reports.jpg",
+        image: "/images/cfo-guides/guide-board-ready-reports.webp",
         pdfUrl: "/documents/Plainflow-CFO-Field-Guide.pdf",
       },
       {
@@ -132,10 +135,54 @@ export const cfoGuidesContent: CfoGuidesPageContent = {
         format: "Guide",
         pages: 22,
         readTime: "11 min read",
-        image: "/images/cfo-guides/guide-ai-finance.jpg",
+        image: "/images/cfo-guides/guide-ai-finance.webp",
         pdfUrl: "/documents/Plainflow-CFO-Field-Guide.pdf",
       },
     ],
+  },
+  downloadForm: {
+    eyebrow: "Free CFO field guide",
+    title: {
+      lead: "Let’s find",
+      highlight: "your flow.",
+    },
+    description: "Tell us a little about your needs and get the guide instantly.",
+    guideMetaTemplate: "{format} · {pages} pages · PDF",
+    coverAlt: "Cover of the guide",
+    closeLabel: "Close",
+    fields: {
+      firstName: { label: "First name", placeholder: "First name" },
+      lastName: { label: "Last name", placeholder: "Last name" },
+      email: { label: "Work email", placeholder: "you@company.com" },
+      company: { label: "Company", placeholder: "Company name" },
+      improve: {
+        label: "What would you like to improve?",
+        placeholder: "Select an option",
+        options: [
+          { value: "close", label: "Faster month-end close" },
+          { value: "consolidation", label: "Multi-entity consolidation" },
+          { value: "intercompany", label: "Intercompany and eliminations" },
+          { value: "reporting", label: "Management and board reporting" },
+          { value: "audit", label: "Audit and IPO readiness" },
+          { value: "ai", label: "AI in our finance stack" },
+          { value: "other", label: "Something else" },
+        ],
+      },
+      notes: {
+        label: "Anything else we should know?",
+        optionalLabel: "(optional)",
+        placeholder: "Your ERP systems, reporting challenges or timeline",
+      },
+    },
+    requiredError: "Please fill in all required fields.",
+    submitLabel: "Download the Guide",
+    privacyNote: "We keep your details private.",
+    success: {
+      title: "Your guide is ready!",
+      description: "Check your downloads folder for {fileName}.",
+      openLabel: "Open PDF in new tab",
+      thanks: "Thanks {firstName}. Our finance team will follow up if you need any help.",
+    },
   },
   newsletter: {
     eyebrow: "The Plainflow Dispatch",
@@ -154,7 +201,7 @@ export const cfoGuidesContent: CfoGuidesPageContent = {
       title: "Still have a question?",
       description: "Ask Naveen directly on a 30-minute call.",
       buttonLabel: "Book a demo",
-      buttonHref: "/book-a-demo",
+      buttonHref: siteConfig.bookDemoHref,
       allQuestionsLabel: "All questions →",
       allQuestionsHref: "/faq",
     },

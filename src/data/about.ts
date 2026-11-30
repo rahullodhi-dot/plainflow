@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import type { AboutPageContent } from "@/types";
 
 export const aboutContent: AboutPageContent = {
@@ -41,7 +42,7 @@ export const aboutContent: AboutPageContent = {
     founder: {
       name: "Naveen Agnihotri",
       role: "Founder & CEO, Plainflow",
-      avatar: "/images/blog/author-naveen.jpg",
+      avatar: "/images/blog/author-naveen.webp",
     },
   },
   principles: {
@@ -85,7 +86,7 @@ export const aboutContent: AboutPageContent = {
       {
         name: "Naveen Agnihotri",
         role: "Founder & CEO",
-        avatar: "/images/blog/author-naveen.jpg",
+        avatar: "/images/blog/author-naveen.webp",
         bio: "Former finance systems lead and entrepreneur dedicated to solving enterprise financial consolidation and automated close workflows.",
       },
       {
@@ -110,6 +111,6 @@ export const aboutContent: AboutPageContent = {
     description:
       "Schedule a 30-minute walkthrough with Naveen to see how Plainflow untangles multi-entity closes in production.",
     buttonLabel: "Book a demo",
-    buttonHref: "/book-a-demo",
+    buttonHref: siteConfig.bookDemoHref,
   },
 };

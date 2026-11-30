@@ -35,7 +35,7 @@ function findArticle(slug: string): (BlogArticleItem & { detail?: BlogArticleDet
       date: blogContent.featured.date,
       isoDate: blogContent.featured.isoDate,
       readTime: blogContent.featured.readTime,
-      image: "/images/blog/ai-in-finance.jpg",
+      image: "/images/blog/ai-in-finance.webp",
       author: blogContent.featured.author,
       detail: blogContent.featured.detail || openVsClosedAiDetail,
     };

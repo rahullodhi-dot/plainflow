@@ -3,6 +3,8 @@
  * The production URL is read from the environment so preview deployments
  * can point to their own domain.
  */
+const calendlyUrl = "https://calendly.com/plainflow-intro/30min";
+
 export const siteConfig = {
   name: "Plainflow",
   tagline: "Complexity untangled.",
@@ -15,7 +17,9 @@ export const siteConfig = {
     width: 908,
     height: 173,
   },
-  calendlyUrl: "https://calendly.com/plainflow-intro/30min",
-  // Book a demo links point to /book-a-demo, which redirects directly to Calendly
-  bookDemoHref: "/book-a-demo",
+  calendlyUrl,
+  // Book a demo links go straight to Calendly. Linking to /book-a-demo instead made Next.js
+  // prefetch its redirect in the background, which the CSP blocks (console error on every page).
+  // The /book-a-demo route still redirects, so old links keep working.
+  bookDemoHref: calendlyUrl,
 } as const;

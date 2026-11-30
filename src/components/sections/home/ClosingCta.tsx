@@ -43,7 +43,7 @@ export function ClosingCta() {
       >
         <div className="absolute -top-[3%] -left-[3%] h-[106%] w-[106%] opacity-45">
           <Image
-            src="/images/closing-cta-bg.jpg"
+            src="/images/closing-cta-bg.webp"
             alt=""
             fill
             className="object-cover contrast-[1.08] brightness-[0.78] grayscale-[0.3]"

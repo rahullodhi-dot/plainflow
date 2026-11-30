@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import type { CaseStudiesPageContent } from "@/types";
 
 /**
@@ -71,10 +72,10 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       ],
       videoCtaLabel: "Customer videos",
       videoImages: [
-        "/images/case-studies/ct-1.jpg",
-        "/images/case-studies/ct-2.jpg",
-        "/images/case-studies/ct-3.jpg",
-        "/images/case-studies/ct-4.jpg",
+        "/images/case-studies/ct-1.webp",
+        "/images/case-studies/ct-2.webp",
+        "/images/case-studies/ct-3.webp",
+        "/images/case-studies/ct-4.webp",
       ],
     },
   },
@@ -101,7 +102,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         text: "Plainflow streamlined management reporting across divisions and countries.",
         role: "Finance leader, medical device company",
       },
-      image: "/images/case-studies/medical-device.jpg",
+      image: "/images/case-studies/medical-device.webp",
       badge: {
         value: "36",
         label: "entities",
@@ -150,7 +151,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
           "Consistent reporting across 8 countries",
         ],
         videoTitle: "How a medical device company runs one close across 36 entities",
-        videoPoster: "/images/case-studies/video-medical.jpg",
+        videoPoster: "/images/case-studies/video-medical.webp",
       },
     },
     {
@@ -169,7 +170,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         text: "Bring clarity to our messy data ingestion systems.",
         role: "Finance leader, student lending platform",
       },
-      image: "/images/case-studies/student-lending.jpg",
+      image: "/images/case-studies/student-lending.webp",
       badge: {
         value: "Clean",
         label: "data ingestion",
@@ -218,7 +219,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
           "Time spent on analysis, not clean-up",
         ],
         videoTitle: "How a student lending platform brought clarity to data ingestion",
-        videoPoster: "/images/case-studies/video-lending.jpg",
+        videoPoster: "/images/case-studies/video-lending.webp",
       },
     },
     {
@@ -237,7 +238,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         text: "Rapidly curb rampant fraud.",
         role: "Finance leader, international payments company",
       },
-      image: "/images/case-studies/international-payments.jpg",
+      image: "/images/case-studies/international-payments.webp",
       badge: {
         value: "Live",
         label: "fraud alerts",
@@ -286,7 +287,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
           "One shared view for finance and risk",
         ],
         videoTitle: "How an international payments company curbs fraud in real time",
-        videoPoster: "/images/case-studies/video-payments.jpg",
+        videoPoster: "/images/case-studies/video-payments.webp",
       },
     },
   ],
@@ -301,7 +302,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       speaker: "Finance leader",
       role: "Medical device company",
       tag: "Featured",
-      poster: "/images/case-studies/featured-video.jpg",
+      poster: "/images/case-studies/featured-video.webp",
       videoSrc: "/videos/founder-message.mp4",
     },
     videos: [
@@ -311,7 +312,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         speaker: "Finance leader",
         role: "Medical device company",
         tag: "MD",
-        poster: "/images/case-studies/video-medical.jpg",
+        poster: "/images/case-studies/video-medical.webp",
       },
       {
         id: "v2",
@@ -319,7 +320,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         speaker: "Finance leader",
         role: "Student lending platform",
         tag: "SL",
-        poster: "/images/case-studies/video-lending.jpg",
+        poster: "/images/case-studies/video-lending.webp",
       },
       {
         id: "v3",
@@ -327,7 +328,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         speaker: "Finance leader",
         role: "International payments company",
         tag: "IP",
-        poster: "/images/case-studies/video-payments.jpg",
+        poster: "/images/case-studies/video-payments.webp",
       },
     ],
   },
@@ -364,7 +365,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       title: "Still have a question?",
       description: "Ask Naveen directly on a 30-minute call.",
       buttonLabel: "Book a demo",
-      buttonHref: "/book-a-demo",
+      buttonHref: siteConfig.bookDemoHref,
       allQuestionsLabel: "All questions →",
       allQuestionsHref: "/faq",
     },
@@ -413,7 +414,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       "Book a 30-minute walkthrough and we will show you what your close could look like.",
     primaryCta: {
       label: "Book a demo",
-      href: "/book-a-demo",
+      href: siteConfig.bookDemoHref,
     },
     secondaryCta: {
       label: "Browse CFO Guides",

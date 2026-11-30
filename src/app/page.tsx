@@ -3,6 +3,7 @@ import { Header } from "@/components/layout/Header";
 import { ClosingCta } from "@/components/sections/home/ClosingCta";
 import { FounderVideo } from "@/components/sections/home/FounderVideo";
 import { Hero } from "@/components/sections/home/Hero";
+import { HomeStickyHeader } from "@/components/sections/home/HomeStickyHeader";
 import { HomeCaseStudies } from "@/components/sections/home/HomeCaseStudies";
 import { HomeFaq } from "@/components/sections/home/HomeFaq";
 import { HowItWorks } from "@/components/sections/home/how-it-works/HowItWorks";
@@ -29,6 +30,7 @@ export default function HomePage() {
           }
           howItWorks={<HowItWorks bare />}
         />
+        <HomeStickyHeader />
         <FounderVideo />
         <HomeCaseStudies />
         <HomeFaq />

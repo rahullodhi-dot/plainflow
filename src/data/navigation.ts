@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import type { FooterContent, NavItem } from "@/types";
 
 /**
@@ -50,7 +51,7 @@ export const footerContent: FooterContent = {
   contact: {
     title: "Get in touch",
     ctaLabel: "Book a demo",
-    ctaHref: "/book-a-demo",
+    ctaHref: siteConfig.bookDemoHref,
   },
   copyright: "© 2026 Plainflow",
   compliance: {

@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import type { SolutionsPageContent } from "@/types";
 
 /**
@@ -23,7 +24,7 @@ export const solutionsContent: SolutionsPageContent = {
       "Plainflow handles the exceptions, workarounds and judgment calls behind every close. Pick the problem you’re solving.",
     primaryCta: {
       label: "Book a demo",
-      href: "/book-a-demo",
+      href: siteConfig.bookDemoHref,
     },
     secondaryCta: {
       label: "See customer stories",
@@ -54,7 +55,7 @@ export const solutionsContent: SolutionsPageContent = {
         linkText: "Medical device company · 36 entities, 8 countries",
         linkHref: "/case-studies",
       },
-      image: "/images/solutions/01-consolidation.jpg",
+      image: "/images/solutions/01-consolidation.webp",
       chip: {
         primary: "36 entities",
         secondary: "Consolidated",
@@ -82,7 +83,7 @@ export const solutionsContent: SolutionsPageContent = {
         linkText: "CFO Guide · Intercompany eliminations, explained",
         linkHref: "/cfo-guides",
       },
-      image: "/images/solutions/02-intercompany.jpg",
+      image: "/images/solutions/02-intercompany.webp",
       chip: {
         primary: "Intercompany",
         secondary: "Matched",
@@ -110,7 +111,7 @@ export const solutionsContent: SolutionsPageContent = {
         linkText: "“Plainflow streamlined management reporting across divisions and countries.”",
         linkHref: "/case-studies",
       },
-      image: "/images/solutions/03-reporting.jpg",
+      image: "/images/solutions/03-reporting.webp",
       chip: {
         primary: "Board pack",
         secondary: "Ready",
@@ -138,7 +139,7 @@ export const solutionsContent: SolutionsPageContent = {
         linkText: "Medical device company · preparing for IPO",
         linkHref: "/case-studies",
       },
-      image: "/images/solutions/04-audit.jpg",
+      image: "/images/solutions/04-audit.webp",
       chip: {
         primary: "Figure traced",
         secondary: "Source transaction",
@@ -166,7 +167,7 @@ export const solutionsContent: SolutionsPageContent = {
         linkText: "Student lending platform",
         linkHref: "/case-studies",
       },
-      image: "/images/solutions/05-data.jpg",
+      image: "/images/solutions/05-data.webp",
       chip: {
         primary: "Sources",
         secondary: "Consistent",
@@ -194,7 +195,7 @@ export const solutionsContent: SolutionsPageContent = {
         linkText: "International payments company",
         linkHref: "/case-studies",
       },
-      image: "/images/solutions/06-risk.jpg",
+      image: "/images/solutions/06-risk.webp",
       chip: {
         primary: "Alert",
         secondary: "Raised in real time",
@@ -235,7 +236,7 @@ export const solutionsContent: SolutionsPageContent = {
       title: "Still have a question?",
       description: "Ask Naveen directly on a 30-minute call.",
       buttonLabel: "Book a demo",
-      buttonHref: "/book-a-demo",
+      buttonHref: siteConfig.bookDemoHref,
       allQuestionsLabel: "All questions →",
       allQuestionsHref: "/faq",
     },
@@ -290,7 +291,7 @@ export const solutionsContent: SolutionsPageContent = {
     subtitle: "A 30-minute walkthrough on a structure like yours. Messy parts included.",
     primaryCta: {
       label: "Book a demo",
-      href: "/book-a-demo",
+      href: siteConfig.bookDemoHref,
     },
     secondaryCta: {
       label: "Read the FAQ",

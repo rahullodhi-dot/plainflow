@@ -263,10 +263,10 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
                 >
                   {(
                     stage.videoImages || [
-                      "/images/case-studies/ct-1.jpg",
-                      "/images/case-studies/ct-2.jpg",
-                      "/images/case-studies/ct-3.jpg",
-                      "/images/case-studies/ct-4.jpg",
+                      "/images/case-studies/ct-1.webp",
+                      "/images/case-studies/ct-2.webp",
+                      "/images/case-studies/ct-3.webp",
+                      "/images/case-studies/ct-4.webp",
                     ]
                   ).map((imgSrc, idx) => (
                     <span

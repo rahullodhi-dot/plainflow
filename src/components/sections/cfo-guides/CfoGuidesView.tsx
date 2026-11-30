@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
 import { CfoFaq } from "./CfoFaq";
 import { CfoGuidesHero } from "./CfoGuidesHero";
@@ -8,7 +8,7 @@ import { CfoNewsletter } from "./CfoNewsletter";
 import { FeaturedFieldGuide } from "./FeaturedFieldGuide";
 import { GuideDownloadModal } from "./GuideDownloadModal";
 import { GuideLibrary } from "./GuideLibrary";
-import type { CfoGuideItem, CfoGuidesPageContent } from "@/types";
+import type { CfoGuideDownload, CfoGuideItem, CfoGuidesPageContent } from "@/types";
 
 interface CfoGuidesViewProps {
   content: CfoGuidesPageContent;
@@ -17,52 +17,50 @@ interface CfoGuidesViewProps {
 /**
  * CFO Guides interactive view.
  *
- * Coordinates modal drawer opening for reading and downloading any playbook in the library.
+ * Opens the download form for the featured field guide or any guide in the library.
  */
 export function CfoGuidesView({ content }: CfoGuidesViewProps) {
-  const { hero, featured, library, newsletter, faq } = content;
-  const [selectedGuide, setSelectedGuide] = useState<CfoGuideItem | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const { hero, featured, library, downloadForm, newsletter, faq } = content;
+  const [selectedGuide, setSelectedGuide] = useState<CfoGuideDownload | null>(null);
 
   const handleOpenFeatured = () => {
-    // Open first guide or default guide for featured
-    setSelectedGuide(library.guides[0]);
-    setIsModalOpen(true);
+    setSelectedGuide({
+      title: featured.title,
+      coverImage: featured.coverImage,
+      meta: featured.downloadMeta,
+      pdfUrl: featured.pdfUrl,
+    });
   };
 
   const handleSelectGuide = (guide: CfoGuideItem) => {
-    setSelectedGuide(guide);
-    setIsModalOpen(true);
+    setSelectedGuide({
+      title: guide.title,
+      coverImage: guide.image,
+      meta: downloadForm.guideMetaTemplate
+        .replace("{format}", guide.format)
+        .replace("{pages}", String(guide.pages)),
+      pdfUrl: guide.pdfUrl ?? featured.pdfUrl,
+    });
   };
+
+  const handleClose = useCallback(() => setSelectedGuide(null), []);
 
   return (
     <>
-      {/* 1. Hero */}
       <CfoGuidesHero hero={hero} />
 
-      {/* 2. Featured Field Guide */}
-      <FeaturedFieldGuide
-        featured={featured}
-        onOpenGuide={handleOpenFeatured}
-      />
+      <FeaturedFieldGuide featured={featured} onOpenGuide={handleOpenFeatured} />
 
-      {/* 3. Library Grid */}
-      <GuideLibrary
-        library={library}
-        onSelectGuide={handleSelectGuide}
-      />
+      <GuideLibrary library={library} onSelectGuide={handleSelectGuide} />
 
-      {/* 4. Newsletter */}
       <CfoNewsletter newsletter={newsletter} />
 
-      {/* 5. FAQ */}
       <CfoFaq faq={faq} />
 
-      {/* 6. Download Modal Drawer */}
       <GuideDownloadModal
         guide={selectedGuide}
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        content={downloadForm}
+        onClose={handleClose}
       />
     </>
   );

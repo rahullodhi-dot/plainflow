@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import type {
   ClosingCtaContent,
   FounderVideoContent,
@@ -184,7 +185,7 @@ export const founderVideoContent: FounderVideoContent = {
     "Our founder shares how Plainflow helps finance teams simplify complexity and decide with confidence.",
   video: {
     src: "/videos/founder-message.mp4",
-    poster: "/images/founder-video-poster.jpg",
+    poster: "/images/founder-video-poster.webp",
     posterAlt: "Building financial clarity with AI, a message from Naveen Agnihotri",
     durationLabel: "Watch · 0:35",
     ariaLabel: "Play the founder message video",
@@ -192,7 +193,7 @@ export const founderVideoContent: FounderVideoContent = {
   founder: {
     name: "Naveen Agnihotri",
     role: "Founder & CEO, Plainflow",
-    avatar: "/images/naveen-agnihotri.jpg",
+    avatar: "/images/naveen-agnihotri.webp",
     liveBadge: "Founder message",
     watchAction: "Watch now",
   },
@@ -217,7 +218,7 @@ export const homeCaseStudiesContent: HomeCaseStudiesContent = {
       "Automated consolidation across every entity, cutting reporting time and cost ahead of an IPO.",
     quote: "“Plainflow streamlined management reporting across divisions and countries.”",
     href: "/case-studies",
-    image: "/images/case-study-medical.jpg",
+    image: "/images/case-study-medical.webp",
     imageAlt: "Operating room medical technology",
     stats: [
       { value: "36", label: "entities" },
@@ -234,7 +235,7 @@ export const homeCaseStudiesContent: HomeCaseStudiesContent = {
         "AI agents consolidate data from multiple streams, adding consistency, visibility and alerts.",
       quote: "“Bring clarity to our messy data ingestion systems.”",
       href: "/case-studies",
-      image: "/images/case-study-lending.jpg",
+      image: "/images/case-study-lending.webp",
       imageAlt: "Student using financial technology platform",
       badge: "Consistency",
     },
@@ -246,7 +247,7 @@ export const homeCaseStudiesContent: HomeCaseStudiesContent = {
         "Risk and fraud models plus AI agents monitor activity in real time and raise alerts.",
       quote: "“Rapidly curb rampant fraud.”",
       href: "/case-studies",
-      image: "/images/case-study-payments.jpg",
+      image: "/images/case-study-payments.webp",
       imageAlt: "Security operations center risk dashboard",
       badge: "Real-time alerts",
       liveBadge: true,
@@ -272,7 +273,7 @@ export const homeFaqContent: HomeFaqContent = {
     title: "Still have a question?",
     description: "Ask Naveen directly on a 30-minute call.",
     buttonLabel: "Book a demo",
-    buttonHref: "/book-a-demo",
+    buttonHref: siteConfig.bookDemoHref,
     allQuestionsLabel: "All questions →",
     allQuestionsHref: "/faq",
   },
@@ -343,7 +344,7 @@ export const closingCtaContent: ClosingCtaContent = {
     "See how Plainflow connects to your existing systems. No overhauls, no technical setup.",
   primaryCta: {
     label: "Book a demo",
-    href: "/book-a-demo",
+    href: siteConfig.bookDemoHref,
   },
   secondaryCta: {
     label: "See how it works",

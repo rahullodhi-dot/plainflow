@@ -76,7 +76,7 @@ export function FounderVideoPlayer({ video, founder }: FounderVideoPlayerProps) 
         style={{ transform: "translate(0px, 0px) rotate(-8deg)" }}
       >
         <Image
-          src="/images/founder-pane-left.png"
+          src="/images/founder-pane-left.webp"
           alt=""
           width={150}
           height={173}
@@ -91,7 +91,7 @@ export function FounderVideoPlayer({ video, founder }: FounderVideoPlayerProps) 
         style={{ transform: "translate(0px, 0px) rotate(8deg)" }}
       >
         <Image
-          src="/images/founder-pane-right.png"
+          src="/images/founder-pane-right.webp"
           alt=""
           width={130}
           height={205}
@@ -122,7 +122,8 @@ export function FounderVideoPlayer({ video, founder }: FounderVideoPlayerProps) 
               ref={videoRef}
               src={video.src}
               poster={video.poster}
-              preload="metadata"
+              // The 9 MB file downloads only once the visitor presses play; the poster covers it until then.
+              preload="none"
               playsInline
               controls={isPlaying}
               onPlay={() => setIsPlaying(true)}

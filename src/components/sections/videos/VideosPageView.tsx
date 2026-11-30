@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, ExternalLink, Play, X } from "lucide-react";
+import { ArrowRight, ExternalLink, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -131,68 +131,18 @@ export function VideosPageView({ content }: VideosPageViewProps) {
               type="button"
               onClick={() => openVideo(featuredVideo)}
               aria-label={`${content.hero.playAction}: ${featuredVideo.title}`}
-              className="group relative block aspect-video w-full [container-type:inline-size] overflow-hidden rounded-[1.5rem] bg-surface text-left shadow-[0_3.125rem_5.625rem_-1.875rem_rgba(0,0,0,0.7),0_0_0_1px_rgba(169,203,234,0.7),0_0_5.625rem_rgba(169,203,234,0.22)] transition-transform duration-700 ease-out-expo hover:scale-[1.015] focus-visible:outline-2 focus-visible:outline-sky"
+              className="group relative block aspect-video w-full overflow-hidden rounded-[1.5rem] bg-surface text-left shadow-[0_3.125rem_5.625rem_-1.875rem_rgba(0,0,0,0.7),0_0_0_1px_rgba(169,203,234,0.7),0_0_5.625rem_rgba(169,203,234,0.22)] transition-transform duration-700 ease-out-expo hover:scale-[1.015] focus-visible:outline-2 focus-visible:outline-sky"
             >
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 bg-[radial-gradient(50%_85%_at_24%_62%,rgba(221,43,76,0.62),transparent_70%),radial-gradient(45%_70%_at_100%_0%,rgba(78,159,216,0.3),transparent_70%),linear-gradient(115deg,#3A0914_0%,#1A0D2B_50%,#0A1630_100%)] transition-transform duration-900 ease-out-expo group-hover:scale-[1.03]"
+              {/* The image has a thin dark frame baked in, so it is scaled up slightly to crop it. */}
+              <Image
+                src={content.hero.thumbnail.src}
+                alt={content.hero.thumbnail.alt}
+                width={content.hero.thumbnail.width}
+                height={content.hero.thumbnail.height}
+                priority
+                sizes="(min-width: 1024px) 36.25rem, 100vw"
+                className="absolute inset-0 h-full w-full scale-[1.03] object-cover transition-transform duration-900 ease-out-expo group-hover:scale-[1.06]"
               />
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-size-[9cqw_9cqw] [mask-image:linear-gradient(90deg,black_40%,transparent_90%)]"
-              />
-              <svg
-                viewBox="0 0 160 90"
-                preserveAspectRatio="xMinYMid slice"
-                aria-hidden="true"
-                className="absolute inset-0 h-full w-full text-sky-soft/70 [mask-image:linear-gradient(90deg,black_40%,transparent_75%)]"
-              >
-                <path
-                  d="M0 62 C34 38 58 92 104 58 S140 40 160 50 M0 70 C40 52 66 96 112 66 S146 52 160 60"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="0.35"
-                />
-                <g className="fill-sky">
-                  <circle cx="19.5" cy="55.6" r="1.2" />
-                  <circle cx="47.5" cy="63.8" r="1.2" />
-                  <circle cx="78.8" cy="69.2" r="1.2" />
-                </g>
-              </svg>
-              <span className="absolute left-[9.2%] top-[67.3%] size-[8.6%] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-brand/60 motion-safe:animate-pulse-live" />
-              <span className="absolute left-[9.2%] top-[67.3%] size-[8.6%] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-brand/60 animate-video-ring [animation-delay:1.3s] motion-reduce:animate-none" />
-
-              <span className="absolute inset-y-0 left-0 flex w-[58%] flex-col justify-start gap-[2.6cqw] px-[6.5cqw] pt-[5.5cqw] pb-[16cqw]">
-                <span className="flex items-center gap-[2.4cqw] font-mono text-[max(0.6875rem,2.3cqw)] font-semibold tracking-[0.2em] text-sky-deep uppercase">
-                  <span aria-hidden="true" className="h-0.5 w-[6cqw] bg-sky" />
-                  {content.hero.featuredLabel}
-                </span>
-                <span className="font-display text-[max(1.1875rem,5.6cqw)] leading-[1.08] font-bold tracking-[-0.03em] text-ink">
-                  {featuredVideo.titleLead}{" "}
-                  <span className="text-brand">{featuredVideo.titleHighlight}</span>
-                  {featuredVideo.titleEnd ? ` ${featuredVideo.titleEnd}` : ""}
-                </span>
-                <span className="inline-flex items-center gap-[2.4cqw]">
-                  <span className="flex size-[8.2cqw] min-h-10 min-w-10 items-center justify-center rounded-full bg-brand text-white shadow-[0_1cqw_2.4cqw_rgba(139,0,13,0.35)] transition-colors duration-300 group-hover:bg-brand-bright">
-                    <Play aria-hidden="true" fill="currentColor" className="ml-0.5 size-4" />
-                  </span>
-                  <span className="inline-flex min-h-8 items-center rounded-full bg-white/55 px-[3cqw] font-sans text-[max(0.6875rem,2.2cqw)] font-semibold tracking-[0.16em] text-sky-deep uppercase shadow-[inset_0_0_0_1.5px_var(--color-sky)]">
-                    {content.hero.watchLabel}
-                  </span>
-                </span>
-              </span>
-
-              <span className="absolute bottom-[5cqw] left-[6.5cqw] flex items-center gap-[2.2cqw] text-left">
-                <span aria-hidden="true" className="h-[6.6cqw] min-h-1.5 w-[0.7cqw] min-w-[3px] rounded-sm bg-sky" />
-                <span>
-                  <span className="block font-display text-[max(0.75rem,2.8cqw)] leading-tight font-bold text-ink">
-                    {content.hero.founderName}
-                  </span>
-                  <span className="mt-0.5 block font-sans text-[max(0.6875rem,2.2cqw)] leading-tight text-sky-deep">
-                    {content.hero.founderRole}
-                  </span>
-                </span>
-              </span>
             </button>
           </Reveal>
         </div>

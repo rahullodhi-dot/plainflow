@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import type { FaqPageContent } from "@/types";
 
 /** Questions and answers shown on the full FAQ page. */
@@ -29,7 +30,7 @@ export const faqPageContent: FaqPageContent = {
     title: "Still have a question?",
     description: "Ask Naveen directly on a 30-minute call.",
     buttonLabel: "Book a demo",
-    buttonHref: "/book-a-demo",
+    buttonHref: siteConfig.bookDemoHref,
   },
   categories: [
     {
