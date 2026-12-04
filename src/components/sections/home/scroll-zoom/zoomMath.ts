@@ -9,10 +9,10 @@ import { clamp01, easeInOutCubic } from "@/lib/animation";
     0.00 - 0.34  scrolling also pushes the laptop dashboard to finished
     0.00 - 0.40  push in: the hero grows around the laptop screen until it fills the view
     0.30 - 0.42  the background turns dark
-    0.40 +       everything outside the laptop screen is cropped away
+    0.14 - 0.40  everything outside the laptop screen is cropped away, closing in gradually
     0.50 - 0.78  settle: the screen shrinks and slides onto the How it works panel
     0.66 - 0.86  How it works fades in
-    0.86 - 0.95  the zoomed screen fades out, revealing the real panel underneath
+    0.87 - 0.915 the zoomed screen fades out, revealing the real panel underneath
 */
 
 /** Design pixels of scrolling that the whole zoom takes. */
@@ -21,7 +21,7 @@ export const ZOOM_DISTANCE = 2000;
 export const DESIGN_WIDTH = 1440;
 const HEADER_HEIGHT = 72;
 const HERO_HEIGHT = 828;
-const HOW_IT_WORKS_HEIGHT = 780;
+const HOW_IT_WORKS_HEIGHT = 840;
 
 /** Sizes that only change when the window is resized. */
 export interface ZoomLayout {
@@ -76,6 +76,8 @@ export interface ZoomFrame {
   card: { left: number; top: number; width: number; height: number; radius: number };
   /** Crop to the card once the zoom has pushed in far enough. */
   isCropped: boolean;
+  /** How far the crop has closed in on the card, 0 (no crop) to 1 (exactly the card). */
+  cropAmount: number;
   /** 0 to 1 opacities. */
   darkness: number;
   howItWorks: number;
@@ -108,7 +110,11 @@ export function computeFrame(progress: number, layout: ZoomLayout, targets: Zoom
   const halfWidth = screen.halfWidth * scale;
   const halfHeight = screen.halfHeight * scale;
 
-  const heroCard = 1 - easeInOutCubic((P - 0.86) / 0.09);
+  const heroCard = 1 - easeInOutCubic((P - 0.87) / 0.045);
+
+  // The crop starts closing in part way through the push in, and is complete by P = 0.4
+  const crop = clamp01((pushIn - 0.35) / 0.55);
+  const cropAmount = P > 0.4 ? 1 : crop * crop * (3 - 2 * crop);
 
   return {
     hero: { translateX, translateY, scale },
@@ -119,7 +125,8 @@ export function computeFrame(progress: number, layout: ZoomLayout, targets: Zoom
       height: halfHeight * 2,
       radius: 6 + 16 * settle,
     },
-    isCropped: P > 0.4,
+    isCropped: cropAmount > 0.001,
+    cropAmount,
     darkness: easeInOutCubic((P - 0.3) / 0.12),
     howItWorks: easeInOutCubic((P - 0.66) / 0.2),
     heroCard,

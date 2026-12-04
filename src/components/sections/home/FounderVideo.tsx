@@ -1,13 +1,14 @@
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
+import { siteConfig } from "@/config/site";
 import { founderVideoContent } from "@/data/home";
 
 import { FounderVideoPlayer } from "./FounderVideoPlayer";
 
 /**
- * Founder video section ("Hear from our founder").
+ * Founder video section ("From the founder").
  *
- * Sits directly below the scroll zoom stage on the homepage.
+ * Sits on the homepage after the name band and before the About the founder section.
  * Features an animated video player card with glowing aura,
  * poster preview, and founder credentials.
  *
@@ -51,17 +52,17 @@ export function FounderVideo() {
             <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.015em] text-ink sm:text-4xl lg:mt-5 lg:text-[3rem] lg:leading-[1.2]">
               {title.lead}{" "}
               <span className="text-brand">{title.highlight}</span>
-              {title.end && ` ${title.end}`}
+              {title.end}
             </h2>
 
-            <p className="mt-4 max-w-[35rem] font-sans text-base text-body sm:mt-5 sm:text-lg sm:leading-relaxed">
+            <p className="mt-4 max-w-160 font-sans text-base text-body sm:mt-5 sm:text-lg sm:leading-relaxed">
               {description}
             </p>
           </div>
         </Reveal>
 
         <Reveal delay={150}>
-          <FounderVideoPlayer video={video} founder={founder} />
+          <FounderVideoPlayer video={video} founder={founder} bookHref={siteConfig.bookDemoHref} />
         </Reveal>
       </div>
     </section>

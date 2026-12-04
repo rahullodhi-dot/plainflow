@@ -28,12 +28,25 @@ export interface FooterContent {
     title: string;
     ctaLabel: string;
     ctaHref: string;
+    email: string;
   };
   copyright: string;
   compliance: {
     code: string;
     text: string;
   };
+  /** Company profiles shown as icon links under the brand text. */
+  social: SocialLink[];
+}
+
+/** Social networks the footer has an icon for. */
+export type SocialIconKey = "linkedin" | "youtube";
+
+/** A link to one of Plainflow's social profiles. */
+export interface SocialLink {
+  label: string;
+  href: string;
+  icon: SocialIconKey;
 }
 
 
@@ -52,7 +65,9 @@ export type HeroIconKey =
   | "presentation"
   | "shield-check"
   | "calendar-check"
-  | "clock";
+  | "cloud"
+  | "lock"
+  | "trace";
 
 /** A labelled item with an icon, used for data sources and outcomes. */
 export interface HeroFlowItem {
@@ -92,9 +107,12 @@ export interface HowItWorksContent {
   eyebrow: string;
   title: { lead: string; highlight: string; end: string };
   steps: [HowItWorksStep, HowItWorksStep, HowItWorksStep];
+  /** Short reassurance line between the steps and the button. */
+  assurance: string;
   panelBadge: string;
   controls: { play: string; pause: string; stageLabel: string };
   connect: {
+    /** Keep 4: the animation draws one line per source. */
     sources: string[];
     /** {done} and {total} are replaced with live numbers. */
     progress: string;
@@ -128,16 +146,13 @@ export interface HowItWorksContent {
 
 /** The trust strip under the hero: counted stats first, then short claims with icons. */
 export interface HeroProofContent {
-  /** Numbers that count up, each followed by its word, e.g. 36 "entities,". */
-  stats: { value: number; label: string }[];
-  /** Words after the last stat, e.g. "one report". */
-  statsEnding: string;
+  /** Short claims with an icon. Keep exactly 4: the desktop strip is a four column row. */
   claims: {
     icon: HeroIconKey;
-    /** Optional part shown in the monospace font, e.g. "SOC2". */
-    code?: string;
     text: string;
   }[];
+  /** One line under the claims saying who Plainflow is for. */
+  audience: string;
 }
 
 export interface HeroDashboardContent {
@@ -181,6 +196,8 @@ export interface FounderVideoContent {
     src: string;
     poster: string;
     posterAlt: string;
+    /** Title of the talk, shown under the player with a small live dot. */
+    title: string;
     durationLabel: string;
     ariaLabel: string;
   };
@@ -188,9 +205,29 @@ export interface FounderVideoContent {
     name: string;
     role: string;
     avatar: string;
-    liveBadge: string;
     watchAction: string;
+    bookLabel: string;
   };
+}
+
+/** Name band ("Plain first. Then flow.") between case studies and the founder video. */
+export interface NameBandContent {
+  eyebrow: string;
+  /** Each entry is one line on desktop; phones run them together. */
+  titleLines: string[];
+  description: string;
+}
+
+/** About the founder section on the homepage. */
+export interface FounderAboutContent {
+  eyebrow: string;
+  name: { lead: string; highlight: string };
+  role: string;
+  bio: string;
+  photo: { src: string; alt: string; width: number; height: number };
+  /** Short credential chips, e.g. universities. */
+  credentials: string[];
+  ctaLabel: string;
 }
 
 /** A single case study preview item on the homepage. */
@@ -209,12 +246,41 @@ export interface HomeCaseStudyItem {
   pills?: string[];
 }
 
-/** Content for the case studies preview section on the homepage. */
-export interface HomeCaseStudiesContent {
+/** A numbered reason card in the homepage "Why Plainflow" section. */
+export interface WhyPlainflowCard {
+  title: string;
+  description: string;
+}
+
+/** Content for the "Why Plainflow" section on the homepage. */
+export interface WhyPlainflowContent {
   eyebrow: string;
+  /** Heading split so the highlighted words can be coloured, e.g. lead + "one tool" + ".". */
   title: {
     lead: string;
     highlight: string;
+    end: string;
+  };
+  description: string;
+  /** Keep 4: desktop shows them as one row of four columns. */
+  cards: WhyPlainflowCard[];
+  /** Dark band under the cards aimed at advisory firms. */
+  partner: {
+    title: string;
+    description: string;
+    ctaLabel: string;
+  };
+}
+
+/** Content for the case studies preview section on the homepage. */
+export interface HomeCaseStudiesContent {
+  eyebrow: string;
+  /** Two lines on tablet and desktop; the highlighted word ends the second line. */
+  title: {
+    firstLine: string;
+    secondLine: string;
+    highlight: string;
+    end: string;
   };
   description: string;
   featured: HomeCaseStudyItem;
@@ -337,16 +403,8 @@ export interface VideosPageContent {
   videos: VideoLibraryItem[];
 }
 
-/** Brand band banner copy ("The name, explained"). */
-export interface BrandBandContent {
-  eyebrow: string;
-  title: string;
-  description: string;
-}
-
 /** FAQ section content on the homepage. */
 export interface HomeFaqContent {
-  brandBand: BrandBandContent;
   eyebrow: string;
   title: string;
   subtitle: string;
@@ -361,18 +419,14 @@ export interface HomeFaqContent {
   items: FaqItem[];
 }
 
-/** A pillar card in the "Why Plainflow" strip. */
-export interface WhyPlainflowPillar {
-  title: string;
-  description: string;
-}
-
 /** Content for the closing CTA section on the homepage. */
 export interface ClosingCtaContent {
   eyebrow: string;
+  /** The badge word sits in a red box at the end of the heading. */
   title: {
     lead: string;
     badge: string;
+    end: string;
   };
   description: string;
   primaryCta: {
@@ -383,9 +437,6 @@ export interface ClosingCtaContent {
     label: string;
     href: string;
   };
-  trustStatement: string;
-  pillarsEyebrow: string;
-  pillars: [WhyPlainflowPillar, WhyPlainflowPillar, WhyPlainflowPillar, WhyPlainflowPillar];
 }
 
 /** A single use case on the Solutions page. */

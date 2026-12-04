@@ -74,6 +74,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/youtube",
+        destination: "https://youtube.com/@PlainflowAI",
+        permanent: true,
+      },
+      {
         source: "/book-a-demo",
         destination: "https://calendly.com/plainflow-intro/30min",
         permanent: false,

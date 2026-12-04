@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Logo } from "@/components/layout/Logo";
 import { ButtonLink } from "@/components/ui/Button";
+import { SocialIcon } from "@/components/ui/SocialIcon";
 import { footerContent } from "@/data/navigation";
 
 /**
@@ -14,7 +15,7 @@ import { footerContent } from "@/data/navigation";
  * All links and copy originate from src/data/navigation.ts (footerContent).
  */
 export function Footer() {
-  const { tagline, description, services, company, contact, copyright, compliance } =
+  const { tagline, description, services, company, contact, copyright, compliance, social } =
     footerContent;
 
   return (
@@ -24,16 +25,34 @@ export function Footer() {
     >
       <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-20">
         {/* Main 4-column navigation grid */}
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-12">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.2fr_0.8fr_1fr] lg:gap-10">
           {/* Brand info */}
           <div>
             <Logo className="w-[8.25rem]" />
-            <p className="mt-5.5 font-display text-base font-semibold text-ink">
+            <p className="mt-5.5 max-w-75 font-sans text-base leading-normal font-semibold text-ink">
               {tagline}
             </p>
-            <p className="mt-3 max-w-[20rem] font-sans text-sm leading-relaxed text-muted">
+            <p className="mt-3 max-w-80 font-sans text-sm leading-relaxed text-muted">
               {description}
             </p>
+
+            {/* Social profiles, opening in a new tab */}
+            <ul className="mt-5 flex items-center gap-2.5">
+              {social.map((profile) => (
+                <li key={profile.href}>
+                  <a
+                    href={profile.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={profile.label}
+                    title={profile.label}
+                    className="flex size-10 items-center justify-center rounded-full bg-white text-ink shadow-[inset_0_0_0_0.0625rem_var(--color-line-strong)] transition-colors duration-300 hover:bg-brand hover:text-white hover:shadow-none"
+                  >
+                    <SocialIcon icon={profile.icon} className="size-4.5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Services column */}
@@ -91,6 +110,12 @@ export function Footer() {
                 {contact.ctaLabel}
               </ButtonLink>
             </div>
+            <a
+              href={`mailto:${contact.email}`}
+              className="mt-4 block font-sans text-[0.9375rem] text-[#2E2E33] transition-colors hover:text-brand"
+            >
+              {contact.email}
+            </a>
           </div>
         </div>
 

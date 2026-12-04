@@ -79,12 +79,13 @@ other items. Limits that exist because of the design:
   The line drawing and chip positions are designed for four rows.
 - `heroDashboard.metrics`: keep exactly 3 (the screen shows a three column grid).
 - `heroDashboard.sidebar`: up to 6 short labels fit on the laptop screen.
-- `heroProof` (strip under the hero): keep 2 stats and 2 claims. The strip is one
-  fixed-height row on desktop and must stay inside the first screen.
+- `heroProof` (strip under the hero): keep exactly 4 claims and one short audience line.
+  The strip has a fixed height on desktop and must stay inside the first screen.
 
 ### How it works section (`howItWorksContent` in `src/data/home.ts`)
 - `steps`: exactly 3 (Connect, Consolidate, Report). Each has a title, description and caption.
-- `connect.sources` comes from `heroSources`, so it always has 4 items. Change sources in `heroSources`.
+- `connect.sources`: keep exactly 4 short labels. The animation draws one line per source.
+- `assurance`: one short line shown between the steps and the Book a demo button.
 - `consolidate.entities`: keep 6. The table is sized for six rows. The consolidated total is
   the sum of the balances, so it updates by itself.
 - `consolidate.statuses`: exactly 4, in order; the last one is the finished state.

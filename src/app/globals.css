@@ -52,6 +52,7 @@
   /* Hero entrance: the heading line rises out of a mask, other text fades up */
   --animate-line-rise: line-rise 0.95s var(--ease-out-expo) both;
   --animate-fade-up: fade-up 0.8s var(--ease-out-expo) both;
+  --animate-hero-flow: hero-flow 1.5s linear infinite;
   --animate-faq-drift: faq-drift 30s linear infinite;
 
   /* Section content rising into view the first time it scrolls on screen */
@@ -130,6 +131,16 @@
   @keyframes faq-drift {
     to {
       background-position: 1.625rem 1.625rem;
+    }
+  }
+
+  /* Mobile hero dotted lines: slides 4 dot cycles (0.6 + 6.4 = 7 each) forward continuously */
+  @keyframes hero-flow {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -28;
     }
   }
 

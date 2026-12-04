@@ -53,14 +53,23 @@ export function HowItWorksInteractive({ content, intro, cta }: HowItWorksInterac
   const isRunning = isPlaying && isInView && !reducedMotion;
 
   useEffect(() => {
-    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setReducedMotion(prefersReducedMotion);
 
     const root = rootRef.current;
     if (!root) return;
-    const observer = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting));
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsInView(entry.isIntersecting);
+      // Leaving the screen rewinds to the first step, so each visit starts from Connect
+      if (!entry.isIntersecting) {
+        setStep(0);
+        setIsPlaying(true);
+        clock.set(prefersReducedMotion ? STEP_DURATION : 0);
+      }
+    });
     observer.observe(root);
     return () => observer.disconnect();
-  }, []);
+  }, [clock]);
 
   // A new step starts from zero; with reduced motion it is shown finished straight away
   useEffect(() => {
@@ -137,7 +146,7 @@ export function HowItWorksInteractive({ content, intro, cta }: HowItWorksInterac
           <div>
             {intro}
 
-            <div className="mt-11 hidden lg:block">
+            <div className="mt-6.5 hidden lg:block">
               <StepAccordion steps={content.steps} active={step} onSelect={selectStep} />
             </div>
             <div className="lg:hidden">

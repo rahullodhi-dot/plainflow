@@ -44,15 +44,14 @@ export function Hero() {
           dashClassName="hidden lg:block"
           className="justify-center leading-[1.6] lg:animate-fade-up"
         >
-          {eyebrow.start} <span className="hidden lg:inline">{eyebrow.desktopOnly} </span>
-          {eyebrow.end}
+          {eyebrow}
         </Eyebrow>
 
         <h1
           id="hero-title"
           className={
             "mt-3.5 text-[2.375rem] leading-[1.18] font-semibold tracking-[-0.015em] text-ink " +
-            "sm:text-[3.75rem] lg:mt-4 lg:text-[4rem] lg:leading-[1.1] lg:tracking-[-0.02em] lg:whitespace-nowrap"
+            "sm:text-[3.75rem] lg:mt-4 lg:text-[2.875rem] lg:leading-[1.12] lg:tracking-[-0.02em] lg:whitespace-nowrap"
           }
         >
           {/*
@@ -69,7 +68,7 @@ export function Hero() {
         <p
           className={
             "mx-auto mt-4 max-w-140 text-base leading-[1.6] text-body sm:text-lg " +
-            "lg:mt-3.5 lg:max-w-175 lg:animate-fade-up lg:text-[1.1875rem] lg:leading-[1.55] lg:[animation-delay:900ms]"
+            "lg:mt-3.5 lg:max-w-245 lg:animate-fade-up lg:text-[1.0625rem] lg:leading-[1.55] lg:[animation-delay:900ms]"
           }
         >
           {description}

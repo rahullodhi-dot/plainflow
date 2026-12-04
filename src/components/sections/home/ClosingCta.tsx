@@ -9,28 +9,18 @@ import { closingCtaContent } from "@/data/home";
  * Closing call-to-action section on the homepage.
  *
  * Sits directly above the footer.
- * Features a high-contrast dark atmosphere with brand red ambient radiance,
- * headline with highlighted red tag, dual CTAs, trust statement,
- * and a 4-pillar "Why Plainflow" frosted glass grid.
+ * Dark background with soft brand red light, a headline with one word in a red box,
+ * a short description and two calls to action (book a demo, or write to us).
  *
  * All text and links come from src/data/home.ts (closingCtaContent).
  */
 export function ClosingCta() {
-  const {
-    eyebrow,
-    title,
-    description,
-    primaryCta,
-    secondaryCta,
-    trustStatement,
-    pillarsEyebrow,
-    pillars,
-  } = closingCtaContent;
+  const { eyebrow, title, description, primaryCta, secondaryCta } = closingCtaContent;
 
   return (
     <section
       id="contact"
-      className="relative overflow-hidden contain-paint pt-24 pb-28 text-center text-white sm:pt-28 sm:pb-32 lg:pt-[6.5rem] lg:pb-[7.5rem]"
+      className="relative overflow-hidden contain-paint py-16 text-center text-white sm:py-20 lg:pt-21 lg:pb-24"
       style={{
         background:
           "radial-gradient(60% 70% at 80% 0%, rgba(139,0,13,0.42), rgba(139,0,13,0) 70%), radial-gradient(55% 65% at 0% 100%, rgba(139,0,13,0.24), rgba(78,159,216,0) 70%), linear-gradient(180deg, #0A0A0E, #050507)",
@@ -97,19 +87,20 @@ export function ClosingCta() {
           </div>
 
           {/* Headline */}
-          <h2 className="mx-auto mt-5 max-w-[56.25rem] font-display text-4xl font-semibold tracking-[-0.015em] text-white sm:text-5xl lg:mt-5.5 lg:text-[3.25rem] lg:leading-[1.2]">
+          <h2 className="mx-auto mt-5 max-w-250 font-display text-4xl font-semibold tracking-[-0.015em] text-white sm:text-5xl lg:text-[3.125rem] lg:leading-[1.2]">
             {title.lead}{" "}
-            <span className="inline-block rounded-[0.2em] border-t border-white/25 bg-brand px-3 py-0.5 text-white shadow-[0_10px_26px_-8px_rgba(179,18,30,0.7)]">
+            <span className="inline-block rounded-[0.2em] bg-brand px-[0.22em] pb-[0.06em] text-white shadow-[0_0.625rem_1.625rem_-0.5rem_rgba(179,18,30,0.7),inset_0_0.0625rem_0_rgba(255,255,255,0.25)]">
               {title.badge}
             </span>
+            {title.end}
           </h2>
 
-          <p className="mx-auto mt-6 max-w-[38.75rem] font-sans text-base leading-relaxed text-white/75 sm:text-lg">
+          <p className="mx-auto mt-4.5 max-w-190 font-sans text-base leading-relaxed text-white/75 sm:text-[1.0625rem]">
             {description}
           </p>
 
           {/* Action CTAs */}
-          <div className="mt-9.5 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
             <ButtonLink
               href={primaryCta.href}
               variant="primary"
@@ -126,46 +117,10 @@ export function ClosingCta() {
               variant="secondary"
               shape="pill"
               size="md"
-              className="h-14 border-white/35 px-7.5 text-base text-white shadow-none hover:bg-white/10 hover:shadow-none before:hidden"
+              className="h-14 px-7.5 text-base text-white shadow-[inset_0_0_0_0.09375rem_rgba(255,255,255,0.35)] hover:bg-white/10 hover:shadow-[inset_0_0_0_0.09375rem_rgba(255,255,255,0.7)] before:hidden"
             >
               {secondaryCta.label}
             </ButtonLink>
-          </div>
-
-          {/* Trust points */}
-          <p className="mt-8.5 font-sans text-sm text-white/60 sm:text-[0.9375rem]">
-            {trustStatement}
-          </p>
-        </Reveal>
-
-        {/* Why Plainflow 4-Pillar Grid */}
-        <Reveal delay={200}>
-          <p className="mt-16 mb-6.5 font-mono text-xs font-medium tracking-[0.08em] text-white/55 uppercase sm:mt-19">
-            {pillarsEyebrow}
-          </p>
-
-          <div className="grid grid-cols-1 gap-5 text-left sm:grid-cols-2 lg:grid-cols-4">
-            {pillars.map((pillar) => (
-              <div
-                key={pillar.title}
-                className="rounded-[1.25rem] border border-white/15 p-6.5 shadow-lg backdrop-blur-md sm:p-7"
-                style={{
-                  background:
-                    "linear-gradient(160deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%)",
-                }}
-              >
-                <span
-                  aria-hidden="true"
-                  className="mb-4.5 block h-0.5 w-7 bg-brand-bright"
-                />
-                <p className="font-sans text-lg font-semibold text-white">
-                  {pillar.title}
-                </p>
-                <p className="mt-2.5 font-sans text-sm leading-relaxed text-white/70 sm:text-[0.9375rem]">
-                  {pillar.description}
-                </p>
-              </div>
-            ))}
           </div>
         </Reveal>
       </div>

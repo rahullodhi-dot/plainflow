@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
 
 import type { FounderVideoContent } from "@/types";
@@ -8,6 +9,8 @@ import type { FounderVideoContent } from "@/types";
 interface FounderVideoPlayerProps {
   video: FounderVideoContent["video"];
   founder: FounderVideoContent["founder"];
+  /** Where the "Book 30 minutes" button goes. */
+  bookHref: string;
 }
 
 /**
@@ -21,7 +24,7 @@ interface FounderVideoPlayerProps {
  *
  * Used inside FounderVideo.tsx on the homepage.
  */
-export function FounderVideoPlayer({ video, founder }: FounderVideoPlayerProps) {
+export function FounderVideoPlayer({ video, founder, bookHref }: FounderVideoPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -164,8 +167,17 @@ export function FounderVideoPlayer({ video, founder }: FounderVideoPlayerProps) 
         </div>
       </div>
 
-      {/* Founder info and action strip below video */}
-      <div className="mt-5 flex flex-col gap-4 text-left sm:flex-row sm:items-center sm:justify-between sm:gap-6 lg:mt-6.5">
+      {/* Title of the talk, with a small live dot */}
+      <p className="mt-5 flex items-center gap-2.5 text-left text-sm text-body">
+        <span aria-hidden="true" className="relative flex size-2 flex-none">
+          <span className="animate-pulse-live absolute inline-flex size-full rounded-full bg-brand opacity-75" />
+          <span className="relative inline-flex size-2 rounded-full bg-brand" />
+        </span>
+        {video.title}
+      </p>
+
+      {/* Founder info and actions below the title */}
+      <div className="mt-3.5 flex flex-col gap-4 text-left sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <div className="flex items-center gap-3.5">
           <div className="relative h-11 w-11 flex-none overflow-hidden rounded-full ring-2 ring-white shadow-sm ring-offset-2 ring-offset-brand">
             <Image
@@ -186,25 +198,21 @@ export function FounderVideoPlayer({ video, founder }: FounderVideoPlayerProps) 
           </div>
         </div>
 
-        <div className="flex items-center gap-5 text-sm text-body">
-          <span className="inline-flex items-center gap-2.5">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-pulse-live absolute inline-flex h-full w-full rounded-full bg-brand opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
-            </span>
-            <span>{founder.liveBadge}</span>
-          </span>
-
-          <span aria-hidden="true" className="h-4 w-px bg-line" />
-
+        <div className="flex flex-wrap items-center gap-4 text-sm sm:gap-5.5">
           <button
             type="button"
             onClick={handlePlay}
-            className="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-brand transition-colors hover:text-brand-hover"
+            className="inline-flex cursor-pointer items-center gap-2 font-semibold text-brand transition-colors hover:text-brand-hover"
           >
             {founder.watchAction}
             <span aria-hidden="true">→</span>
           </button>
+          <Link
+            href={bookHref}
+            className="inline-flex h-10 items-center rounded-full bg-brand px-4.5 font-semibold whitespace-nowrap text-white transition-colors hover:bg-brand-hover"
+          >
+            {founder.bookLabel}
+          </Link>
         </div>
       </div>
     </div>

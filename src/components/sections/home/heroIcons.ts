@@ -1,9 +1,11 @@
 import {
   CalendarCheck,
   ChartNoAxesColumn,
-  Clock,
+  Cloud,
   Database,
+  GitMerge,
   Layers,
+  Lock,
   Presentation,
   Server,
   Sheet,
@@ -26,5 +28,7 @@ export const heroIcons: Record<HeroIconKey, LucideIcon> = {
   presentation: Presentation,
   "shield-check": ShieldCheck,
   "calendar-check": CalendarCheck,
-  clock: Clock,
+  cloud: Cloud,
+  lock: Lock,
+  trace: GitMerge,
 };

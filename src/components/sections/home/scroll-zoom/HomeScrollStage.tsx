@@ -62,7 +62,7 @@ export function HomeScrollStage({ hero, howItWorks }: HomeScrollStageProps) {
           />
 
           {/* How it works, placed where it will finish so the screen lands on its panel */}
-          <div ref={howItWorksRef} className="relative lg:absolute lg:inset-x-0 lg:z-0 lg:hidden lg:h-[48.75rem] lg:overflow-hidden">
+          <div ref={howItWorksRef} className="relative lg:absolute lg:inset-x-0 lg:z-0 lg:hidden lg:h-[52.5rem] lg:overflow-hidden">
             {howItWorks}
           </div>
         </div>

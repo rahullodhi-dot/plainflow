@@ -132,9 +132,10 @@ export function useScrollZoom(): ScrollZoomRefs {
       // Crop to the screen card. display:none once faded out, which also stops the
       // laptop and wave animations inside, because they only run while visible.
       const clipStyle = heroClip.current.style;
-      const { card } = zoom;
+      const { card, cropAmount } = zoom;
+      const inset = (edge: number) => rem(Math.max(0, edge) * cropAmount);
       clipStyle.clipPath = zoom.isCropped
-        ? `inset(${rem(Math.max(0, card.top))} ${rem(Math.max(0, DESIGN_WIDTH - card.left - card.width))} ${rem(Math.max(0, layout.stageHeight - card.top - card.height))} ${rem(Math.max(0, card.left))} round ${rem(card.radius)})`
+        ? `inset(${inset(card.top)} ${inset(DESIGN_WIDTH - card.left - card.width)} ${inset(layout.stageHeight - card.top - card.height)} ${inset(card.left)} round ${rem(card.radius * cropAmount)})`
         : "";
       clipStyle.opacity = zoom.heroCard.toFixed(3);
       clipStyle.display = zoom.heroCard <= 0 ? "none" : "";

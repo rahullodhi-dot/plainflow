@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import type { HeroDashboardContent, HeroFlowItem } from "@/types";
 
 import { heroIcons } from "./heroIcons";
+import { HeroFlowLines } from "./HeroFlowLines";
 
 interface HeroFlowDiagramProps {
   sources: HeroFlowItem[];
@@ -24,7 +25,7 @@ export function HeroFlowDiagram({ sources, outcomes, dashboard, label, className
   return (
     <div role="group" aria-label={label} className={cn("relative mx-auto mt-9 w-full max-w-160 sm:mt-12", className)}>
       <SourceChips sources={sources} />
-      <JoiningLines count={sources.length} />
+      <HeroFlowLines count={sources.length} />
       <DashboardCard dashboard={dashboard} sources={sources} />
 
       <ul className="mt-3.5 flex flex-wrap justify-center gap-2">
@@ -51,15 +52,16 @@ function SourceChips({ sources }: { sources: HeroFlowItem[] }) {
           <li
             key={source.label}
             className={
-              "flex h-12 items-center gap-2 rounded-[0.875rem] bg-white px-2.5 text-left text-[0.8125rem] font-semibold whitespace-nowrap text-ink " +
+              "flex h-12 min-w-0 items-center gap-1.5 rounded-[0.875rem] bg-white px-2 text-left text-xs font-semibold whitespace-nowrap text-ink " +
               "shadow-[0_0_0_1px_#E7E7EA,0_0.625rem_1.375rem_-1.125rem_rgba(10,10,11,0.4)] " +
+              "min-[390px]:gap-2 min-[390px]:px-2.5 min-[390px]:text-[0.8125rem] " +
               "sm:h-21 sm:flex-col sm:justify-center sm:text-center"
             }
           >
-            <span className="flex size-6.5 flex-none items-center justify-center rounded-full bg-[#F3F3F5] text-body">
-              <Icon aria-hidden="true" strokeWidth={1.8} className="size-[0.9375rem]" />
+            <span className="flex size-6 flex-none items-center justify-center rounded-full bg-[#F3F3F5] text-body min-[390px]:size-6.5">
+              <Icon aria-hidden="true" strokeWidth={1.8} className="size-3.5 min-[390px]:size-[0.9375rem]" />
             </span>
-            {source.label}
+            <span className="truncate">{source.label}</span>
           </li>
         );
       })}
@@ -67,47 +69,21 @@ function SourceChips({ sources }: { sources: HeroFlowItem[] }) {
   );
 }
 
-/**
- * Curves from each chip column down into the middle of the card.
- * preserveAspectRatio="none" stretches the drawing to the full width at any screen size.
- */
-function JoiningLines({ count }: { count: number }) {
-  const WIDTH = 320;
-  const center = WIDTH / 2;
-
-  return (
-    <svg aria-hidden="true" viewBox={`0 0 ${WIDTH} 56`} preserveAspectRatio="none" fill="none" className="mx-auto block h-14 w-full">
-      <defs>
-        <linearGradient id="hero-flow-gradient" x1="0" y1="0" x2="0" y2="56" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#4E9FD8" />
-          <stop offset="1" stopColor="#8B000D" />
-        </linearGradient>
-      </defs>
-      <g stroke="url(#hero-flow-gradient)" strokeWidth="1.6" strokeLinecap="round">
-        {Array.from({ length: count }, (_, index) => {
-          const x = ((index + 0.5) * WIDTH) / count;
-          return <path key={index} d={`M${x} 0 C ${x} 30, ${center} 26, ${center} 56`} />;
-        })}
-      </g>
-    </svg>
-  );
-}
-
 /** The dashboard in its finished state, framed like a device screen. */
 function DashboardCard({ dashboard, sources }: { dashboard: HeroDashboardContent; sources: HeroFlowItem[] }) {
   return (
     <div className="rounded-[1.25rem] bg-[#0D0D12] p-1.5 shadow-[0_1.875rem_3.75rem_-1.875rem_rgba(10,10,11,0.55),0_0_0_1px_rgba(255,255,255,0.08)]">
-      <div className="rounded-[0.9375rem] bg-white p-4 text-left">
+      <div className="rounded-[0.9375rem] bg-white p-3.5 text-left min-[390px]:p-4">
         <div className="flex items-center justify-between gap-2.5">
           <span className="text-[0.9375rem] font-semibold text-ink">{dashboard.title}</span>
-          <span className="rounded-full bg-surface-strong px-2.5 py-1 text-xs font-medium text-[#4A4A52]">{dashboard.badge}</span>
+          <span className="shrink-0 rounded-full bg-surface-strong px-2.5 py-1 text-xs font-medium whitespace-nowrap text-[#4A4A52]">{dashboard.badge}</span>
         </div>
 
         <div className="mt-3 grid grid-cols-3 gap-2">
           {dashboard.metrics.map((metric) => (
-            <div key={metric.label} className="rounded-[0.625rem] bg-panel p-2.5 shadow-[inset_0_0_0_1px_#EBEBEE]">
+            <div key={metric.label} className="min-w-0 rounded-[0.625rem] bg-panel p-2 shadow-[inset_0_0_0_1px_#EBEBEE] min-[390px]:p-2.5">
               <p className="text-xs text-muted">{metric.label}</p>
-              <p className="mt-1 text-[1.0625rem] font-semibold text-ink tabular-nums sm:text-[1.375rem]">{formatMetric(metric)}</p>
+              <p className="mt-1 text-[0.9375rem] font-semibold text-ink tabular-nums min-[390px]:text-[1.0625rem] sm:text-[1.375rem]">{formatMetric(metric)}</p>
             </div>
           ))}
         </div>

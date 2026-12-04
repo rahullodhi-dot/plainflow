@@ -31,21 +31,22 @@ export function HowItWorks({ bare = false }: { bare?: boolean }) {
       <Reveal delay={100}>
         <h2
           id="how-it-works-title"
-          className="mt-3.5 text-[1.75rem] leading-[1.28] font-semibold tracking-[-0.01em] text-balance text-white sm:text-[2.5rem] lg:text-wrap lg:mt-5 lg:text-[2.625rem] lg:leading-[1.2] lg:tracking-[-0.015em]"
+          className="mt-3.5 text-[1.75rem] leading-[1.28] font-semibold tracking-[-0.01em] text-balance text-white sm:text-[2.5rem] lg:text-wrap lg:mt-3.5 lg:text-[2.375rem] lg:leading-[1.18] lg:tracking-[-0.015em]"
         >
           {content.title.lead}{" "}
           <span className="inline-block rounded-[0.2em] bg-brand px-[0.22em] pb-[0.06em] shadow-[0_0.625rem_1.625rem_-0.5rem_rgba(179,18,30,0.7),inset_0_0.0625rem_0_rgba(255,255,255,0.25)]">
             {content.title.highlight}
-          </span>{" "}
-          {content.title.end}
+          </span>
+          {content.title.end && ` ${content.title.end}`}
         </h2>
       </Reveal>
     </>
   );
 
   const cta = (
-    <Reveal delay={400} className="mt-6.5">
-      <ButtonLink href={siteConfig.bookDemoHref} shape="pill" size="md" withArrow className="h-12.5">
+    <Reveal delay={400} className="mt-5 lg:mt-4">
+      <p className="text-sm leading-[1.55] text-white/72 lg:max-w-112.5 lg:leading-[1.5]">{content.assurance}</p>
+      <ButtonLink href={siteConfig.bookDemoHref} shape="pill" size="md" withArrow className="mt-6.5 h-12.5 lg:mt-3.5">
         Book a demo
       </ButtonLink>
     </Reveal>
@@ -56,7 +57,7 @@ export function HowItWorks({ bare = false }: { bare?: boolean }) {
       id="how-it-works"
       aria-labelledby="how-it-works-title"
       className={cn(
-        "relative scroll-mt-18 overflow-hidden px-5 py-14 text-white sm:px-10 sm:py-20 lg:h-[48.75rem] lg:px-20 lg:pt-24 lg:pb-0 " +
+        "relative scroll-mt-18 overflow-hidden px-5 py-14 text-white sm:px-10 sm:py-20 lg:h-[52.5rem] lg:px-20 lg:pt-24 lg:pb-0 " +
         // Near-black with soft brand red light from the top right and bottom left corners
         "bg-[radial-gradient(55%_60%_at_100%_0%,rgba(139,0,13,0.34),rgba(139,0,13,0)_70%),radial-gradient(50%_60%_at_0%_100%,rgba(139,0,13,0.24),rgba(78,159,216,0)_70%),linear-gradient(180deg,#0A0A0E,#0C0C12)]",
         bare && "lg:bg-none",

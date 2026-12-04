@@ -1,6 +1,7 @@
 import { siteConfig } from "@/config/site";
 import type {
   ClosingCtaContent,
+  FounderAboutContent,
   FounderVideoContent,
   HeroDashboardContent,
   HeroFlowItem,
@@ -8,6 +9,8 @@ import type {
   HomeCaseStudiesContent,
   HomeFaqContent,
   HowItWorksContent,
+  NameBandContent,
+  WhyPlainflowContent,
 } from "@/types";
 
 /**
@@ -15,18 +18,13 @@ import type {
  * without touching any markup.
  */
 export const heroContent = {
-  eyebrow: {
-    // Desktop shows the longer label; "and reporting" is dropped on small screens
-    start: "Financial consolidation",
-    desktopOnly: "and reporting",
-    end: "for multi-entity enterprises",
-  },
+  eyebrow: "AI for multi-entity finance teams",
   title: {
-    lead: "Complexity",
-    highlight: "untangled.",
+    lead: "One close across every entity, ERP and",
+    highlight: "spreadsheet.",
   },
   description:
-    "Plainflow brings your ERPs, spreadsheets, and entities into one trusted financial view in days, without replacing a single system.",
+    "Plainflow builds AI agents that consolidate, reconcile and report across the ERPs, entities and spreadsheets in your group. They run inside your own cloud, and every figure traces back to the source transaction.",
   secondaryCta: {
     label: "See how it works",
     href: "#how-it-works",
@@ -86,17 +84,16 @@ export const heroDashboard: HeroDashboardContent = {
   },
 };
 
-/** Trust strip under the hero. Numbers count up when the page loads. */
+/** Trust strip under the hero: four short claims, then who Plainflow is for. */
 export const heroProof: HeroProofContent = {
-  stats: [
-    { value: 36, label: "entities," },
-    { value: 8, label: "countries," },
-  ],
-  statsEnding: "one report",
   claims: [
-    { icon: "clock", text: "Weeks to days" },
-    { icon: "shield-check", code: "SOC2", text: "compliant" },
+    { icon: "shield-check", text: "SOC 2 Type II compliant" },
+    { icon: "cloud", text: "Runs in your cloud" },
+    { icon: "lock", text: "Read-only by default" },
+    { icon: "trace", text: "Every figure traced to source" },
   ],
+  audience:
+    "For finance teams in PE-backed groups, businesses integrating an acquisition, and the advisory firms that serve them.",
 };
 
 /**
@@ -106,35 +103,37 @@ export const heroProof: HeroProofContent = {
  */
 export const howItWorksContent: HowItWorksContent = {
   eyebrow: "How it works",
-  title: { lead: "From tangled to", highlight: "trusted", end: "in three steps." },
+  title: { lead: "Three steps. None of them is", highlight: "“replace your ERP.”", end: "" },
   steps: [
     {
       number: "01",
       title: "Connect",
       description:
-        "Plainflow connects to your ERPs, spreadsheets and legacy systems in place. Nothing to replace or migrate.",
-      caption: "Sources connect where they are. Nothing to replace or migrate.",
+        "We read from your ERPs, spreadsheets and bank files where they sit. Nothing to migrate. No connector? Its own export is enough to start.",
+      caption: "Many sources in. One traced view out.",
     },
     {
       number: "02",
       title: "Consolidate",
       description:
-        "Accounts are mapped to one structure, and FX and intercompany eliminations run across every entity.",
+        "Charts of accounts map to one group structure. Intercompany is eliminated, currencies translated. We propose the mapping; your team approves it.",
       caption: "Accounts are mapped once. FX and eliminations run automatically.",
     },
     {
       number: "03",
       title: "Report",
       description:
-        "One clean, audit-ready set of numbers for management and the board, refreshed whenever the data changes.",
+        "Statements, disclosures and management packs come from the same traced data. Click any group number to drill down to the entity transaction.",
       caption: "One clean set of numbers for management and the board.",
     },
   ],
+  assurance:
+    "Each automation runs alongside your current process until every control passes. Nothing goes live on faith.",
   panelBadge: "Sample data",
   controls: { play: "Play animation", pause: "Pause animation", stageLabel: "Animated example: {step}" },
   connect: {
-    // Same sources as the hero, so the two sections never disagree
-    sources: heroSources.map((source) => source.label),
+    // Shorter labels than the hero chips, so they fit the animated panel
+    sources: ["ERPs", "Spreadsheets", "Legacy systems", "Multiple entities"],
     progress: "{done} of {total} sources connected",
     connectedLabel: "Connected",
   },
@@ -172,31 +171,97 @@ export const howItWorksContent: HowItWorksContent = {
   },
 };
 
+/** "Why Plainflow" section: four reasons, then a band for advisory firms. */
+export const whyPlainflowContent: WhyPlainflowContent = {
+  eyebrow: "Why Plainflow",
+  title: {
+    lead: "Built for groups with too many moving parts for",
+    highlight: "one tool",
+    end: ".",
+  },
+  description:
+    "Different ERPs, charts of accounts, currencies and accounting standards. We bring them into one set of statements, and we don’t ask you to replace anything first.",
+  cards: [
+    {
+      title: "Made for many entities",
+      description:
+        "27 ERPs in production, including SAP, NetSuite, Dynamics and Tally. Disparate charts of accounts go in; one consolidated set of statements comes out.",
+    },
+    {
+      title: "Built from reusable parts",
+      description:
+        "Fifteen modules are running for clients today, from payables and reconciliation to close, consolidation and reporting. Take the ones you need. The same components are reused across clients, not rebuilt each time.",
+    },
+    {
+      title: "An accountant owns every number",
+      description:
+        "An accountant, not a coder, sits on the team and defends each figure to your controllers, in their language.",
+    },
+    {
+      title: "Your cloud, your data",
+      description:
+        "The agents run inside your environment and are read-only by default. Anything written back goes through an approval gate and leaves an audit trail. SOC 2 Type II compliant.",
+    },
+  ],
+  partner: {
+    title: "Advisory firms: we build what you recommend.",
+    description:
+      "You advise on how finance should run. Plainflow builds the automation that makes it run that way every month, inside the client’s own systems, documented and auditable.",
+    ctaLabel: "Talk partnership",
+  },
+};
+
 /**
  * Content for the founder video section on the homepage.
  */
 export const founderVideoContent: FounderVideoContent = {
-  eyebrow: "Hear from our founder",
+  eyebrow: "From the founder",
   title: {
-    lead: "Clarity starts with a",
-    highlight: "conversation.",
+    lead: "Ask the person who",
+    highlight: "built it",
+    end: ".",
   },
   description:
-    "Our founder shares how Plainflow helps finance teams simplify complexity and decide with confidence.",
+    "Naveen Agnihotri, Founder and CEO of Plainflow, talks about AI, finance teams and the real work of the close. Short talks, in plain words.",
   video: {
     src: "/videos/founder-message.mp4",
     poster: "/images/founder-video-poster.webp",
-    posterAlt: "Building financial clarity with AI, a message from Naveen Agnihotri",
+    posterAlt: "Not just your SOP: how your finance actually works, a talk by Naveen Agnihotri",
+    title: "Not just your SOP: how your finance actually works",
     durationLabel: "Watch · 0:35",
-    ariaLabel: "Play the founder message video",
+    ariaLabel: "Play the talk by Naveen Agnihotri",
   },
   founder: {
     name: "Naveen Agnihotri",
     role: "Founder & CEO, Plainflow",
     avatar: "/images/naveen-agnihotri.webp",
-    liveBadge: "Founder message",
-    watchAction: "Watch now",
+    watchAction: "Watch the talk",
+    bookLabel: "Book 30 minutes with Naveen",
   },
+};
+
+/** "Plain first. Then flow." band that explains the name. */
+export const nameBandContent: NameBandContent = {
+  eyebrow: "Why Plainflow",
+  titleLines: ["Plain first.", "Then flow."],
+  description:
+    "Plain is understanding how the work really gets done: the exceptions, the workarounds and the judgement calls nobody wrote down. Flow is what happens once that is understood. The agents take the matching, chasing and re-keying, and your people keep the judgement.",
+};
+
+/** About the founder section, after the founder video. */
+export const founderAboutContent: FounderAboutContent = {
+  eyebrow: "About the founder",
+  name: { lead: "Dr. Naveen", highlight: "Agnihotri" },
+  role: "Founder and CEO, Plainflow",
+  bio: "Naveen founded Plainflow to make consolidation and reporting faster and easier to trust for multi-entity finance teams. He works every day with CFOs and controllers on where AI fits in the close, and where it doesn’t.",
+  photo: {
+    src: "/images/naveen-agnihotri.webp",
+    alt: "Dr. Naveen Agnihotri, Founder and CEO of Plainflow",
+    width: 1488,
+    height: 1882,
+  },
+  credentials: ["MIT", "Columbia"],
+  ctaLabel: "Book 30 minutes with Naveen",
 };
 
 /**
@@ -205,8 +270,10 @@ export const founderVideoContent: FounderVideoContent = {
 export const homeCaseStudiesContent: HomeCaseStudiesContent = {
   eyebrow: "Case studies",
   title: {
-    lead: "Trusted where finance gets",
-    highlight: "complex.",
+    firstLine: "What changed for groups",
+    secondLine: "like",
+    highlight: "yours",
+    end: ".",
   },
   description:
     "From IPO-ready consolidations to real-time fraud monitoring, see how teams get to clarity in days.",
@@ -259,19 +326,12 @@ export const homeCaseStudiesContent: HomeCaseStudiesContent = {
  * Brand statement banner and FAQ section for the homepage.
  */
 export const homeFaqContent: HomeFaqContent = {
-  brandBand: {
-    eyebrow: "The name, explained",
-    title: "Plain is understanding.\nFlow is action.",
-    description:
-      "First understand how the business really works, including the exceptions, workarounds and judgment calls. Then let the work move. That’s complexity untangled.",
-  },
-  eyebrow: "Frequently asked",
-  title: "Straight answers.",
-  subtitle:
-    "If it can’t be traced, it isn’t published. That goes for our answers too.",
+  eyebrow: "FAQ",
+  title: "Questions we hear in the first meeting.",
+  subtitle: "Short answers here. Longer ones on a call.",
   card: {
-    title: "Still have a question?",
-    description: "Ask Naveen directly on a 30-minute call.",
+    title: "Bring your messiest process",
+    description: "Come to a 30-minute call with Naveen.",
     buttonLabel: "Book a demo",
     buttonHref: siteConfig.bookDemoHref,
     allQuestionsLabel: "All questions →",
@@ -283,50 +343,77 @@ export const homeFaqContent: HomeFaqContent = {
       number: "01",
       question: "What does Plainflow do?",
       answer:
-        "Plainflow brings your ERPs, spreadsheets and entities into one trusted financial view, then automates the close and reporting around how your finance team actually works, including the exceptions.",
+        "Plainflow builds AI agents that consolidate, reconcile and report across the ERPs, spreadsheets and entities of a multi-entity group. They run inside your cloud and handle the exceptions your written procedure never mentions. An accountant on our team owns every figure.",
+    },
+    {
+      id: "who",
+      number: "02",
+      question: "Who is Plainflow for?",
+      answer:
+        "Finance teams in groups with many entities: PE-backed companies, businesses integrating an acquisition, and advisory firms that want to deliver automation as part of their work.",
     },
     {
       id: "diff",
-      number: "02",
-      question:
-        "How is Plainflow different from other finance automation tools?",
+      number: "03",
+      question: "How is Plainflow different from other finance automation tools?",
       answer:
-        "Most tools automate the documented SOP. The SOP is 80% of the work. The job is the messy 20%: the exceptions, workarounds and judgment calls your team carries in their heads. Plainflow captures those first, then automates.",
+        "Most tools automate the written procedure. Finance also runs on the exceptions nobody wrote down, so we capture those first and then automate them. And close-management tools manage the close; we do the accounting inside it: the workings, the statements, the disclosures. If you already use one, the two can sit side by side.",
     },
     {
       id: "erp",
-      number: "03",
-      question: "Do we have to replace our ERP or existing systems?",
+      number: "04",
+      question: "Do we have to replace our ERP?",
       answer:
-        "No. Plainflow connects to the ERPs, spreadsheets and legacy systems you already run and works alongside them. Nothing gets ripped out.",
+        "No. We work with the ERPs you have. There are pre-built connectors for SAP, NetSuite, Dynamics, Tally and others, and where there is no connector your ERP’s own export is enough to start.",
     },
     {
       id: "data",
-      number: "04",
+      number: "05",
       question: "Where does our data live?",
       answer:
-        "In your own environment. Plainflow’s automations run on your data, inside your infrastructure, with full auditability and control. Your data. Your environment. Yours to keep.",
+        "In your environment. The agents run inside your cloud and are read-only by default. Anything written back goes through an approval gate, with a full audit trail.",
     },
     {
       id: "halluc",
-      number: "05",
+      number: "06",
       question: "Does the AI make up numbers?",
       answer:
-        "No. Every figure is computed from the source transaction and traced back to it. If a number can’t be traced, it isn’t published.",
+        "No. No number is generated. Every figure is computed from source transactions and traces back to them. If it can’t be traced, it isn’t published.",
     },
     {
       id: "soc2",
-      number: "06",
+      number: "07",
       question: "Is Plainflow SOC 2 compliant?",
       answer:
-        "Yes. Plainflow is SOC 2 compliant. Ask on your call and we’ll walk your security team through the details.",
+        "Yes. Plainflow is SOC 2 Type II compliant. The agents run in your cloud, are read-only by default, and every write-back is approved and logged.",
     },
     {
       id: "time",
-      number: "07",
+      number: "08",
       question: "How long until we see results?",
       answer:
-        "Customers have moved their close from weeks to days. How fast you get there depends on how many entities and systems you run; we map that with you on the first call.",
+        "It depends on how many entities and systems you run. We map that with you on the first call.",
+    },
+    {
+      id: "leave",
+      number: "09",
+      question: "What if we stop working with you?",
+      answer:
+        "You keep your data, your logic and your documented process, including the exceptions that used to live in someone’s head. The agents’ rules are written down in your environment, not ours.",
+    },
+    {
+      id: "maintain",
+      number: "10",
+      question: "Who maintains it when the ERP or the accounting standard changes?",
+      answer:
+        "We do, under the maintenance contract. Rulebooks, mappings and connectors are updated, run in parallel with the current version, and approved by your team before they go live.",
+    },
+    {
+      id: "advisory",
+      number: "11",
+      question: "Can we offer Plainflow to our own clients as an advisory firm?",
+      answer:
+        "Yes. Plainflow works as the delivery partner behind advisory firms: you lead the advice, we build and run the automation, inside the client’s systems. Talk to us about how a first engagement would work.",
     },
   ],
 };
@@ -337,42 +424,20 @@ export const homeFaqContent: HomeFaqContent = {
 export const closingCtaContent: ClosingCtaContent = {
   eyebrow: "Get started",
   title: {
-    lead: "Financial clarity in days,\nnot",
-    badge: "weeks.",
+    lead: "Bring us your hardest",
+    badge: "close",
+    end: ".",
   },
   description:
-    "See how Plainflow connects to your existing systems. No overhauls, no technical setup.",
+    "Thirty minutes. Tell us how your group closes today, and we’ll show you where the agents would take over and where your people stay in charge.",
   primaryCta: {
     label: "Book a demo",
     href: siteConfig.bookDemoHref,
   },
   secondaryCta: {
-    label: "See how it works",
-    href: "#how-it-works",
+    label: "Write to info@plainflow.ai",
+    href: "mailto:info@plainflow.ai",
   },
-  trustStatement: "SOC 2 compliant · No system changes · Faster decisions",
-  pillarsEyebrow: "Why Plainflow",
-  pillars: [
-    {
-      title: "Expertise",
-      description:
-        "AI specialists with years of cross-industry experience.",
-    },
-    {
-      title: "Innovation",
-      description:
-        "The latest AI research, built into the product.",
-    },
-    {
-      title: "Scalability",
-      description: "Solutions that grow with your business.",
-    },
-    {
-      title: "Security",
-      description:
-        "SOC 2 compliant, with industry-leading data privacy.",
-    },
-  ],
 };
 
 
