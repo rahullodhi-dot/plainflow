@@ -56,14 +56,9 @@ const PARALLAX = {
 const EASING = 0.06;
 
 /*
-  Dot drift: every dot slides 54 units along its line every 6 seconds, then the pattern
-  repeats seamlessly (54 is ten dash cycles of 1.2 + 4.2).
-  The offset is updated 20 times a second. The dots move under half a pixel per update,
-  so it looks identical to 60 updates a second at a third of the work.
+  Dot drift runs via CSS keyframes (animate-hero-wave-flow on the single <g> element)
+  so there is no continuous JavaScript requestAnimationFrame loop keeping the main thread busy.
 */
-const FLOW_DISTANCE = 54;
-const FLOW_DURATION_MS = 6000;
-const FLOW_INTERVAL_MS = 50;
 
 /**
  * Decorative dotted wave lines behind the desktop hero.
@@ -75,42 +70,21 @@ export function HeroWaves() {
   const svgRef = useRef<SVGSVGElement>(null);
   const leftRef = useRef<SVGGElement>(null);
   const rightRef = useRef<SVGGElement>(null);
-  const flowRef = useRef<SVGGElement>(null);
 
   /*
-    Dot drift. The offset is written once, on the group that holds all 68 lines; the lines
-    inherit it. A CSS animation on every path would make the browser recheck the styles of
-    all 68 paths on every frame, even between visible changes.
-    The loop only runs while the hero is on screen.
+    Pause the CSS wave animation whenever the hero is off-screen so it costs zero
+    compositor work while the visitor is reading further down the page.
   */
   useEffect(() => {
     const layer = layerRef.current;
-    const flow = flowRef.current;
-    if (!layer || !flow) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const startedAt = performance.now();
-    let lastUpdateAt = 0;
-    let frame = 0;
-
-    const tick = (now: number) => {
-      frame = requestAnimationFrame(tick);
-      if (now - lastUpdateAt < FLOW_INTERVAL_MS) return;
-      lastUpdateAt = now;
-      const offset = -(((now - startedAt) % FLOW_DURATION_MS) / FLOW_DURATION_MS) * FLOW_DISTANCE;
-      flow.style.strokeDashoffset = offset.toFixed(2);
-    };
+    if (!layer) return;
 
     const observer = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(frame);
-      frame = entry.isIntersecting ? requestAnimationFrame(tick) : 0;
+      layer.classList.toggle("animations-paused", !entry.isIntersecting);
     });
     observer.observe(layer);
 
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -216,7 +190,7 @@ export function HeroWaves() {
           </defs>
 
           <g
-            ref={flowRef}
+            className="animate-hero-wave-flow"
             stroke="url(#hero-wave-gradient)"
             strokeWidth="0.9"
             strokeLinecap="round"

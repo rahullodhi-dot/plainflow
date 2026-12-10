@@ -53,6 +53,7 @@
   --animate-line-rise: line-rise 0.95s var(--ease-out-expo) both;
   --animate-fade-up: fade-up 0.8s var(--ease-out-expo) both;
   --animate-hero-flow: hero-flow 1.5s linear infinite;
+  --animate-hero-wave-flow: hero-wave-flow 6s linear infinite;
   --animate-faq-drift: faq-drift 30s linear infinite;
 
   /* Section content rising into view the first time it scrolls on screen */
@@ -141,6 +142,16 @@
     }
     to {
       stroke-dashoffset: -28;
+    }
+  }
+
+  /* Desktop hero wave lines: slides 10 dot cycles (1.2 + 4.2 = 5.4 each) forward on the compositor */
+  @keyframes hero-wave-flow {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -54;
     }
   }
 

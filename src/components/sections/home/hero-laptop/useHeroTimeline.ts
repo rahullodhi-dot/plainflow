@@ -63,9 +63,11 @@ export function useHeroTimeline({ sourceCount, progress, containerRef, onFrame }
   const hoveredIndex = useRef(-1);
   const externalProgress = useRef(progress);
   const onFrameRef = useRef(onFrame);
+  const wakeLoopRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     externalProgress.current = progress;
+    wakeLoopRef.current?.();
   }, [progress]);
 
   useEffect(() => {
@@ -88,10 +90,23 @@ export function useHeroTimeline({ sourceCount, progress, containerRef, onFrame }
     let lastFrameAt = 0;
     let renderedProgress = current.progress;
     let animationFrame = 0;
+    let isVisible = false;
+
+    const SETTLE_AFTER = AUTO_PLAY_DELAY + AUTO_PLAY_DURATION;
+
+    const startLoop = () => {
+      if (!isVisible || animationFrame) return;
+      animationFrame = requestAnimationFrame(loop);
+    };
 
     const loop = (now: number) => {
-      animationFrame = requestAnimationFrame(loop);
-      if (now - lastFrameAt < FRAME_INTERVAL_MS) return;
+      animationFrame = 0;
+      if (!isVisible) return;
+
+      if (now - lastFrameAt < FRAME_INTERVAL_MS) {
+        animationFrame = requestAnimationFrame(loop);
+        return;
+      }
       lastFrameAt = now;
 
       current.time = (now - startedAt) / 1000;
@@ -117,7 +132,7 @@ export function useHeroTimeline({ sourceCount, progress, containerRef, onFrame }
         }
       }
 
-      // The lines always move, so they are redrawn every frame
+      // The lines are redrawn only while the timeline or hover interaction is active
       onFrameRef.current?.(current);
 
       // React only renders when something it draws has changed
@@ -127,21 +142,40 @@ export function useHeroTimeline({ sourceCount, progress, containerRef, onFrame }
         renderedProgress = current.progress;
         setFrame(snapshot(current));
       }
+
+      // Stop scheduling frames once the entrance and auto-play settle and nothing is hovered,
+      // letting the main thread go idle for Lighthouse/GTmetrix. Interaction wakes it again.
+      const isSettled =
+        current.time >= SETTLE_AFTER &&
+        !isProgressChanging &&
+        !isHoverFading &&
+        hoveredIndex.current < 0 &&
+        (current.progress >= 1 || (scrollProgress !== undefined && scrollProgress >= 0));
+
+      if (!isSettled) {
+        animationFrame = requestAnimationFrame(loop);
+      }
     };
 
+    wakeLoopRef.current = startLoop;
+
     /*
-      The loop only runs while the laptop is on screen. Stopping it completely (instead of
-      skipping frames) matters: a pending requestAnimationFrame alone makes the browser
-      produce a new frame on every screen refresh. It is also stopped when the laptop is
-      hidden with display:none on smaller screens, because that never counts as visible.
+      The loop only runs while the laptop is on screen and active. Stopping it completely
+      (instead of skipping frames) lets the browser reach a true CPU idle state.
     */
     const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
       cancelAnimationFrame(animationFrame);
-      animationFrame = entry.isIntersecting ? requestAnimationFrame(loop) : 0;
+      animationFrame = 0;
+      if (isVisible) startLoop();
     });
     if (containerRef.current) observer.observe(containerRef.current);
 
+    window.addEventListener("scroll", startLoop, { passive: true });
+
     return () => {
+      wakeLoopRef.current = null;
+      window.removeEventListener("scroll", startLoop);
       cancelAnimationFrame(animationFrame);
       observer.disconnect();
     };
@@ -156,7 +190,10 @@ export function useHeroTimeline({ sourceCount, progress, containerRef, onFrame }
       current.hover = current.hover.map((_, i) => (i === index ? 1 : 0));
       onFrameRef.current?.(current);
       setFrame(snapshot(current));
+      return;
     }
+
+    wakeLoopRef.current?.();
   }, []);
 
   return { frame, setHoveredSource };
