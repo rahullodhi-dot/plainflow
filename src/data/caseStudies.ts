@@ -14,17 +14,17 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       "What happens when enterprise finance teams run Plainflow in production: faster closes, automated exceptions, full auditability.",
   },
   hero: {
-    eyebrow: "Case studies · In production",
+    eyebrow: "Customer stories",
     title: {
-      lead: "Proof, not promises.",
-      highlight: "Real closes, untangled.",
+      lead: "Proof,",
+      highlight: "not promises.",
     },
     description:
-      "What happens when enterprise finance teams run Plainflow in production: faster closes, automated exceptions, full auditability.",
+      "How finance teams at global, multi-entity companies use Plainflow to close faster, report with confidence and see risk as it happens.",
     metrics: [
       {
         value: "36",
-        label: "Entities consolidated",
+        label: "Entities",
       },
       {
         value: "8",
@@ -333,7 +333,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
     ],
   },
   testimonials: {
-    eyebrow: "In their own words",
+    eyebrow: "In their words",
     title: "What finance leaders say.",
     quotes: [
       {
@@ -358,7 +358,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
   },
   faq: {
     eyebrow: "Frequently asked",
-    title: "Straight answers about our results.",
+    title: "Straight answers.",
     subtitle:
       "If it can’t be traced, it isn’t published. That goes for our answers too.",
     card: {
@@ -373,7 +373,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       {
         id: "results",
         number: "01",
-        question: "What results have Plainflow customers seen?",
+        question: "What results have customers seen?",
         answer:
           "A medical device company runs one close across 36 entities in 8 countries, in days instead of weeks. A student lending platform brought consistency to messy data ingestion. An international payments company catches fraud with real-time alerts.",
       },

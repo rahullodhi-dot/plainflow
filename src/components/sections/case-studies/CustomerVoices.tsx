@@ -26,17 +26,17 @@ export function CustomerVoices({ voices }: CustomerVoicesProps) {
   const [activeVideo, setActiveVideo] = useState<CustomerVideoItem | null>(null);
 
   return (
-    <section id="voices" className="bg-white py-20 sm:py-24 lg:py-28 [content-visibility:auto] [contain-intrinsic-size:auto_30rem]">
-      <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-20">
+    <section id="voices" className="bg-white pb-16 lg:pb-32 [content-visibility:auto] [contain-intrinsic-size:auto_30rem]">
+      <div className="mx-auto max-w-[60rem] lg:max-w-[90rem] px-5 sm:px-10 lg:px-20">
         <Reveal>
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+          <div className="flex flex-col gap-3.5 lg:flex-row lg:items-end lg:justify-between lg:gap-12 mb-6 lg:mb-8">
             <div>
               <Eyebrow dashes="start">{eyebrow}</Eyebrow>
-              <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.625rem] lg:leading-[1.12]">
+              <h2 className="mt-4 lg:mt-5 max-w-[45rem] font-display text-[1.875rem] font-semibold leading-[1.16] tracking-[-0.02em] text-ink sm:text-[2.375rem] lg:text-[2.625rem] lg:leading-[1.12]">
                 {title}
               </h2>
             </div>
-            <p className="max-w-[24rem] font-sans text-base leading-relaxed text-body sm:text-[1.0625rem]">
+            <p className="font-sans text-base leading-[1.6] text-[#4A4A52] lg:max-w-[23.75rem]">
               {subtitle}
             </p>
           </div>
@@ -44,27 +44,23 @@ export function CustomerVoices({ voices }: CustomerVoicesProps) {
 
         {/* 2-Column Side-by-Side Video Stage (.vwrap) */}
         <Reveal delay={150}>
-          <div className="mt-10 grid grid-cols-1 items-stretch gap-5 lg:mt-12 lg:h-[30rem] lg:grid-cols-[minmax(0,1fr)_28.75rem]">
+          <div className="grid grid-cols-1 items-stretch gap-4 lg:h-[30rem] lg:grid-cols-[minmax(0,1fr)_28.75rem] lg:gap-5">
             {/* Left Column: Featured Video Card (.vf) */}
-            <div className="group relative h-[26rem] w-full overflow-hidden rounded-[1.75rem] bg-ink shadow-2xl sm:h-[30rem] lg:h-full">
+            <div className="group relative aspect-[4/3.6] sm:aspect-auto sm:h-[38.75rem] lg:h-full w-full overflow-hidden rounded-[1.375rem] lg:rounded-[1.75rem] bg-ink shadow-[0_1.875rem_3.75rem_-2.25rem_rgba(10,10,14,0.8)] lg:shadow-[0_3.125rem_6.25rem_-2.5rem_rgba(0,0,0,0.9),inset_0_0_0_1px_rgba(255,255,255,0.08)]">
               <Image
                 src={featured.poster}
                 alt={featured.title}
                 fill
                 className="object-cover object-[50%_30%] transition-transform duration-1000 group-hover:scale-105"
               />
-              {/* Dark & Red Radiance Overlays */}
+              {/* Dark gradient overlay matching CaseStudies.dc.html / CaseStudiesR.dc.html */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/60"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-[radial-gradient(60%_80%_at_78%_18%,rgba(139,0,13,0.45),transparent_70%)]"
+                className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,5,8,0.55)_0%,rgba(5,5,8,0)_35%,rgba(5,5,8,0)_60%,rgba(5,5,8,0.75)_100%)]"
               />
 
-              {/* Top Heading */}
-              <h3 className="absolute top-8 left-8 max-w-[28rem] font-display text-2xl font-semibold text-white sm:top-10 sm:left-10 sm:text-3xl lg:text-[2.5rem] lg:leading-[1.15]">
+              {/* Top Heading (hidden on <640px per CaseStudiesR.dc.html) */}
+              <h3 className="hidden sm:block absolute sm:left-9 sm:top-[2.125rem] lg:left-11 lg:top-10 max-w-[26.25rem] lg:max-w-[32.5rem] font-display text-[2.75rem] font-medium leading-[1.1] tracking-[-0.02em] text-white">
                 {featured.title}
               </h3>
 
@@ -73,29 +69,29 @@ export function CustomerVoices({ voices }: CustomerVoicesProps) {
                 type="button"
                 onClick={() => setActiveVideo(featured)}
                 aria-label="Play featured customer video"
-                className="absolute top-1/2 left-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/20 text-white shadow-2xl backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-brand sm:h-22 sm:w-22"
+                className="absolute top-[60%] left-1/2 flex h-[4.5rem] w-[4.5rem] sm:h-[5.25rem] sm:w-[5.25rem] lg:h-24 lg:w-24 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/16 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.3)] backdrop-blur-[10px] transition-all duration-300 group-hover:scale-[1.08] group-hover:bg-brand/85"
               >
-                <Play className="h-7 w-7 translate-x-0.5 fill-current" />
+                <Play className="h-7 w-7 lg:h-[2.125rem] lg:w-[2.125rem] translate-x-0.5 fill-current" />
               </button>
 
               {/* Bottom Speaker Info */}
-              <div className="absolute bottom-8 left-8 text-white sm:bottom-10 sm:left-10">
-                <p className="text-base font-semibold sm:text-lg">{featured.speaker}</p>
-                <p className="font-mono text-xs tracking-wider text-white/70 uppercase">
+              <div className="absolute left-5 bottom-[1.125rem] lg:left-14 lg:bottom-11 text-white">
+                <p className="text-[0.9375rem] lg:text-[1.0625rem] font-semibold">{featured.speaker}</p>
+                <p className="mt-1 lg:mt-1.5 font-mono text-xs tracking-[0.06em] lg:tracking-[0.08em] text-white/70 uppercase">
                   {featured.role}
                 </p>
               </div>
             </div>
 
             {/* Right Column: 3 Stacked Horizontal Cards (.vlist) */}
-            <div className="grid h-full grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3">
+            <div className="grid h-full grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-1 lg:grid-rows-3 lg:gap-4">
               {videos.map((v) => (
                 <div
                   key={v.id}
-                  className="group flex flex-col items-center gap-4 rounded-[1.25rem] border border-sky-soft/60 bg-white p-3 shadow-sm transition-all duration-500 hover:-translate-x-1 hover:shadow-lg sm:flex-col lg:flex-row lg:pr-5"
+                  className="group flex flex-col rounded-[1.25rem] bg-white p-[0.625rem_0.625rem_1.25rem] shadow-[0_0_0_1px_#E4E4E7] transition-all duration-500 lg:grid lg:grid-cols-[9.375rem_minmax(0,1fr)] lg:grid-rows-[1fr_auto] lg:gap-x-[1.125rem] lg:p-[0.625rem_1.25rem_0.625rem_0.625rem] lg:items-center lg:hover:-translate-x-1.5 lg:hover:shadow-[0_0_0_1px_#E4E4E7,0_1.875rem_3.75rem_-2.25rem_rgba(10,10,11,0.45)]"
                 >
                   {/* Video Thumbnail */}
-                  <div className="relative aspect-[16/10] w-full flex-none overflow-hidden rounded-xl bg-ink sm:aspect-[16/10] lg:h-full lg:w-[9.375rem]">
+                  <div className="relative aspect-[16/10] w-full flex-none overflow-hidden rounded-[0.875rem] bg-ink lg:row-span-2 lg:aspect-auto lg:h-full lg:rounded-xl">
                     <Image
                       src={v.poster}
                       alt={v.title}
@@ -112,22 +108,25 @@ export function CustomerVoices({ voices }: CustomerVoicesProps) {
                       type="button"
                       onClick={() => setActiveVideo(v)}
                       aria-label={`Play video: ${v.title}`}
-                      className="absolute right-2.5 bottom-2.5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/20 text-white shadow-md backdrop-blur-md transition-all group-hover:scale-110 group-hover:bg-brand"
+                      className="absolute right-3 bottom-3 lg:right-2.5 lg:bottom-2.5 flex h-[2.625rem] w-[2.625rem] lg:h-[2.125rem] lg:w-[2.125rem] cursor-pointer items-center justify-center rounded-full bg-white/18 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.28)] backdrop-blur-md transition-all group-hover:scale-110 group-hover:bg-brand/85"
                     >
-                      <Play className="h-3 w-3 translate-x-0.5 fill-current" />
+                      <Play className="h-4 w-4 lg:h-3.5 lg:w-3.5 translate-x-0.5 fill-current" />
                     </button>
                   </div>
 
                   {/* Video Details */}
-                  <div className="min-w-0 flex-1">
-                    <h4 className="font-display text-sm font-semibold leading-snug text-ink sm:text-[0.9375rem]">
-                      {v.title}
-                    </h4>
-                    <div className="mt-2">
-                      <p className="font-sans text-xs font-semibold text-ink">
+                  <h4 className="mx-2 mt-4 font-display text-lg font-medium leading-[1.4] text-ink sm:text-base lg:mx-0 lg:mt-0 lg:self-end lg:text-base">
+                    {v.title}
+                  </h4>
+                  <div className="mx-2 mt-[1.125rem] flex items-center gap-3 lg:mx-0 lg:mt-2 lg:self-start min-w-0">
+                    <span className="flex lg:hidden h-[2.375rem] w-[2.375rem] flex-none items-center justify-center rounded-full bg-[#F5E6E7] font-mono text-xs font-semibold text-brand">
+                      {v.tag}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-sans text-sm font-semibold text-ink">
                         {v.speaker}
                       </p>
-                      <p className="truncate font-mono text-[0.6875rem] text-sky-deep">
+                      <p className="truncate font-sans text-[0.8125rem] text-[#6B6B74]">
                         {v.role}
                       </p>
                     </div>

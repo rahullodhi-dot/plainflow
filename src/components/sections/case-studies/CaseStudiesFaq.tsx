@@ -1,7 +1,7 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 import { FaqAccordion } from "@/components/sections/home/FaqAccordion";
-import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import type { CaseStudiesPageContent } from "@/types";
@@ -13,65 +13,64 @@ interface CaseStudiesFaqProps {
 /**
  * Case studies FAQ section.
  *
- * 2-column layout:
- * - Left column: sticky intro card with direct Naveen call booking.
- * - Right column: interactive FAQ accordion list.
+ * Mobile: Intro -> FAQ list -> Dark support card (per CaseStudiesR.dc.html).
+ * Tablet/Desktop: Intro & Support card in column 1, FAQ accordion in column 2.
  */
 export function CaseStudiesFaq({ faq }: CaseStudiesFaqProps) {
   const { eyebrow, title, subtitle, card, items } = faq;
 
   return (
-    <section className="bg-white py-20 sm:py-24 lg:py-28 [content-visibility:auto] [contain-intrinsic-size:auto_35rem]">
-      <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-20">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[25rem_minmax(0,1fr)] lg:gap-24">
-          {/* Left Column: Sticky Support Card */}
-          <div className="lg:sticky lg:top-12">
+    <section className="bg-white py-14 lg:pt-0 lg:pb-28 [content-visibility:auto] [contain-intrinsic-size:auto_35rem]">
+      <div className="mx-auto max-w-[60rem] lg:max-w-[90rem] px-5 sm:px-10 lg:px-20">
+        <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-[18.75rem_minmax(0,1fr)] sm:gap-x-12 sm:gap-y-5 lg:grid-cols-[25rem_minmax(0,1fr)] lg:gap-x-24">
+          {/* Intro Heading */}
+          <div className="sm:row-1 lg:sticky lg:top-10">
             <Reveal>
               <Eyebrow dashes="start">{eyebrow}</Eyebrow>
 
-              <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.02em] text-ink sm:text-4xl lg:mt-4.5 lg:text-[2.75rem] lg:leading-[1.12]">
+              <h2 className="mt-3.5 lg:mt-[1.125rem] font-display text-[1.875rem] font-semibold leading-[1.12] tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.75rem]">
                 {title}
               </h2>
 
-              <p className="mt-4 font-sans text-base leading-relaxed text-body sm:text-[1.0625rem]">
+              <p className="mt-4 font-sans text-base leading-[1.65] text-[#4A4A52]">
                 {subtitle}
               </p>
-
-              {/* Support Card */}
-              <div className="mt-8 rounded-[1.25rem] bg-ink p-6 text-white sm:p-6.5">
-                <h3 className="font-display text-lg font-semibold sm:text-[1.1875rem]">
-                  {card.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/70">
-                  {card.description}
-                </p>
-
-                <div className="mt-4.5 flex flex-wrap items-center gap-4.5">
-                  <ButtonLink
-                    href={card.buttonHref}
-                    variant="primary"
-                    shape="pill"
-                    size="sm"
-                    withArrow
-                  >
-                    {card.buttonLabel}
-                  </ButtonLink>
-
-                  <Link
-                    href={card.allQuestionsHref}
-                    className="text-sm font-semibold text-sky-soft transition-colors hover:text-white"
-                  >
-                    {card.allQuestionsLabel}
-                  </Link>
-                </div>
-              </div>
             </Reveal>
           </div>
 
-          {/* Right Column: FAQ Accordion List */}
-          <Reveal delay={150} className="w-full">
+          {/* FAQ Accordion List (appears before dark card on mobile, right col on sm+/lg+) */}
+          <Reveal delay={150} className="w-full sm:col-start-2 sm:row-start-1 sm:row-span-2">
             <FaqAccordion items={items} />
           </Reveal>
+
+          {/* Support Card (appears after FAQ list on mobile, below intro in col 1 on sm+/lg+) */}
+          <div className="sm:col-start-1 sm:row-start-2 sm:self-start">
+            <div className="mt-2 sm:mt-0 lg:mt-8 rounded-[1.25rem] bg-ink p-[1.5rem_1.625rem] text-white">
+              <h3 className="font-display text-[1.1875rem] font-semibold">
+                {card.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-[1.6] text-white/70">
+                {card.description}
+              </p>
+
+              <div className="mt-[1.125rem] flex flex-wrap items-center gap-[1.125rem]">
+                <Link
+                  href={card.buttonHref}
+                  className="inline-flex h-[2.875rem] items-center justify-center gap-2.5 rounded-[0.875rem] lg:rounded-full bg-brand px-6 font-sans text-sm font-semibold text-white shadow-[0_14px_28px_-14px_rgba(179,18,30,0.75)] transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
+                >
+                  <span>{card.buttonLabel}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+
+                <Link
+                  href={card.allQuestionsHref}
+                  className="text-sm font-semibold text-sky-soft transition-colors hover:text-white"
+                >
+                  {card.allQuestionsLabel}
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

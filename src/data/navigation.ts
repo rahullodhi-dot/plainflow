@@ -26,17 +26,16 @@ export const mainNavigation: NavItem[] = [
  * Sourced directly from Footer.dc.html in the design prototype.
  */
 export const footerContent: FooterContent = {
-  tagline: "Consolidation, reporting and automation for multi-entity groups.",
+  tagline: "Complexity untangled.",
   description:
-    "AI agents that run inside your systems and handle the exceptions your procedure never mentioned.",
+    "AI-first financial consolidation for large, multi-entity organizations.",
   services: {
     title: "Services",
     links: [
-      { label: "Consolidation and intercompany", href: "/product-and-solutions" },
-      { label: "Financial statements and disclosures", href: "/product-and-solutions" },
-      { label: "Reconciliation and close", href: "/product-and-solutions" },
-      { label: "Payables, payroll and treasury", href: "/product-and-solutions" },
-      { label: "Management and investor reporting", href: "/product-and-solutions" },
+      { label: "Financial insights", href: "/product-and-solutions" },
+      { label: "Automated consolidations", href: "/product-and-solutions" },
+      { label: "Data analysis", href: "/product-and-solutions" },
+      { label: "Enterprise AI solutions", href: "/product-and-solutions" },
     ],
   },
   company: {
@@ -55,13 +54,10 @@ export const footerContent: FooterContent = {
     ctaHref: siteConfig.bookDemoHref,
     email: "info@plainflow.ai",
   },
-  copyright: "© 2026 Plainflow Solutions Pte. Ltd. Singapore.",
+  copyright: "© 2026 Plainflow",
   compliance: {
-    code: "SOC 2 Type II",
+    code: "SOC 2",
     text: "compliant",
   },
-  social: [
-    { label: "Plainflow on LinkedIn", href: "https://www.linkedin.com/company/plainflow-ai", icon: "linkedin" },
-    { label: "Plainflow on YouTube", href: "https://youtube.com/@PlainflowAI", icon: "youtube" },
-  ],
+  social: [],
 };

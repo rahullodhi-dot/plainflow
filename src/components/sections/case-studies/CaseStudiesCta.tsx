@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import type { CaseStudiesPageContent } from "@/types";
@@ -12,7 +13,7 @@ interface CaseStudiesCtaProps {
 /**
  * Case studies bottom closing CTA banner card.
  *
- * Sourced directly from CaseStudies.dc.html:
+ * Sourced directly from CaseStudies.dc.html and CaseStudiesR.dc.html:
  * Rounded banner card with local background photo, radial dark red aura,
  * bold title, and dual CTAs.
  */
@@ -20,10 +21,10 @@ export function CaseStudiesCta({ cta }: CaseStudiesCtaProps) {
   const { eyebrow, title, subtitle, primaryCta, secondaryCta } = cta;
 
   return (
-    <section className="bg-white px-5 pt-0 pb-20 sm:px-8 sm:pb-24 lg:px-20 lg:pb-[7rem] [content-visibility:auto] [contain-intrinsic-size:auto_30rem]">
-      <div className="mx-auto max-w-[90rem]">
+    <section className="bg-white px-5 pt-0 pb-16 sm:px-10 lg:px-20 lg:pb-28 [content-visibility:auto] [contain-intrinsic-size:auto_30rem]">
+      <div className="mx-auto max-w-[60rem] lg:max-w-[90rem]">
         <Reveal>
-          <div className="relative overflow-hidden contain-paint rounded-[1.75rem] px-6 py-16 text-center text-white shadow-[0_2.5rem_5rem_-2.75rem_rgba(10,10,14,0.75)] sm:px-12 sm:py-20 lg:px-20 lg:py-[5.5rem]">
+          <div className="relative overflow-hidden contain-paint rounded-3xl lg:rounded-[1.75rem] px-[1.375rem] py-12 text-center text-white shadow-[0_2.5rem_5rem_-2.75rem_rgba(10,10,14,0.75)] sm:px-12 sm:py-[4.5rem] lg:px-20 lg:py-24">
             {/* Background photo */}
             <Image
               src="/images/solutions/cta-bg.webp"
@@ -35,7 +36,7 @@ export function CaseStudiesCta({ cta }: CaseStudiesCtaProps) {
             {/* Gradient & radial radiance overlays */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-b from-[#08080C]/75 to-[#050508]/85"
+              className="absolute inset-0 bg-gradient-to-b from-[#08080C]/72 to-[#050508]/86"
             />
             <div
               aria-hidden="true"
@@ -43,7 +44,7 @@ export function CaseStudiesCta({ cta }: CaseStudiesCtaProps) {
             />
 
             {/* Foreground content */}
-            <div className="relative z-10 mx-auto max-w-[44rem]">
+            <div className="relative z-10 mx-auto max-w-[47.5rem]">
               <div className="flex justify-center">
                 <Eyebrow
                   dashes="start"
@@ -54,34 +55,29 @@ export function CaseStudiesCta({ cta }: CaseStudiesCtaProps) {
                 </Eyebrow>
               </div>
 
-              <h2 className="mt-5 font-display text-3xl font-semibold tracking-[-0.02em] text-white sm:text-4xl lg:text-[3.25rem] lg:leading-[1.14]">
+              <h2 className="mx-auto mt-4 lg:mt-5 max-w-[32.5rem] lg:max-w-[47.5rem] font-display text-[1.875rem] font-semibold leading-[1.18] tracking-[-0.02em] text-white sm:text-4xl lg:text-[3.25rem] lg:leading-[1.14]">
                 {title}
               </h2>
 
-              <p className="mt-4 font-sans text-base leading-relaxed text-white/80 sm:text-lg">
+              <p className="mx-auto mt-3.5 lg:mt-[1.125rem] max-w-[27.5rem] lg:max-w-[35rem] font-sans text-base leading-[1.6] text-white/75 lg:text-[1.0625rem]">
                 {subtitle}
               </p>
 
-              <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-                <ButtonLink
+              <div className="mt-7 lg:mt-9 flex flex-col gap-3 sm:flex-row sm:justify-center lg:gap-3.5">
+                <Link
                   href={primaryCta.href}
-                  variant="primary"
-                  shape="pill"
-                  size="md"
-                  withArrow
+                  className="inline-flex h-[3.25rem] items-center justify-center gap-2.5 rounded-[0.875rem] lg:rounded-full bg-brand px-6 lg:px-[1.625rem] font-sans text-base lg:text-[0.9375rem] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(179,18,30,0.75)] lg:shadow-[0_18px_36px_-14px_rgba(179,18,30,0.75),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
                 >
-                  {primaryCta.label}
-                </ButtonLink>
+                  <span>{primaryCta.label}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
 
-                <ButtonLink
+                <Link
                   href={secondaryCta.href}
-                  variant="secondary"
-                  shape="pill"
-                  size="md"
-                  className="border-white/35 text-white hover:bg-white/10 hover:text-white"
+                  className="inline-flex h-[3.25rem] items-center justify-center rounded-[0.875rem] lg:rounded-full bg-transparent px-6 lg:px-[1.625rem] font-sans text-base lg:text-[0.9375rem] font-semibold text-white shadow-[inset_0_0_0_1.5px_rgba(255,255,255,0.35)] transition-all hover:bg-white/[0.08] hover:-translate-y-0.5"
                 >
                   {secondaryCta.label}
-                </ButtonLink>
+                </Link>
               </div>
             </div>
           </div>

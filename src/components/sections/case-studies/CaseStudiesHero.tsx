@@ -48,7 +48,8 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
   }, []);
 
   return (
-    <section className="relative overflow-hidden contain-paint bg-ink pt-14 pb-20 text-white sm:pt-16 sm:pb-24 lg:pt-[4.5rem] lg:pb-[5.5rem]">
+    <>
+    <section className="relative overflow-hidden contain-paint bg-ink pt-12 pb-12 text-white sm:pt-12 sm:pb-12 lg:pt-[3.75rem] lg:pb-16">
       {/* Bottom accent gradient strip */}
       <div
         aria-hidden="true"
@@ -67,8 +68,8 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
         className="pointer-events-none absolute inset-0 [background-image:radial-gradient(rgba(169,203,234,0.18)_1px,transparent_1.2px)] [background-size:1.625rem_1.625rem] [mask-image:radial-gradient(60%_80%_at_20%_20%,#000,transparent_75%)]"
       />
 
-      <div className="relative z-10 mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-20">
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,1fr)_40rem] lg:gap-16">
+      <div className="relative z-10 mx-auto max-w-[60rem] lg:max-w-[90rem] px-5 sm:px-10 lg:px-20">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_40rem] lg:gap-16">
           {/* Left Column: Heading, description, action buttons, and metrics */}
           <Reveal immediate>
             <div>
@@ -76,40 +77,41 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
                 {eyebrow}
               </Eyebrow>
 
-              <h1 className="mt-5 font-display text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl lg:text-[4.25rem] lg:leading-[1.04]">
-                <span className="block">{title.lead}</span>
-                <span className="block text-brand-bright">{title.highlight}</span>
+              <h1 className="mt-3.5 lg:mt-6 font-display text-[2.625rem] font-semibold leading-[1.12] tracking-[-0.02em] text-white sm:text-[3.75rem] lg:text-[4.25rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
+                <span>{title.lead} </span>
+                <br className="hidden lg:inline" />
+                <span className="text-brand-bright">{title.highlight}</span>
               </h1>
 
-              <p className="mt-6 max-w-[32.5rem] font-sans text-base leading-relaxed text-white/75 sm:text-lg">
+              <p className="mt-[1.125rem] lg:mt-[1.625rem] max-w-[35rem] lg:max-w-[32.5rem] font-sans text-[1.0625rem] leading-[1.6] text-white/72 lg:text-lg">
                 {description}
               </p>
 
               {/* Action Buttons */}
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-7 lg:mt-9 flex flex-col gap-3 sm:flex-row sm:items-center lg:gap-3.5">
                 <Link
                   href="#voices"
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-brand px-5 font-sans text-sm font-semibold text-white shadow-[0_0.875rem_1.75rem_-0.875rem_rgba(139,0,13,0.8)] transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
+                  className="inline-flex h-[3.25rem] items-center justify-center gap-2.5 rounded-[0.875rem] lg:rounded-full bg-brand px-6 lg:px-[1.625rem] font-sans text-base lg:text-[0.9375rem] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(179,18,30,0.75)] lg:shadow-[0_18px_36px_-14px_rgba(179,18,30,0.75),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
                 >
                   <span>Watch customer videos</span>
                   <span aria-hidden="true" className="text-xs">▶</span>
                 </Link>
                 <Link
                   href={siteConfig.bookDemoHref}
-                  className="inline-flex h-11 items-center rounded-full border border-white/20 bg-white/5 px-5 font-sans text-sm font-semibold text-white backdrop-blur-sm transition-all hover:border-white/40 hover:bg-white/10"
+                  className="inline-flex h-[3.25rem] items-center justify-center rounded-[0.875rem] lg:rounded-full border-0 bg-transparent px-6 lg:px-[1.625rem] font-sans text-base lg:text-[0.9375rem] font-semibold text-white shadow-[inset_0_0_0_1.5px_rgba(255,255,255,0.35)] transition-all hover:bg-white/[0.08] hover:-translate-y-0.5"
                 >
                   Book a demo
                 </Link>
               </div>
 
               {/* 3 Metrics Row */}
-              <div className="mt-10 grid grid-cols-3 gap-4 border-t border-sky-soft/30 pt-7 sm:gap-8">
+              <div className="mt-9 lg:mt-10 grid grid-cols-[0.6fr_0.7fr_1.5fr] gap-3 border-t border-sky-soft/28 pt-[1.375rem] lg:pt-6 sm:grid-cols-[auto_auto_auto] sm:justify-start sm:gap-x-9 lg:gap-x-8">
                 {metrics.map((metric, idx) => (
                   <div
                     key={metric.label}
-                    className={idx > 0 ? "border-l border-sky-soft/30 pl-4 sm:pl-8" : ""}
+                    className={idx > 0 ? "sm:border-l sm:border-sky-soft/28 sm:pl-9 lg:pl-8" : ""}
                   >
-                    <p className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-[2.125rem]">
+                    <p className="whitespace-nowrap font-display text-2xl font-semibold leading-none tracking-[-0.02em] text-white sm:text-[2.125rem]">
                       {metric.value.includes("→") ? (
                         <>
                           Weeks <span className="text-brand-bright">→</span> days
@@ -118,7 +120,7 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
                         metric.value
                       )}
                     </p>
-                    <p className="mt-2.5 font-mono text-xs font-medium tracking-[0.08em] text-white/60 uppercase">
+                    <p className="mt-2 lg:mt-2.5 font-mono text-xs font-medium tracking-[0.06em] lg:tracking-[0.08em] text-white/60 uppercase">
                       {metric.label}
                     </p>
                   </div>
@@ -129,7 +131,7 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
 
           {/* Right Column: 12-second choreographed consolidation animation stage */}
           <Reveal immediate delay={100}>
-            <div className="relative mx-auto flex h-[32.5rem] w-full max-w-[40rem] items-center justify-center">
+            <div className="relative mx-auto flex h-[25.1875rem] sm:h-[35rem] lg:h-[32.5rem] w-full max-w-[40rem] items-center justify-center">
               {/* Responsive container scaling for mobile/tablet screens */}
               {/*
                 animations-paused: utility class added/removed by the IntersectionObserver above.
@@ -137,7 +139,7 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
               */}
               <div
                 ref={stageRef}
-                className="relative h-[32.5rem] w-[40rem] scale-[0.68] xs:scale-[0.8] sm:scale-[0.92] md:scale-100 origin-center select-none"
+                className="relative h-[32.5rem] w-[40rem] scale-[0.68] xs:scale-[0.729] sm:scale-100 origin-center select-none"
               >
                 {/* Radial ambient glow behind stage */}
                 <div
@@ -293,5 +295,7 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
         </div>
       </div>
     </section>
+    <div className="h-14 lg:h-28 bg-white" />
+    </>
   );
 }

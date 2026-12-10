@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -43,12 +44,25 @@ export function WhyPlainflow() {
           </div>
         </Reveal>
 
-        <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:mt-9 lg:grid-cols-4 lg:gap-5">
-          {cards.map((card, index) => (
-            <Reveal key={card.title} delay={80 * index} className="h-full">
-              <WhyCard card={card} number={index + 1} />
-            </Reveal>
-          ))}
+        <div className="mt-6 grid gap-3.5 lg:mt-9 lg:grid-cols-12 lg:gap-5">
+          <div className="grid gap-3.5 sm:grid-cols-2 lg:col-span-7 lg:gap-5">
+            {cards.map((card, index) => (
+              <Reveal key={card.title} delay={80 * index} className="h-full">
+                <WhyCard card={card} number={index + 1} />
+              </Reveal>
+            ))}
+          </div>
+          <Reveal delay={240} className="h-full lg:col-span-5">
+            <div className="relative aspect-[4/3] h-full overflow-hidden rounded-[1.25rem] bg-ink lg:aspect-auto lg:min-h-full">
+              <Image
+                src="/images/man-data-M-cropped.jpg"
+                alt="Finance executive standing inside glowing data architecture walls"
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
         </div>
 
         <Reveal delay={200}>

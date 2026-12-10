@@ -185,8 +185,8 @@ export const blogContent: BlogPageContent = {
   hero: {
     eyebrow: "The Plainflow blog",
     title: {
-      lead: "Insights for the",
-      highlight: "multi-entity CFO.",
+      lead: "Insights for the multi-entity",
+      highlight: "CFO.",
     },
     description:
       "Practical writing on the close, consolidation, reporting and AI in finance, from the team building Plainflow and the finance leaders we work with.",
@@ -352,8 +352,8 @@ export const blogContent: BlogPageContent = {
     },
   ],
   guideBand: {
-    eyebrow: "Free download",
-    title: "Designing the modern AI finance stack",
+    eyebrow: "From CFO Guides",
+    title: "Want the long version?",
     description:
       "Our field guide on designing the new AI finance stack goes deeper: 18 pages, free to download.",
     pagesCount: 18,

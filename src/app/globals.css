@@ -133,7 +133,7 @@
       background-position: 1.625rem 1.625rem;
     }
   }
-
+  
   /* Mobile hero dotted lines: slides 4 dot cycles (0.6 + 6.4 = 7 each) forward continuously */
   @keyframes hero-flow {
     from {
