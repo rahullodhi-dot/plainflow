@@ -15,13 +15,11 @@ export const metadata: Metadata = {
 /**
  * CFO Guides Directory Page (/cfo-guides).
  *
- * Sourced directly from CFOGuides.dc.html:
- * 1. Clean editorial Hero with dotted mask and decorative wave lines.
- * 2. Featured Field Guide spotlight card with 3D book mockup.
- * 3. The Library with topic filter chips, live search, and 3D book card grid.
- * 4. The Plainflow Dispatch newsletter subscription box.
- * 5. Straight answers FAQ accordion.
- * 6. Interactive Guide download modal popup.
+ * 1. Hero with the guide covers.
+ * 2. One large panel per guide, where visitors can look at real pages before downloading.
+ * 3. The Plainflow Dispatch newsletter subscription box.
+ * 4. Straight answers FAQ accordion.
+ * 5. Guide download form, opened from a guide panel.
  */
 export default function CfoGuidesPage() {
   return <CfoGuidesView content={cfoGuidesContent} />;

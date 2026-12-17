@@ -8,7 +8,7 @@ import { FounderVideoPlayer } from "./FounderVideoPlayer";
 /**
  * Founder video section ("From the founder").
  *
- * Sits on the homepage after the name band and before the About the founder section.
+ * Sits on the homepage after How it works and before the About the founder section.
  * Features an animated video player card with glowing aura,
  * poster preview, and founder credentials.
  *

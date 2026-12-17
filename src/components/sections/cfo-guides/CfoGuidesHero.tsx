@@ -1,20 +1,22 @@
+import Image from "next/image";
+
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
-import type { CfoGuidesPageContent } from "@/types";
+import type { CfoGuideItem, CfoGuidesPageContent } from "@/types";
 
 interface CfoGuidesHeroProps {
   hero: CfoGuidesPageContent["hero"];
+  guides: CfoGuideItem[];
 }
 
 /**
  * CFO Guides page hero section.
  *
- * Sourced directly from CFOGuides.dc.html:
- * Features a clean editorial white atmosphere with subtle dotted grid,
- * flowing multi-entity wave curves, headline, and quick stats badge box.
+ * Headline on the left. On the right the real guide covers, each one a link that scrolls
+ * to its guide further down the page.
  */
-export function CfoGuidesHero({ hero }: CfoGuidesHeroProps) {
-  const { eyebrow, title, description, stats } = hero;
+export function CfoGuidesHero({ hero, guides }: CfoGuidesHeroProps) {
+  const { eyebrow, title, description } = hero;
 
   return (
     <section className="relative overflow-hidden bg-white pt-20 pb-16 sm:pt-24 sm:pb-20 lg:pt-[5.25rem] lg:pb-16">
@@ -63,7 +65,7 @@ export function CfoGuidesHero({ hero }: CfoGuidesHeroProps) {
       </svg>
 
       <div className="relative z-10 mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-20">
-        <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-20">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_31rem] lg:gap-20">
           {/* Left Column: Heading & Description */}
           <Reveal immediate>
             <div>
@@ -75,41 +77,38 @@ export function CfoGuidesHero({ hero }: CfoGuidesHeroProps) {
                 <span className="text-brand">{title.highlight}</span>
               </h1>
 
-              <p className="mt-6 max-w-[37.5rem] font-sans text-base leading-relaxed text-[#3F3F46] sm:text-lg">
+              <p className="mt-6 max-w-[37.5rem] font-sans text-base leading-relaxed text-body sm:text-lg">
                 {description}
               </p>
             </div>
           </Reveal>
 
-          {/* Right Column: Stats Box */}
+          {/* Right Column: guide covers */}
           <Reveal delay={150}>
-            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[1.25rem] bg-[#E4E4E7] shadow-[0_0_0_1px_#E4E4E7]">
-              <div className="bg-white p-5 sm:p-6">
-                <p className="font-mono text-3xl font-medium tracking-tight text-ink sm:text-[2.125rem]">
-                  {stats.guidesCount}
-                </p>
-                <p className="mt-2 font-sans text-sm text-[#6B6B74]">
-                  {stats.guidesLabel}
-                </p>
-              </div>
-
-              <div className="bg-white p-5 sm:p-6">
-                <p className="font-mono text-3xl font-medium tracking-tight text-ink sm:text-[2.125rem]">
-                  {stats.topicsCount}
-                </p>
-                <p className="mt-2 font-sans text-sm text-[#6B6B74]">
-                  {stats.topicsLabel}
-                </p>
-              </div>
-
-              <div className="col-span-2 flex items-center gap-3 bg-[#FBFBFC] px-5 py-4 text-xs font-semibold text-ink sm:px-6">
-                <span
-                  aria-hidden="true"
-                  className="h-2 w-2 rounded-full bg-brand"
-                />
-                <span>{stats.updatedBadge}</span>
-              </div>
-            </div>
+            <ul className="grid max-w-[31rem] grid-cols-2 gap-5 sm:gap-8">
+              {guides.map((guide) => (
+                <li key={guide.id}>
+                  <a
+                    href={`#${guide.id}`}
+                    className="group block rounded-md focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-brand"
+                  >
+                    <div className="relative aspect-[210/297] overflow-hidden rounded-md bg-night shadow-[0_1.75rem_3rem_-1.25rem_rgba(11,18,36,0.5)] transition-transform duration-600 ease-out-expo group-hover:-translate-y-1.5">
+                      <Image
+                        src={guide.image}
+                        alt={guide.title}
+                        fill
+                        preload
+                        sizes="(min-width: 64rem) 15rem, 45vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <p className="mt-5 text-sm font-medium text-ink transition-colors duration-300 group-hover:text-brand sm:text-base">
+                      {guide.purpose}
+                    </p>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </div>
       </div>

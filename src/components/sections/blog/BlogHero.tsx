@@ -8,10 +8,12 @@ import type { BlogArticleItem, BlogPageContent } from "@/types";
 interface BlogHeroProps {
   hero: BlogPageContent["hero"];
   topArticles: BlogArticleItem[];
+  articlesCount: number;
+  topicsCount: number;
 }
 
-export function BlogHero({ hero, topArticles }: BlogHeroProps) {
-  const { eyebrow, title, description, badge, articlesCount, topicsCount, mostReadTitle } = hero;
+export function BlogHero({ hero, topArticles, articlesCount, topicsCount }: BlogHeroProps) {
+  const { eyebrow, title, description, badge, mostReadTitle } = hero;
 
   return (
     <section className="relative overflow-hidden bg-white pt-10 pb-9 lg:pt-20 lg:pb-[4.5rem]">

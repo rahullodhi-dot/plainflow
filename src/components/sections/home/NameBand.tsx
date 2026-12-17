@@ -5,7 +5,7 @@ import { nameBandContent } from "@/data/home";
 
 /**
  * Blue gradient band that explains the name ("Plain first. Then flow.").
- * Sits on the homepage between the case studies and the founder video.
+ * Sits on the homepage between the case studies and the FAQ.
  * Text comes from nameBandContent in src/data/home.ts.
  */
 export function NameBand() {

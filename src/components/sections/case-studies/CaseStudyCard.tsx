@@ -16,9 +16,9 @@ interface CaseStudyCardProps {
  * Sourced directly from CaseStudies.dc.html:
  * - Alternates photo left / right.
  * - Big watermark stat & category badge on photo.
+ * - Three key facts in brand red, ruled above and below.
  * - Challenge vs What changed 2-column comparison.
  * - Minimalist blockquote with brand red left border.
- * - 3-metric statistics cards with hover lifts.
  * - Distinctive pill CTA button with rotating arrow circle.
  */
 export function CaseStudyCard({ study, index }: CaseStudyCardProps) {
@@ -32,7 +32,7 @@ export function CaseStudyCard({ study, index }: CaseStudyCardProps) {
       <div className="mx-auto max-w-[60rem] lg:max-w-[90rem] px-5 sm:px-10 lg:px-20">
         <Reveal>
           <article
-            className={`grid grid-cols-1 items-center gap-7 lg:gap-20 ${
+            className={`grid grid-cols-1 items-center gap-7 lg:gap-16 ${
               isImageRight
                 ? "lg:grid-cols-[minmax(0,1fr)_35rem]"
                 : "lg:grid-cols-[35rem_minmax(0,1fr)]"
@@ -40,7 +40,7 @@ export function CaseStudyCard({ study, index }: CaseStudyCardProps) {
           >
             {/* Visual Photo Card */}
             <div
-              className={`group relative aspect-[4/3.4] sm:aspect-[16/11] lg:aspect-auto w-full overflow-hidden rounded-[1.375rem] lg:rounded-[1.75rem] shadow-[0_1.875rem_3.75rem_-2.25rem_rgba(10,10,14,0.7)] lg:shadow-[0_3.125rem_5.625rem_-3.125rem_rgba(10,10,14,0.7)] transition-all duration-700 lg:h-[34rem] ${
+              className={`group relative aspect-[4/3.4] sm:aspect-[16/11] lg:aspect-auto w-full overflow-hidden rounded-[1.375rem] lg:rounded-[1.75rem] shadow-[0_1.875rem_3.75rem_-2.25rem_rgba(10,10,14,0.7)] lg:shadow-[0_3.125rem_5.625rem_-3.125rem_rgba(10,10,14,0.7)] transition-all duration-700 lg:h-135 ${
                 isImageRight ? "lg:order-2" : "lg:order-1"
               }`}
             >
@@ -50,7 +50,7 @@ export function CaseStudyCard({ study, index }: CaseStudyCardProps) {
                 fill
                 sizes="(min-width: 1024px) 35rem, 100vw"
                 loading="lazy"
-                className="object-cover saturate-90 contrast-[1.03] transition-transform duration-1000 group-hover:scale-105"
+                className="object-cover saturate-90 contrast-[1.03] scale-112 transition-[scale] duration-1600 ease-out-expo group-hover:scale-116"
               />
               {/* Vignette gradients */}
               <div
@@ -97,6 +97,23 @@ export function CaseStudyCard({ study, index }: CaseStudyCardProps) {
                 {study.lead}
               </p>
 
+              {/* Key facts between two rules. Boxed on phones and tablets, plain columns on desktop */}
+              <dl className="mt-5.5 grid grid-cols-1 gap-2.5 border-t-2 border-b border-t-ink border-b-line py-4 sm:grid-cols-3 sm:gap-3 lg:mt-6.5 lg:py-5.5">
+                {study.metrics.map((metric) => (
+                  <div
+                    key={metric.label}
+                    className="flex items-baseline justify-between gap-3 rounded-2xl bg-panel px-4.5 py-4 shadow-[inset_0_0_0_0.0625rem_var(--color-surface-strong)] sm:flex-col sm:items-start sm:justify-start sm:gap-2 lg:rounded-none lg:bg-transparent lg:p-0 lg:shadow-none"
+                  >
+                    <dt className="font-mono text-xs tracking-[0.08em] text-muted uppercase">
+                      {metric.label}
+                    </dt>
+                    <dd className="font-display text-[1.625rem] leading-[1.1] font-semibold tracking-[-0.02em] text-brand lg:text-[1.875rem]">
+                      {metric.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
               {/* Challenge vs What Changed 2-Column Comparison */}
               <div className="mt-[1.625rem] grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-7">
                 <div>
@@ -127,29 +144,6 @@ export function CaseStudyCard({ study, index }: CaseStudyCardProps) {
                   {study.quote.role}
                 </cite>
               </blockquote>
-
-              {/* 3 Metric Cards (.s-mt / .mt) */}
-              <div className="mt-7 lg:mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
-                {study.metrics.map((metric) => (
-                  <div
-                    key={metric.label}
-                    className="flex items-baseline justify-between gap-3 rounded-2xl bg-[#F7F7F8] px-[1.125rem] py-4 shadow-[inset_0_0_0_1px_#EDEDEF] transition-all duration-300 hover:-translate-y-1 hover:bg-white sm:flex-col sm:items-start sm:gap-2 sm:rounded-[1.125rem] sm:p-[0.875rem_1.125rem]"
-                  >
-                    <p className="font-mono text-xs tracking-[0.08em] text-[#6B6B74] uppercase">
-                      {metric.label}
-                    </p>
-                    <p className="font-mono text-base font-medium text-ink sm:text-[1.0625rem]">
-                      {metric.value.includes("→") ? (
-                        <>
-                          Weeks <span className="text-brand">→</span> days
-                        </>
-                      ) : (
-                        metric.value
-                      )}
-                    </p>
-                  </div>
-                ))}
-              </div>
 
               {/* Pill Button (.rd-more) with rotating arrow */}
               <div className="mt-6 lg:mt-[1.375rem]">

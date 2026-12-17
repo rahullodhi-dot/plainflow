@@ -79,12 +79,43 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       ],
     },
   },
-  filterCategories: [
-    { id: "all", label: "All industries (3)" },
-    { id: "healthcare", label: "Healthcare (1)" },
-    { id: "fintech", label: "Fintech & Lending (1)" },
-    { id: "payments", label: "Payments (1)" },
-  ],
+  impact: {
+    eyebrow: "Impact at a glance",
+    title: {
+      lead: "The result comes first.",
+      highlight: "Then the story.",
+    },
+    subtitle:
+      "What changed for finance teams after Plainflow, in the numbers they care about.",
+    stats: [
+      {
+        value: "36",
+        label: "entities in one close",
+        description: "Across 8 countries, for a medical device company heading to IPO.",
+      },
+      {
+        value: "Days",
+        label: "not weeks, to close the books",
+        description:
+          "Management reporting that arrives in days, consistent across every division.",
+        isHighlighted: true,
+      },
+      {
+        value: "Live",
+        label: "fraud alerts, not monthly reviews",
+        description: "Risk surfaced as it happens for an international payments company.",
+      },
+    ],
+  },
+  resultsStrip: {
+    eyebrow: "The outcome",
+    beforeLabel: "Before:",
+  },
+  stories: {
+    eyebrow: "Customer stories",
+    title: "How finance teams got there.",
+    linkLabel: "Read their story",
+  },
   studies: [
     {
       id: "s1",

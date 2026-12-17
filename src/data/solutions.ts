@@ -80,7 +80,7 @@ export const solutionsContent: SolutionsPageContent = {
       ],
       outcome: {
         highlight: "Eliminations and translation, handled in the flow.",
-        linkText: "CFO Guide · Intercompany eliminations, explained",
+        linkText: "CFO Guide · Designing the new AI finance stack",
         linkHref: "/cfo-guides",
       },
       image: "/images/solutions/02-intercompany.webp",

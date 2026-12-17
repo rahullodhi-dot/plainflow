@@ -23,7 +23,7 @@ interface HeaderProps {
  * Layout by screen size, following the prototype:
  * - below 640px: logo and burger, 64px tall
  * - 640px to 1023px: adds a compact Book a demo button, 72px tall
- * - 1024px and up: full desktop navigation with the Resources dropdown
+ * - 1024px and up: full desktop navigation with the Resources and Blog dropdowns
  */
 export function Header({ variant = "sticky", className }: HeaderProps) {
   return (

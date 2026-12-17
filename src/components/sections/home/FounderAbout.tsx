@@ -6,13 +6,17 @@ import { Reveal } from "@/components/ui/Reveal";
 import { siteConfig } from "@/config/site";
 import { founderAboutContent } from "@/data/home";
 
+import { FounderBio } from "./FounderBio";
+
 /**
  * About the founder section on the homepage (About.dc.html on desktop, HomeR.dc.html on mobile).
- * Portrait in a blue gradient frame, then name, role, short bio, credentials and a booking button.
+ * Portrait in a blue gradient frame, then name, role, bio, credentials and a booking button.
+ * On desktop the text column is as tall as the photo until the visitor opens Read more.
  * Text comes from founderAboutContent in src/data/home.ts.
  */
 export function FounderAbout() {
-  const { eyebrow, name, role, bio, photo, credentials, ctaLabel } = founderAboutContent;
+  const { eyebrow, name, role, bio, readMoreLabel, readLessLabel, photo, credentials, ctaLabel } =
+    founderAboutContent;
 
   return (
     <section
@@ -23,7 +27,7 @@ export function FounderAbout() {
       <div
         className={
           "mx-auto max-w-240 px-5 sm:px-10 lg:grid lg:max-w-360 lg:grid-cols-[26.25rem_minmax(0,1fr)] " +
-          "lg:items-center lg:gap-24 lg:px-20"
+          "lg:items-start lg:gap-24 lg:px-20"
         }
       >
         {/* On phones the eyebrow sits above the photo, on desktop beside it */}
@@ -46,7 +50,7 @@ export function FounderAbout() {
           </div>
         </Reveal>
 
-        <Reveal delay={100}>
+        <Reveal delay={100} className="lg:flex lg:min-h-121.5 lg:flex-col">
           <div className="hidden lg:block">
             <Eyebrow dashes="start">{eyebrow}</Eyebrow>
           </div>
@@ -57,11 +61,9 @@ export function FounderAbout() {
             {name.lead} <span className="text-brand">{name.highlight}</span>
           </h2>
           <p className="mt-1.5 text-base font-medium text-body lg:mt-2.5 lg:text-lg">{role}</p>
-          <p className="mt-3.5 max-w-155 text-base leading-[1.6] text-body sm:text-[1.0625rem] lg:mt-6.5 lg:text-[1.1875rem] lg:leading-[1.7]">
-            {bio}
-          </p>
+          <FounderBio paragraphs={bio} readMoreLabel={readMoreLabel} readLessLabel={readLessLabel} />
 
-          <ul className="mt-4.5 flex flex-wrap gap-2.5 lg:mt-7 lg:gap-3">
+          <ul className="mt-4.5 flex flex-wrap gap-2.5 lg:mt-4 lg:gap-3">
             {credentials.map((credential) => (
               <li
                 key={credential}
@@ -72,9 +74,11 @@ export function FounderAbout() {
             ))}
           </ul>
 
-          <ButtonLink href={siteConfig.bookDemoHref} withArrow shape="pill" className="mt-5.5 lg:mt-9">
-            {ctaLabel}
-          </ButtonLink>
+          <div className="mt-5.5 lg:mt-auto lg:pt-5">
+            <ButtonLink href={siteConfig.bookDemoHref} withArrow shape="pill">
+              {ctaLabel}
+            </ButtonLink>
+          </div>
         </Reveal>
       </div>
     </section>

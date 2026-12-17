@@ -6,6 +6,7 @@ import { Play, X } from "lucide-react";
 
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
+import { Spotlight, trackSpotlight } from "@/components/ui/Spotlight";
 import type { CaseStudiesPageContent, CustomerVideoItem } from "@/types";
 
 interface CustomerVoicesProps {
@@ -51,7 +52,7 @@ export function CustomerVoices({ voices }: CustomerVoicesProps) {
                 src={featured.poster}
                 alt={featured.title}
                 fill
-                className="object-cover object-[50%_30%] transition-transform duration-1000 group-hover:scale-105"
+                className="animate-slow-zoom object-cover object-[50%_30%]"
               />
               {/* Dark gradient overlay matching CaseStudies.dc.html / CaseStudiesR.dc.html */}
               <div
@@ -69,7 +70,7 @@ export function CustomerVoices({ voices }: CustomerVoicesProps) {
                 type="button"
                 onClick={() => setActiveVideo(featured)}
                 aria-label="Play featured customer video"
-                className="absolute top-[60%] left-1/2 flex h-[4.5rem] w-[4.5rem] sm:h-[5.25rem] sm:w-[5.25rem] lg:h-24 lg:w-24 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/16 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.3)] backdrop-blur-[10px] transition-all duration-300 group-hover:scale-[1.08] group-hover:bg-brand/85"
+                className="animate-play-ring absolute top-[60%] left-1/2 flex h-[4.5rem] w-[4.5rem] sm:h-[5.25rem] sm:w-[5.25rem] lg:h-24 lg:w-24 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/16 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.3)] backdrop-blur-[10px] transition-all duration-300 group-hover:scale-[1.08] group-hover:bg-brand/85"
               >
                 <Play className="h-7 w-7 lg:h-[2.125rem] lg:w-[2.125rem] translate-x-0.5 fill-current" />
               </button>
@@ -88,8 +89,11 @@ export function CustomerVoices({ voices }: CustomerVoicesProps) {
               {videos.map((v) => (
                 <div
                   key={v.id}
-                  className="group flex flex-col rounded-[1.25rem] bg-white p-[0.625rem_0.625rem_1.25rem] shadow-[0_0_0_1px_#E4E4E7] transition-all duration-500 lg:grid lg:grid-cols-[9.375rem_minmax(0,1fr)] lg:grid-rows-[1fr_auto] lg:gap-x-[1.125rem] lg:p-[0.625rem_1.25rem_0.625rem_0.625rem] lg:items-center lg:hover:-translate-x-1.5 lg:hover:shadow-[0_0_0_1px_#E4E4E7,0_1.875rem_3.75rem_-2.25rem_rgba(10,10,11,0.45)]"
+                  onPointerMove={trackSpotlight}
+                  className="group relative flex flex-col rounded-[1.25rem] bg-white p-[0.625rem_0.625rem_1.25rem] shadow-[0_0_0_1px_#E4E4E7] transition-all duration-500 lg:grid lg:grid-cols-[9.375rem_minmax(0,1fr)] lg:grid-rows-[1fr_auto] lg:gap-x-[1.125rem] lg:p-[0.625rem_1.25rem_0.625rem_0.625rem] lg:items-center lg:hover:-translate-x-1.5 lg:hover:shadow-[0_0_0_1px_#E4E4E7,0_1.875rem_3.75rem_-2.25rem_rgba(10,10,11,0.45)]"
                 >
+                  <Spotlight />
+
                   {/* Video Thumbnail */}
                   <div className="relative aspect-[16/10] w-full flex-none overflow-hidden rounded-[0.875rem] bg-ink lg:row-span-2 lg:aspect-auto lg:h-full lg:rounded-xl">
                     <Image

@@ -11,7 +11,7 @@ export const cfoGuidesContent: CfoGuidesPageContent = {
   metadata: {
     title: "CFO Guides & Playbooks | Plainflow",
     description:
-      "Practical playbooks for finance leaders running multi-entity organisations. Close faster, consolidate with confidence and report to the board in days, not weeks.",
+      "Practical guides for finance leaders bringing AI into a multi-entity close. Choose the right stack, question every partner, and keep a close you can defend.",
   },
   hero: {
     eyebrow: "Resources · CFO Guides",
@@ -20,128 +20,95 @@ export const cfoGuidesContent: CfoGuidesPageContent = {
       highlight: "complex finance.",
     },
     description:
-      "Practical playbooks for finance leaders running multi-entity organisations. Close faster, consolidate with confidence and report to the board in days, not weeks.",
-    stats: {
-      guidesCount: 7,
-      guidesLabel: "In-depth guides",
-      topicsCount: 5,
-      topicsLabel: "Finance topics",
-      updatedBadge: "Updated for Q4 2026",
-    },
+      "Practical guides for finance leaders bringing AI into a multi-entity close. Choose the right stack, question every partner, and keep a close you can defend.",
   },
-  featured: {
-    badge: "Featured field guide",
-    title: "A CFO’s guide to designing the new AI finance stack",
-    description:
-      "Open versus closed. Vendor-hosted versus private. A practical way to decide which workloads need speed, which need control, and how to keep a close you can defend.",
-    edition: "Edition 02",
-    format: "PDF · 18 pages",
-    sectionsCount: "10 sections",
-    coverImage: "/images/cfo-guides/featured-guide.webp",
-    downloadMeta: "Edition 02 · 18 pages · PDF",
-    pdfUrl: "/documents/Plainflow-CFO-Field-Guide.pdf",
-    primaryCta: {
-      label: "Read the guide",
+  guides: [
+    {
+      id: "ai-finance-stack",
+      purpose: "For choosing your AI stack",
+      title: "A CFO’s guide to designing the new AI finance stack",
+      description:
+        "Open versus closed. Vendor-hosted versus private. A practical way to decide which workloads need speed, which need control, and how to keep a close you can defend.",
+      format: "Guide",
+      pages: 13,
+      image: "/images/cfo-guides/ai-finance-stack.webp",
+      pdfUrl: "/documents/Plainflow-CFO-Field-Guide.pdf",
+      backgroundImage: "/images/cfo-guides/background-night-city.webp",
+      previewPages: [
+        {
+          page: 3,
+          title: "Two layers, two decisions",
+          description: "Why the model and the application are separate choices.",
+          image: "/images/cfo-guides/ai-finance-stack-page-3.webp",
+        },
+        {
+          page: 4,
+          title: "Four ways to combine them",
+          description: "Closed or open model, vendor-hosted or private deployment.",
+          image: "/images/cfo-guides/ai-finance-stack-page-4.webp",
+        },
+        {
+          page: 6,
+          title: "The CFO stakes",
+          description: "Data sovereignty, auditability and economic leverage.",
+          image: "/images/cfo-guides/ai-finance-stack-page-6.webp",
+        },
+        {
+          page: 12,
+          title: "The evaluation framework",
+          description: "Eight dimensions for placing each workload.",
+          image: "/images/cfo-guides/ai-finance-stack-page-12.webp",
+        },
+      ],
     },
-    secondaryCta: {
-      label: "Download PDF",
+    {
+      id: "evaluating-ai-partners",
+      purpose: "For choosing an AI partner",
+      title: "The CFO’s guide to evaluating AI partners",
+      description:
+        "What to ask before you sign, the controls to hold any partner to, and a practical way to bring AI into the close.",
+      format: "Guide",
+      pages: 10,
+      image: "/images/cfo-guides/evaluating-ai-partners.webp",
+      pdfUrl: "/documents/Plainflow-CFO-Guide-Evaluating-AI-Partners.pdf",
+      backgroundImage: "/images/cfo-guides/background-boardroom.webp",
+      previewPages: [
+        {
+          page: 2,
+          title: "Thirty due-diligence questions",
+          description: "Five topics, from hosting to commercial terms.",
+          image: "/images/cfo-guides/evaluating-ai-partners-page-2.webp",
+        },
+        {
+          page: 6,
+          title: "Nine finance control principles",
+          description: "Non-negotiables for any model type.",
+          image: "/images/cfo-guides/evaluating-ai-partners-page-6.webp",
+        },
+        {
+          page: 7,
+          title: "A four-phase roadmap",
+          description: "Start with mapping the close and defining risk.",
+          image: "/images/cfo-guides/evaluating-ai-partners-page-7.webp",
+        },
+        {
+          page: 8,
+          title: "Architecture by workload",
+          description: "A recommended starting point for seven finance workflows.",
+          image: "/images/cfo-guides/evaluating-ai-partners-page-8.webp",
+        },
+      ],
     },
-  },
-  library: {
-    eyebrow: "The library",
-    title: "Every guide, one place.",
-    searchPlaceholder: "Search guides",
-    categories: [
-      "All",
-      "Close",
-      "Consolidation",
-      "Reporting",
-      "Audit & IPO",
-      "AI in finance",
-    ],
-    guides: [
-      {
-        id: "month-end-close",
-        number: "01",
-        title: "The month-end close, without the scramble",
-        description:
-          "A practical framework for running a calm, repeatable close across every entity.",
-        category: "Close",
-        format: "Guide",
-        pages: 24,
-        readTime: "12 min read",
-        image: "/images/cfo-guides/guide-month-end-close.webp",
-        pdfUrl: "/documents/Plainflow-CFO-Field-Guide.pdf",
-      },
-      {
-        id: "intercompany-eliminations",
-        number: "02",
-        title: "Intercompany eliminations, explained",
-        description:
-          "How to match, net and eliminate intercompany balances across entities and currencies.",
-        category: "Consolidation",
-        format: "Explainer",
-        pages: 16,
-        readTime: "9 min read",
-        image: "/images/cfo-guides/guide-intercompany-eliminations.webp",
-        pdfUrl: "/documents/Plainflow-CFO-Field-Guide.pdf",
-      },
-      {
-        id: "ipo-ready",
-        number: "03",
-        title: "Getting your consolidation IPO-ready",
-        description:
-          "What auditors and boards expect from your numbers, and how to be ready early.",
-        category: "Audit & IPO",
-        format: "Playbook",
-        pages: 32,
-        readTime: "15 min read",
-        image: "/images/cfo-guides/guide-ipo-ready.webp",
-        pdfUrl: "/documents/Plainflow-CFO-Field-Guide.pdf",
-      },
-      {
-        id: "fx-translation",
-        number: "04",
-        title: "FX translation without the spreadsheet",
-        description:
-          "Rates, translation methods and CTA, set up once and applied the same way every month.",
-        category: "Consolidation",
-        format: "Guide",
-        pages: 14,
-        readTime: "8 min read",
-        image: "/images/cfo-guides/guide-fx-translation.webp",
-        pdfUrl: "/documents/Plainflow-CFO-Field-Guide.pdf",
-      },
-      {
-        id: "board-ready-reports",
-        number: "05",
-        title: "Building board-ready reports",
-        description:
-          "The structure, cadence and handful of views a board actually reads.",
-        category: "Reporting",
-        format: "Template",
-        pages: 20,
-        readTime: "10 min read",
-        image: "/images/cfo-guides/guide-board-ready-reports.webp",
-        pdfUrl: "/documents/Plainflow-CFO-Field-Guide.pdf",
-      },
-      {
-        id: "ai-finance-function",
-        number: "06",
-        title: "AI in the finance function: where to start",
-        description:
-          "First use cases, data foundations, and how to keep your controls intact.",
-        category: "AI in finance",
-        format: "Guide",
-        pages: 22,
-        readTime: "11 min read",
-        image: "/images/cfo-guides/guide-ai-finance.webp",
-        pdfUrl: "/documents/Plainflow-CFO-Field-Guide.pdf",
-      },
-    ],
+  ],
+  guideLabels: {
+    previewHeading: "Look inside",
+    pageTemplate: "Page {page}",
+    previewAltTemplate: "Page {page} of the guide: {title}",
+    lengthTemplate: "{pages}-page PDF, free to download",
+    downloadLabel: "Get the free guide",
   },
   downloadForm: {
-    eyebrow: "Free CFO field guide",
+    eyebrow: "Free CFO guide",
     title: {
       lead: "Let’s find",
       highlight: "your flow.",

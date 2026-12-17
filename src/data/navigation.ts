@@ -17,7 +17,21 @@ export const mainNavigation: NavItem[] = [
       { label: "FAQ", href: "/faq" },
     ],
   },
-  { label: "Blog", href: "/blog" },
+  {
+    label: "Blog",
+    href: "/blog",
+    // Short names for the published articles. Add a line here when a new article goes live.
+    // Kept as plain links, because importing the blog data would send every article's text
+    // to the browser with the homepage header.
+    children: [
+      { label: "All articles", href: "/blog" },
+      { label: "Open vs. closed AI", href: "/blog/open-vs-closed-ai" },
+      { label: "Why AI pilots fail in finance", href: "/blog/why-ai-pilots-fail-in-finance" },
+      { label: "A new CFO’s first 100 days", href: "/blog/new-cfo-first-100-days" },
+      { label: "The cost of a slow close", href: "/blog/cost-of-slow-month-end-close" },
+      { label: "Can AI be trusted with numbers?", href: "/blog/can-ai-be-trusted-with-financial-numbers" },
+    ],
+  },
   { label: "About", href: "/about" },
 ];
 

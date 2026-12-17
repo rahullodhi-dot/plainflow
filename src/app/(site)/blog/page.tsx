@@ -7,6 +7,7 @@ import { BlogGuideBand } from "@/components/sections/blog/BlogGuideBand";
 import { BlogHero } from "@/components/sections/blog/BlogHero";
 import { BlogNewsletter } from "@/components/sections/blog/BlogNewsletter";
 import { blogContent } from "@/data/blog";
+import { gridArticles, gridCategories, publishedArticles, topicCount } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: blogContent.metadata.title,
@@ -23,11 +24,16 @@ export const metadata: Metadata = {
  * 5. Monthly CFO brief newsletter subscription banner.
  */
 export default function BlogPage() {
-  const topArticles = blogContent.articles.slice(0, 3);
+  const topArticles = gridArticles.slice(0, 3);
 
   return (
     <>
-      <BlogHero hero={blogContent.hero} topArticles={topArticles} />
+      <BlogHero
+        hero={blogContent.hero}
+        topArticles={topArticles}
+        articlesCount={publishedArticles.length}
+        topicsCount={topicCount}
+      />
       <BlogFeatured featured={blogContent.featured} />
 
       {/* Mobile-only Most Read card below Featured Article (per BlogR.dc.html) */}
@@ -63,7 +69,7 @@ export default function BlogPage() {
         </div>
       </div>
 
-      <BlogGrid categories={blogContent.categories} articles={blogContent.articles} />
+      <BlogGrid categories={gridCategories} articles={gridArticles} />
       <BlogGuideBand guideBand={blogContent.guideBand} />
       <BlogNewsletter newsletter={blogContent.newsletter} />
     </>

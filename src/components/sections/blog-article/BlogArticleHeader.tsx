@@ -12,6 +12,7 @@ interface BlogArticleHeaderProps {
   title: string;
   subtitle?: string;
   date: string;
+  updatedDate?: string;
   readTime: string;
   author: BlogAuthor;
 }
@@ -21,6 +22,7 @@ export function BlogArticleHeader({
   title,
   subtitle,
   date,
+  updatedDate,
   readTime,
   author,
 }: BlogArticleHeaderProps) {
@@ -122,7 +124,7 @@ export function BlogArticleHeader({
               <p className="flex flex-wrap items-center gap-4 font-mono text-xs sm:text-[0.8125rem] text-muted">
                 <span>Published {date}</span>
                 <span aria-hidden="true" className="hidden sm:inline">·</span>
-                <span>Updated {date}</span>
+                <span className="font-medium text-ink">Updated {updatedDate ?? date}</span>
                 <span aria-hidden="true" className="hidden sm:inline">·</span>
                 <span>{readTime}</span>
               </p>

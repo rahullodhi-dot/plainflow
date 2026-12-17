@@ -223,7 +223,10 @@ export interface FounderAboutContent {
   eyebrow: string;
   name: { lead: string; highlight: string };
   role: string;
-  bio: string;
+  /** One entry per paragraph. The first always shows, the rest open with Read more. */
+  bio: string[];
+  readMoreLabel: string;
+  readLessLabel: string;
   photo: { src: string; alt: string; width: number; height: number };
   /** Short credential chips, e.g. universities. */
   credentials: string[];
@@ -349,6 +352,12 @@ export interface VideoLibraryItem {
   mobileDriveId: string;
 }
 
+/** Link from a video to the blog article on the same topic. */
+export interface VideoArticleLink {
+  href: string;
+  title: string;
+}
+
 /** Content and labels for the video library page. */
 export interface VideosPageContent {
   metadata: {
@@ -399,6 +408,7 @@ export interface VideosPageContent {
   player: {
     closeLabel: string;
     openInDriveLabel: string;
+    readArticleLabel: string;
   };
   videos: VideoLibraryItem[];
 }
@@ -532,16 +542,30 @@ export interface SolutionsPageContent {
 
 /** A single CFO guide in the library. */
 export interface CfoGuideItem {
+  /** Also the anchor the hero covers scroll to. */
   id: string;
-  number: string;
+  /** Short label under the cover in the hero: who this guide is for. */
+  purpose: string;
   title: string;
   description: string;
-  category: string;
   format: string;
   pages: number;
-  readTime: string;
+  /** Front cover. */
   image: string;
-  pdfUrl?: string;
+  pdfUrl: string;
+  /** Decorative photo behind the guide panel. Dark photo for odd panels, bright for even. */
+  backgroundImage: string;
+  /** Pages the visitor can look at before downloading. Keep 4. */
+  previewPages: CfoGuidePreviewPage[];
+}
+
+/** One inside page of a guide, shown when its line in the contents list is selected. */
+export interface CfoGuidePreviewPage {
+  /** Page number in the PDF. */
+  page: number;
+  title: string;
+  description: string;
+  image: string;
 }
 
 /** The guide shown on the left of the download form. */
@@ -566,7 +590,7 @@ export interface CfoGuideDownloadFormContent {
     highlight: string;
   };
   description: string;
-  /** Meta line for library guides. Keep the {format} and {pages} placeholders. */
+  /** Meta line under the guide title. Keep the {format} and {pages} placeholders. */
   guideMetaTemplate: string;
   coverAlt: string;
   closeLabel: string;
@@ -608,38 +632,17 @@ export interface CfoGuidesPageContent {
       highlight: string;
     };
     description: string;
-    stats: {
-      guidesCount: number;
-      guidesLabel: string;
-      topicsCount: number;
-      topicsLabel: string;
-      updatedBadge: string;
-    };
   };
-  featured: {
-    badge: string;
-    title: string;
-    description: string;
-    edition: string;
-    format: string;
-    sectionsCount: string;
-    coverImage: string;
-    /** Line under the title in the download form, e.g. "Edition 02 · 18 pages · PDF". */
-    downloadMeta: string;
-    pdfUrl: string;
-    primaryCta: {
-      label: string;
-    };
-    secondaryCta: {
-      label: string;
-    };
-  };
-  library: {
-    eyebrow: string;
-    title: string;
-    searchPlaceholder: string;
-    categories: string[];
-    guides: CfoGuideItem[];
+  guides: CfoGuideItem[];
+  guideLabels: {
+    previewHeading: string;
+    /** Keep the {page} placeholder. */
+    pageTemplate: string;
+    /** Keep the {page} and {title} placeholders. */
+    previewAltTemplate: string;
+    /** Keep the {pages} placeholder. */
+    lengthTemplate: string;
+    downloadLabel: string;
   };
   downloadForm: CfoGuideDownloadFormContent;
   newsletter: {
@@ -674,6 +677,10 @@ export interface BlogAuthor {
   role: string;
   avatar: string;
   initials?: string;
+  /** Longer bio for the author box under each article. Authors without one get no box. */
+  bio?: string;
+  /** Public LinkedIn profile, shown in the author box and used in the structured data. */
+  linkedInUrl?: string;
 }
 
 export interface BlogArticleItem {
@@ -683,12 +690,16 @@ export interface BlogArticleItem {
   category: string;
   date: string;
   isoDate: string;
+  /** Last real content update. Leave both out until the article changes after publishing. */
+  updatedDate?: string;
+  updatedIsoDate?: string;
   readTime: string;
   image: string;
   author: BlogAuthor;
   featured?: boolean;
   artType?: "Grid" | "Bars" | "Spark" | "Fx" | "Flow" | "Ring" | "Check";
   tone?: "dark" | "light";
+  /** The article body. An article without one is unwritten and stays hidden from the site. */
   detail?: BlogArticleDetail;
 }
 
@@ -701,6 +712,8 @@ export interface BlogFeaturedArticle {
   readTime: string;
   title: string;
   description: string;
+  /** Used when the article is shared, and on related article cards. */
+  image: string;
   author: BlogAuthor;
   plannedMultiple: string;
   actualMultiple: string;
@@ -708,7 +721,7 @@ export interface BlogFeaturedArticle {
     lead: string;
     highlight: string;
   };
-  detail?: BlogArticleDetail;
+  detail: BlogArticleDetail;
 }
 
 export interface BlogArticleFaq {
@@ -718,37 +731,71 @@ export interface BlogArticleFaq {
 
 export interface BlogArticleSource {
   source: string;
-  date: string;
+  date?: string;
+  href?: string;
 }
+
+/** One bar in an article chart. `percent` is the drawn length, `value` is the text beside it. */
+export interface BlogChartBar {
+  label: string;
+  value: string;
+  percent: number;
+  highlight?: boolean;
+}
+
+/** One piece of an article section. A plain string is a paragraph. */
+export type BlogArticleBlock =
+  | string
+  | { type: "list"; ordered?: boolean; items: { lead?: string; text: string }[] }
+  /** The first column is the row heading. `caption` is read by screen readers. */
+  | { type: "table"; caption: string; columns: string[]; rows: string[][] }
+  | { type: "stats"; items: { value: string; label: string }[] }
+  | {
+      type: "barChart";
+      title: string;
+      source: string;
+      groups: { label: string; bars: BlogChartBar[] }[];
+      note?: string;
+    }
+  | { type: "cards"; items: { tag: string; title: string; note?: string; highlight?: boolean }[] }
+  | { type: "checklist"; title: string; items: string[] };
 
 export interface BlogArticleSection {
   id: string;
-  num: string;
   title: string;
-  summary?: string;
-  paragraphs: string[];
+  /** Short version of the title for the contents list. */
+  tocLabel: string;
+  blocks: BlogArticleBlock[];
+}
+
+/** Dark chart band under the article header. */
+export interface BlogArticleHero {
+  eyebrow: string;
+  lead: string;
+  highlight: string;
+  bars: BlogChartBar[];
+  source: string;
 }
 
 export interface BlogArticleDetail {
+  hero: BlogArticleHero;
   shortAnswer: {
-    question: string;
+    /** Leave out when the article title is already the question. */
+    question?: string;
     answer: string;
   };
+  /** Id of the video on the same topic in src/data/videos.ts. Links both ways. */
+  relatedVideoId?: string;
   keyTakeaways: string[];
-  leadParagraphs: string[];
+  /** Heading of the Book a demo card beside the article. */
+  ctaTitle: string;
+  leadParagraphs?: string[];
   sections: BlogArticleSection[];
   faqs: BlogArticleFaq[];
   sources: BlogArticleSource[];
-  sourcesCheckedDate: string;
+  /** Only set this once every figure has been checked against its original source. */
+  sourcesCheckedDate?: string;
   tags: string[];
-  authorBio: {
-    name: string;
-    role: string;
-    avatar: string;
-    bio: string;
-    publishedDate: string;
-    updatedDate: string;
-  };
 }
 
 // -----------------------------------------------------------------------------
@@ -834,13 +881,18 @@ export interface BlogPageContent {
     };
     description: string;
     badge: string;
-    articlesCount: number;
-    topicsCount: number;
     mostReadTitle: string;
   };
   featured: BlogFeaturedArticle;
   categories: string[];
   articles: BlogArticleItem[];
+  /** Small heading on the video card inside articles. */
+  videoCardLabel: string;
+  /** "About Plainflow" box, the same under every article. */
+  aboutCompany: {
+    title: string;
+    text: string;
+  };
   guideBand: {
     eyebrow: string;
     title: string;
@@ -881,10 +933,20 @@ export interface CaseStudyStep {
   description: string;
 }
 
+/** One oversized result in an "Impact at a glance" section. */
+export interface CaseStudyImpactStat {
+  value: string;
+  label: string;
+  description: string;
+  /** Shows the value in brand red. */
+  isHighlighted?: boolean;
+}
+
 export interface CaseStudyDetail {
   challengeParagraphs: string[];
   steps: CaseStudyStep[];
   outcomeStatement: string;
+  /** Keep exactly 3 in each list, in matching order: the results strip pairs them up. */
   before: string[];
   after: string[];
   videoTitle: string;
@@ -982,10 +1044,28 @@ export interface CaseStudiesPageContent {
       videoImages?: string[];
     };
   };
-  filterCategories: {
-    id: string;
-    label: string;
-  }[];
+  /** Three oversized results under the hero. Keep exactly 3. */
+  impact: {
+    eyebrow: string;
+    title: {
+      lead: string;
+      highlight: string;
+    };
+    /** Shown beside the heading on desktop only. */
+    subtitle: string;
+    stats: CaseStudyImpactStat[];
+  };
+  /** Labels for the results strip under the hero of a single case study page. */
+  resultsStrip: {
+    eyebrow: string;
+    beforeLabel: string;
+  };
+  /** Heading of the card grid that links down to each study. */
+  stories: {
+    eyebrow: string;
+    title: string;
+    linkLabel: string;
+  };
   studies: CaseStudyItem[];
   voices: {
     eyebrow: string;

@@ -42,11 +42,11 @@ export default function HomePage() {
           howItWorks={<HowItWorks bare />}
         />
         <HomeStickyHeader />
+        <FounderVideo />
+        <FounderAbout />
         <WhyPlainflow />
         <HomeCaseStudies />
         <NameBand />
-        <FounderVideo />
-        <FounderAbout />
         <HomeFaq />
         <ClosingCta />
       </main>

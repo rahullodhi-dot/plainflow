@@ -80,6 +80,46 @@
   --animate-breathe: breathe 9s ease-in-out infinite;
   --animate-pulse-live: pulse-live 2s ease-out infinite;
 
+  /* Case studies page: scroll progress line, play button ring and slow video poster zoom */
+  --animate-scroll-fill: scroll-fill linear both;
+  --animate-play-ring: play-ring 2.6s var(--ease-out-expo) infinite;
+  --animate-slow-zoom: slow-zoom 18s ease-in-out infinite alternate;
+
+  @keyframes scroll-fill {
+    from {
+      scale: 0 1;
+    }
+    to {
+      scale: 1 1;
+    }
+  }
+
+  @keyframes play-ring {
+    0% {
+      box-shadow:
+        0 0 0 0 rgba(221, 43, 76, 0.5),
+        inset 0 0 0 0.0625rem rgba(255, 255, 255, 0.3);
+    }
+    80%,
+    100% {
+      box-shadow:
+        0 0 0 1.625rem rgba(221, 43, 76, 0),
+        inset 0 0 0 0.0625rem rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  @keyframes slow-zoom {
+    from {
+      scale: 1.02;
+      translate: 0 0;
+    }
+    to {
+      scale: 1.1;
+      translate: -1.5% -1%;
+    }
+  }
+
+
   @keyframes breathe {
     0%,
     100% {

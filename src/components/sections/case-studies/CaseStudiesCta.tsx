@@ -49,13 +49,13 @@ export function CaseStudiesCta({ cta }: CaseStudiesCtaProps) {
                 <Eyebrow
                   dashes="start"
                   dashClassName="bg-brand-bright"
-                  className="text-sky-soft"
+                  className="text-sky-soft lg:text-white/75"
                 >
                   {eyebrow}
                 </Eyebrow>
               </div>
 
-              <h2 className="mx-auto mt-4 lg:mt-5 max-w-[32.5rem] lg:max-w-[47.5rem] font-display text-[1.875rem] font-semibold leading-[1.18] tracking-[-0.02em] text-white sm:text-4xl lg:text-[3.25rem] lg:leading-[1.14]">
+              <h2 className="mx-auto mt-4 lg:mt-5 max-w-[32.5rem] lg:max-w-[47.5rem] font-display text-[1.875rem] font-semibold leading-[1.18] tracking-[-0.02em] text-white lg:text-[3.25rem] lg:leading-[1.14]">
                 {title}
               </h2>
 

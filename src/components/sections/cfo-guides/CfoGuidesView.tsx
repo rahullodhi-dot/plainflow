@@ -5,9 +5,8 @@ import { useCallback, useState } from "react";
 import { CfoFaq } from "./CfoFaq";
 import { CfoGuidesHero } from "./CfoGuidesHero";
 import { CfoNewsletter } from "./CfoNewsletter";
-import { FeaturedFieldGuide } from "./FeaturedFieldGuide";
 import { GuideDownloadModal } from "./GuideDownloadModal";
-import { GuideLibrary } from "./GuideLibrary";
+import { GuideShowcase } from "./GuideShowcase";
 import type { CfoGuideDownload, CfoGuideItem, CfoGuidesPageContent } from "@/types";
 
 interface CfoGuidesViewProps {
@@ -17,20 +16,11 @@ interface CfoGuidesViewProps {
 /**
  * CFO Guides interactive view.
  *
- * Opens the download form for the featured field guide or any guide in the library.
+ * Opens the download form for whichever guide the visitor picks.
  */
 export function CfoGuidesView({ content }: CfoGuidesViewProps) {
-  const { hero, featured, library, downloadForm, newsletter, faq } = content;
+  const { hero, guides, guideLabels, downloadForm, newsletter, faq } = content;
   const [selectedGuide, setSelectedGuide] = useState<CfoGuideDownload | null>(null);
-
-  const handleOpenFeatured = () => {
-    setSelectedGuide({
-      title: featured.title,
-      coverImage: featured.coverImage,
-      meta: featured.downloadMeta,
-      pdfUrl: featured.pdfUrl,
-    });
-  };
 
   const handleSelectGuide = (guide: CfoGuideItem) => {
     setSelectedGuide({
@@ -39,7 +29,7 @@ export function CfoGuidesView({ content }: CfoGuidesViewProps) {
       meta: downloadForm.guideMetaTemplate
         .replace("{format}", guide.format)
         .replace("{pages}", String(guide.pages)),
-      pdfUrl: guide.pdfUrl ?? featured.pdfUrl,
+      pdfUrl: guide.pdfUrl,
     });
   };
 
@@ -47,11 +37,21 @@ export function CfoGuidesView({ content }: CfoGuidesViewProps) {
 
   return (
     <>
-      <CfoGuidesHero hero={hero} />
+      <CfoGuidesHero hero={hero} guides={guides} />
 
-      <FeaturedFieldGuide featured={featured} onOpenGuide={handleOpenFeatured} />
-
-      <GuideLibrary library={library} onSelectGuide={handleSelectGuide} />
+      <section className="bg-white px-5 pb-20 sm:px-8 sm:pb-24 lg:px-20 lg:pb-28">
+        <div className="mx-auto flex max-w-[90rem] flex-col gap-8 lg:gap-12">
+          {guides.map((guide, index) => (
+            <GuideShowcase
+              key={guide.id}
+              guide={guide}
+              labels={guideLabels}
+              tone={index % 2 === 0 ? "dark" : "light"}
+              onDownload={() => handleSelectGuide(guide)}
+            />
+          ))}
+        </div>
+      </section>
 
       <CfoNewsletter newsletter={newsletter} />
 

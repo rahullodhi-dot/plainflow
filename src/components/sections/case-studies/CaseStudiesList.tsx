@@ -1,8 +1,7 @@
-import type { CaseStudiesPageContent, CaseStudyItem } from "@/types";
+import type { CaseStudyItem } from "@/types";
 import { CaseStudyCard } from "./CaseStudyCard";
 
 interface CaseStudiesListProps {
-  categories: CaseStudiesPageContent["filterCategories"];
   studies: CaseStudyItem[];
 }
 

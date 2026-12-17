@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Play } from "lucide-react";
 
+import { CountUp } from "@/components/ui/CountUp";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { siteConfig } from "@/config/site";
@@ -48,7 +49,6 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
   }, []);
 
   return (
-    <>
     <section className="relative overflow-hidden contain-paint bg-ink pt-12 pb-12 text-white sm:pt-12 sm:pb-12 lg:pt-[3.75rem] lg:pb-16">
       {/* Bottom accent gradient strip */}
       <div
@@ -109,13 +109,15 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
                 {metrics.map((metric, idx) => (
                   <div
                     key={metric.label}
-                    className={idx > 0 ? "sm:border-l sm:border-sky-soft/28 sm:pl-9 lg:pl-8" : ""}
+                    className={idx > 0 ? "lg:border-l lg:border-sky-soft/28 lg:pl-8" : ""}
                   >
                     <p className="whitespace-nowrap font-display text-2xl font-semibold leading-none tracking-[-0.02em] text-white sm:text-[2.125rem]">
                       {metric.value.includes("→") ? (
                         <>
                           Weeks <span className="text-brand-bright">→</span> days
                         </>
+                      ) : /^\d+$/.test(metric.value) ? (
+                        <CountUp value={Number(metric.value)} />
                       ) : (
                         metric.value
                       )}
@@ -295,7 +297,5 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
         </div>
       </div>
     </section>
-    <div className="h-14 lg:h-28 bg-white" />
-    </>
   );
 }

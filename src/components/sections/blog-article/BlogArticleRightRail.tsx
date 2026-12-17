@@ -5,11 +5,12 @@ import { siteConfig } from "@/config/site";
 
 interface BlogArticleRightRailProps {
   keyTakeaways: string[];
+  ctaTitle: string;
 }
 
-export function BlogArticleRightRail({ keyTakeaways }: BlogArticleRightRailProps) {
+export function BlogArticleRightRail({ keyTakeaways, ctaTitle }: BlogArticleRightRailProps) {
   return (
-    <aside className="sticky top-24 hidden xl:flex xl:flex-col gap-6 self-start w-72 shrink-0">
+    <aside className="sticky top-24 hidden xl:flex xl:flex-col gap-6 self-start w-full">
       {/* Key Takeaways Card */}
       <div className="rounded-[1.375rem] border border-sky-soft/60 bg-white p-6 shadow-sm">
         <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-muted">
@@ -35,7 +36,7 @@ export function BlogArticleRightRail({ keyTakeaways }: BlogArticleRightRailProps
         </p>
 
         <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-white">
-          Find out which of your finance work can run privately.
+          {ctaTitle}
         </h3>
 
         <Link

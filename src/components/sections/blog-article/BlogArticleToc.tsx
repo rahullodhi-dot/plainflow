@@ -46,7 +46,7 @@ export function BlogArticleToc({ items }: BlogArticleTocProps) {
   return (
     <nav
       aria-label="Table of contents"
-      className="sticky top-24 hidden lg:block self-start w-64 shrink-0 rounded-[1.375rem] border border-sky-soft/60 bg-white p-6 shadow-sm"
+      className="sticky top-24 hidden lg:block self-start w-full rounded-[1.375rem] border border-sky-soft/60 bg-white p-4 shadow-sm"
     >
       <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-muted">
         Contents

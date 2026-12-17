@@ -52,6 +52,7 @@ export const videosPageContent: VideosPageContent = {
   player: {
     closeLabel: "Close video",
     openInDriveLabel: "Open in Drive",
+    readArticleLabel: "Read the article",
   },
   videos: [
     {

@@ -253,7 +253,15 @@ export const founderAboutContent: FounderAboutContent = {
   eyebrow: "About the founder",
   name: { lead: "Dr. Naveen", highlight: "Agnihotri" },
   role: "Founder and CEO, Plainflow",
-  bio: "Naveen founded Plainflow to make consolidation and reporting faster and easier to trust for multi-entity finance teams. He works every day with CFOs and controllers on where AI fits in the close, and where it doesn’t.",
+  bio: [
+    "Dr. Naveen Agnihotri is the Founder and CEO of Plainflow, which applies artificial intelligence to enterprise operations, including finance workflows and the undocumented exceptions that standard tools miss. Its AI agents run inside clients’ own systems to automate reconciliations, consolidations and reporting, with every figure traceable to source. An AI entrepreneur and investor, he has been building technology companies since 2005, with experience spanning financial services, healthcare, security and blockchain.",
+    "He holds a PhD from Columbia University, where he worked with Nobel laureate Eric Kandel on how the brain stores memories. He continued his research at MIT, developing algorithms inspired by the way the brain processes information. This background in neuroscience informed his subsequent work in artificial intelligence and its commercial applications.",
+    "Before Plainflow, Naveen co-founded Cumberland Labs with the global trading firm DRW, focusing on technology incubation. He previously served as Venture Partner and Head of AI at CerraCap Ventures, supporting investment and technology development across its portfolio.",
+    "Earlier, he co-founded LenddoEFL, developing alternative-data credit scoring for financial institutions. His entrepreneurial career began with Milabra, where he built image and video analysis technology for applications including child safety, facial recognition and content moderation.",
+    "Across these roles, his work has connected AI research, product development and investment with the practical needs of businesses.",
+  ],
+  readMoreLabel: "Read more",
+  readLessLabel: "Read less",
   photo: {
     src: "/images/naveen-agnihotri.webp",
     alt: "Dr. Naveen Agnihotri, Founder and CEO of Plainflow",

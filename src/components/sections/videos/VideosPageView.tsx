@@ -1,28 +1,29 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, ExternalLink, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-import { createPortal } from "react-dom";
+import { ArrowRight } from "lucide-react";
+import { useCallback, useMemo, useState } from "react";
 
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { VideoCard } from "@/components/sections/videos/VideoCard";
-import type { VideoLibraryItem, VideosPageContent } from "@/types";
+import { VideoPlayerDialog } from "@/components/shared/VideoPlayerDialog";
+import type { VideoArticleLink, VideoLibraryItem, VideosPageContent } from "@/types";
 
 interface VideosPageViewProps {
   content: VideosPageContent;
+  /** Blog articles on the same topic, by video id. */
+  articleLinks: Record<string, VideoArticleLink>;
 }
 
 type VideoFilter = "all" | "long" | "short";
 
 /** Featured video, filterable library, and on-demand Google Drive player. */
-export function VideosPageView({ content }: VideosPageViewProps) {
+export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
   const [filter, setFilter] = useState<VideoFilter>("all");
   const [activeVideo, setActiveVideo] = useState<VideoLibraryItem | null>(null);
-  const [driveId, setDriveId] = useState("");
-  const [isPortraitPlayer, setIsPortraitPlayer] = useState(false);
+  const closePlayer = useCallback(() => setActiveVideo(null), []);
   const featuredVideo = content.videos[0];
 
   const longVideos = useMemo(
@@ -39,30 +40,6 @@ export function VideosPageView({ content }: VideosPageViewProps) {
     .replace("{count}", String(content.videos.length))
     .replace("{long}", String(longVideos.length))
     .replace("{short}", String(shortVideos.length));
-
-  useEffect(() => {
-    if (!activeVideo) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setActiveVideo(null);
-    };
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [activeVideo]);
-
-  const openVideo = (video: VideoLibraryItem) => {
-    const isNarrow = window.matchMedia("(max-width: 639px)").matches;
-    setIsPortraitPlayer(isNarrow);
-    setDriveId(isNarrow ? video.mobileDriveId : video.desktopDriveId);
-    setActiveVideo(video);
-  };
 
   const longSectionCount = content.library.longSectionCountLabel.replace(
     "{count}",
@@ -111,7 +88,7 @@ export function VideosPageView({ content }: VideosPageViewProps) {
             <div className="animate-fade-up mt-7 flex flex-wrap items-center gap-5 [animation-delay:300ms] lg:gap-6">
               <button
                 type="button"
-                onClick={() => openVideo(featuredVideo)}
+                onClick={() => setActiveVideo(featuredVideo)}
                 className="group inline-flex h-13 items-center gap-2.5 rounded-xl bg-brand px-6 font-sans text-base font-semibold text-white shadow-[0_0.875rem_1.875rem_-0.875rem_rgba(139,0,13,0.9)] transition-[transform,background-color] duration-300 ease-out-expo hover:-translate-y-0.5 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-sky"
               >
                 {content.hero.watchLabel}
@@ -129,7 +106,7 @@ export function VideosPageView({ content }: VideosPageViewProps) {
           <Reveal delay={350} immediate className="w-full">
             <button
               type="button"
-              onClick={() => openVideo(featuredVideo)}
+              onClick={() => setActiveVideo(featuredVideo)}
               aria-label={`${content.hero.playAction}: ${featuredVideo.title}`}
               className="group relative block aspect-video w-full overflow-hidden rounded-[1.5rem] bg-surface text-left shadow-[0_3.125rem_5.625rem_-1.875rem_rgba(0,0,0,0.7),0_0_0_1px_rgba(169,203,234,0.7),0_0_5.625rem_rgba(169,203,234,0.22)] transition-transform duration-700 ease-out-expo hover:scale-[1.015] focus-visible:outline-2 focus-visible:outline-sky"
             >
@@ -201,7 +178,9 @@ export function VideosPageView({ content }: VideosPageViewProps) {
                       index={index}
                       watchLabel={content.library.watchCardLabel}
                       playAction={content.hero.playAction}
-                      onPlay={openVideo}
+                      article={articleLinks[video.id]}
+                      readArticleLabel={content.player.readArticleLabel}
+                      onPlay={setActiveVideo}
                     />
                   ))}
                 </div>
@@ -225,7 +204,9 @@ export function VideosPageView({ content }: VideosPageViewProps) {
                       index={index}
                       watchLabel={content.library.watchCardLabel}
                       playAction={content.hero.playAction}
-                      onPlay={openVideo}
+                      article={articleLinks[video.id]}
+                      readArticleLabel={content.player.readArticleLabel}
+                      onPlay={setActiveVideo}
                     />
                   ))}
                 </div>
@@ -269,59 +250,14 @@ export function VideosPageView({ content }: VideosPageViewProps) {
         </Reveal>
       </section>
 
-      {activeVideo && typeof document !== "undefined"
-        ? createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={activeVideo.title}
-            onClick={() => setActiveVideo(null)}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/90 p-4 backdrop-blur-md sm:p-6"
-          >
-            <button
-              type="button"
-              onClick={() => setActiveVideo(null)}
-              aria-label={content.player.closeLabel}
-              className="absolute top-5 right-5 flex size-11 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-white sm:top-6 sm:right-6"
-            >
-              <X aria-hidden="true" className="size-5" />
-            </button>
-            <div
-              onClick={(event) => event.stopPropagation()}
-              className={`flex max-h-full max-w-full flex-col gap-3.5 ${
-                isPortraitPlayer
-                  ? "w-[min(92vw,calc(72vh*4/5))]"
-                  : "w-[min(68.75rem,92vw,calc(76vh*16/9))]"
-              }`}
-            >
-              <iframe
-                src={`https://drive.google.com/file/d/${driveId}/preview`}
-                title={activeVideo.title}
-                allow="autoplay"
-                allowFullScreen
-                className={`w-full rounded-[1.125rem] bg-black ${
-                  isPortraitPlayer ? "aspect-[4/5]" : "aspect-video"
-                }`}
-              />
-              <div className="flex flex-wrap items-center justify-between gap-3 text-white">
-                <p className="font-display text-lg leading-snug font-semibold">
-                  {activeVideo.title}
-                </p>
-                <a
-                  href={`https://drive.google.com/file/d/${driveId}/view`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex flex-none items-center gap-1.5 text-sm font-medium text-sky-soft transition-colors hover:text-white"
-                >
-                  {content.player.openInDriveLabel}
-                  <ExternalLink aria-hidden="true" className="size-3.5" />
-                </a>
-              </div>
-            </div>
-          </div>,
-          document.body,
-        )
-        : null}
+      {activeVideo && (
+        <VideoPlayerDialog
+          video={activeVideo}
+          labels={content.player}
+          article={articleLinks[activeVideo.id]}
+          onClose={closePlayer}
+        />
+      )}
     </>
   );
 }

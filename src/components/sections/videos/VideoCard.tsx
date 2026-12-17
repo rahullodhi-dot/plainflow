@@ -1,13 +1,17 @@
-import { Play } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Play } from "lucide-react";
 
 import { Reveal } from "@/components/ui/Reveal";
-import type { VideoLibraryItem } from "@/types";
+import type { VideoArticleLink, VideoLibraryItem } from "@/types";
 
 interface VideoCardProps {
   item: VideoLibraryItem;
   index: number;
   watchLabel: string;
   playAction: string;
+  /** Blog article on the same topic, linked under the tile. */
+  article?: VideoArticleLink;
+  readArticleLabel: string;
   onPlay: (item: VideoLibraryItem) => void;
 }
 
@@ -23,6 +27,8 @@ export function VideoCard({
   index,
   watchLabel,
   playAction,
+  article,
+  readArticleLabel,
   onPlay,
 }: VideoCardProps) {
   const backgroundClass = cardBackgrounds[index % cardBackgrounds.length];
@@ -73,6 +79,19 @@ export function VideoCard({
           </span>
         </span>
       </button>
+      {article && (
+        <Link
+          href={article.href}
+          aria-label={`${readArticleLabel}: ${article.title}`}
+          className="group/link mt-3 inline-flex items-center gap-1.5 px-1 py-1 text-sm font-semibold text-brand transition-colors hover:text-brand-hover focus-visible:outline-2 focus-visible:outline-brand"
+        >
+          {readArticleLabel}
+          <ArrowRight
+            aria-hidden="true"
+            className="size-3.5 transition-transform group-hover/link:translate-x-0.5"
+          />
+        </Link>
+      )}
     </Reveal>
   );
 }
