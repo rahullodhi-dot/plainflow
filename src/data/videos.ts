@@ -45,7 +45,7 @@ export const videosPageContent: VideosPageContent = {
       highlight: "your numbers?",
     },
     description: "Book 30 minutes with Naveen. Bring your entities and your close calendar.",
-    backgroundImage: "/images/closing-cta-bg.webp",
+    backgroundImage: "/images/solutions/cta-bg.jpg",
     buttonLabel: "Book a demo",
     buttonHref: siteConfig.bookDemoHref,
   },

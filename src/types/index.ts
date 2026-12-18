@@ -933,15 +933,6 @@ export interface CaseStudyStep {
   description: string;
 }
 
-/** One oversized result in an "Impact at a glance" section. */
-export interface CaseStudyImpactStat {
-  value: string;
-  label: string;
-  description: string;
-  /** Shows the value in brand red. */
-  isHighlighted?: boolean;
-}
-
 export interface CaseStudyDetail {
   challengeParagraphs: string[];
   steps: CaseStudyStep[];
@@ -949,6 +940,8 @@ export interface CaseStudyDetail {
   /** Keep exactly 3 in each list, in matching order: the results strip pairs them up. */
   before: string[];
   after: string[];
+  /** Three short oversized figures paired with `after` and `before` in the results strip. */
+  outcomeStats: [string, string, string];
   videoTitle: string;
   videoPoster: string;
   videoSrc?: string;
@@ -1043,17 +1036,6 @@ export interface CaseStudiesPageContent {
       videoCtaLabel: string;
       videoImages?: string[];
     };
-  };
-  /** Three oversized results under the hero. Keep exactly 3. */
-  impact: {
-    eyebrow: string;
-    title: {
-      lead: string;
-      highlight: string;
-    };
-    /** Shown beside the heading on desktop only. */
-    subtitle: string;
-    stats: CaseStudyImpactStat[];
   };
   /** Labels for the results strip under the hero of a single case study page. */
   resultsStrip: {

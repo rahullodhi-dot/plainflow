@@ -19,7 +19,7 @@ export function CaseStudiesIndex({ stories, studies }: CaseStudiesIndexProps) {
   const { eyebrow, title, linkLabel } = stories;
 
   return (
-    <section id="stories" className="bg-white pb-14 lg:pb-30">
+    <section id="stories" className="bg-white py-14 lg:pt-24 lg:pb-30">
       <div className="mx-auto max-w-240 px-5 sm:px-10 lg:max-w-360 lg:px-20">
         <Reveal>
           <Eyebrow dashes="start">{eyebrow}</Eyebrow>

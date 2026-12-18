@@ -72,40 +72,12 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       ],
       videoCtaLabel: "Customer videos",
       videoImages: [
-        "/images/case-studies/ct-1.webp",
-        "/images/case-studies/ct-2.webp",
-        "/images/case-studies/ct-3.webp",
-        "/images/case-studies/ct-4.webp",
+        "/images/case-studies/featured-video.jpg",
+        "/images/case-studies/video-medical.jpg",
+        "/images/case-studies/video-lending.jpg",
+        "/images/case-studies/video-payments.jpg",
       ],
     },
-  },
-  impact: {
-    eyebrow: "Impact at a glance",
-    title: {
-      lead: "The result comes first.",
-      highlight: "Then the story.",
-    },
-    subtitle:
-      "What changed for finance teams after Plainflow, in the numbers they care about.",
-    stats: [
-      {
-        value: "36",
-        label: "entities in one close",
-        description: "Across 8 countries, for a medical device company heading to IPO.",
-      },
-      {
-        value: "Days",
-        label: "not weeks, to close the books",
-        description:
-          "Management reporting that arrives in days, consistent across every division.",
-        isHighlighted: true,
-      },
-      {
-        value: "Live",
-        label: "fraud alerts, not monthly reviews",
-        description: "Risk surfaced as it happens for an international payments company.",
-      },
-    ],
   },
   resultsStrip: {
     eyebrow: "The outcome",
@@ -133,7 +105,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         text: "Plainflow streamlined management reporting across divisions and countries.",
         role: "Finance leader, medical device company",
       },
-      image: "/images/case-studies/medical-device.webp",
+      image: "/images/case-studies/medical-device.jpg",
       badge: {
         value: "36",
         label: "entities",
@@ -181,8 +153,9 @@ export const caseStudiesContent: CaseStudiesPageContent = {
           "One consolidation flow for all 36 entities",
           "Consistent reporting across 8 countries",
         ],
+        outcomeStats: ["Days", "36", "8"],
         videoTitle: "How a medical device company runs one close across 36 entities",
-        videoPoster: "/images/case-studies/video-medical.webp",
+        videoPoster: "/images/case-studies/video-medical.jpg",
       },
     },
     {
@@ -201,7 +174,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         text: "Bring clarity to our messy data ingestion systems.",
         role: "Finance leader, student lending platform",
       },
-      image: "/images/case-studies/student-lending.webp",
+      image: "/images/case-studies/student-lending.jpg",
       badge: {
         value: "Clean",
         label: "data ingestion",
@@ -249,8 +222,9 @@ export const caseStudiesContent: CaseStudiesPageContent = {
           "Clean inputs before the ledger",
           "Time spent on analysis, not clean-up",
         ],
+        outcomeStats: ["1", "Clean", "Analysis"],
         videoTitle: "How a student lending platform brought clarity to data ingestion",
-        videoPoster: "/images/case-studies/video-lending.webp",
+        videoPoster: "/images/case-studies/video-lending.jpg",
       },
     },
     {
@@ -269,7 +243,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         text: "Rapidly curb rampant fraud.",
         role: "Finance leader, international payments company",
       },
-      image: "/images/case-studies/international-payments.webp",
+      image: "/images/case-studies/international-payments.jpg",
       badge: {
         value: "Live",
         label: "fraud alerts",
@@ -317,8 +291,9 @@ export const caseStudiesContent: CaseStudiesPageContent = {
           "Anomalies flagged as they appear",
           "One shared view for finance and risk",
         ],
+        outcomeStats: ["Live", "Early", "1"],
         videoTitle: "How an international payments company curbs fraud in real time",
-        videoPoster: "/images/case-studies/video-payments.webp",
+        videoPoster: "/images/case-studies/video-payments.jpg",
       },
     },
   ],
@@ -333,7 +308,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       speaker: "Finance leader",
       role: "Medical device company",
       tag: "Featured",
-      poster: "/images/case-studies/featured-video.webp",
+      poster: "/images/case-studies/featured-video.jpg",
       videoSrc: "/videos/founder-message.mp4",
     },
     videos: [
@@ -343,7 +318,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         speaker: "Finance leader",
         role: "Medical device company",
         tag: "MD",
-        poster: "/images/case-studies/video-medical.webp",
+        poster: "/images/case-studies/video-medical.jpg",
       },
       {
         id: "v2",
@@ -351,7 +326,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         speaker: "Finance leader",
         role: "Student lending platform",
         tag: "SL",
-        poster: "/images/case-studies/video-lending.webp",
+        poster: "/images/case-studies/video-lending.jpg",
       },
       {
         id: "v3",
@@ -359,7 +334,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         speaker: "Finance leader",
         role: "International payments company",
         tag: "IP",
-        poster: "/images/case-studies/video-payments.webp",
+        poster: "/images/case-studies/video-payments.jpg",
       },
     ],
   },

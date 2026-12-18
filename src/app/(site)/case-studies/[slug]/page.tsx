@@ -8,6 +8,7 @@ import { CaseStudyRelated } from "@/components/sections/case-study/CaseStudyRela
 import { CaseStudyResults } from "@/components/sections/case-study/CaseStudyResults";
 import { CaseStudiesCta } from "@/components/sections/case-studies/CaseStudiesCta";
 import { CaseStudiesFaq } from "@/components/sections/case-studies/CaseStudiesFaq";
+import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { caseStudiesContent } from "@/data/caseStudies";
 
 interface CaseStudyPageProps {
@@ -72,6 +73,8 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
 
   return (
     <>
+      <ScrollProgressBar />
+
       {/* 1. Case Study Hero */}
       <CaseStudyDetailHero study={study} />
 
@@ -81,9 +84,9 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
       )}
 
       {/* 3. Main Body with Sticky TOC Rail and Deep-Dive Article */}
-      <div className="bg-white py-20 sm:py-24 lg:py-28">
-        <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-20">
-          <div className="grid grid-cols-1 gap-14 lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:gap-24 items-start">
+      <div className="bg-white pt-11 pb-4 lg:pt-18 lg:pb-30">
+        <div className="mx-auto max-w-[60rem] px-5 sm:px-10 lg:max-w-[90rem] lg:px-20">
+          <div className="grid grid-cols-1 items-start lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:gap-30">
             {/* Sticky Navigation Rail */}
             <CaseStudyRail />
 
@@ -97,10 +100,10 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
       <CaseStudyRelated currentSlug={study.slug} studies={caseStudiesContent.studies} />
 
       {/* 5. Case Studies FAQ */}
-      <CaseStudiesFaq faq={caseStudiesContent.faq} />
+      <CaseStudiesFaq faq={caseStudiesContent.faq} variant="detail" />
 
       {/* 6. Closing CTA */}
-      <CaseStudiesCta cta={caseStudiesContent.cta} />
+      <CaseStudiesCta cta={caseStudiesContent.cta} variant="detail" />
     </>
   );
 }

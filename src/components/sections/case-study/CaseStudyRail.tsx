@@ -27,27 +27,28 @@ export function CaseStudyRail() {
   const [activeId, setActiveId] = useState<string>("cd-ch");
 
   useEffect(() => {
-    if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
-      return;
-    }
+    const updateActive = () => {
+      const triggerY = window.innerHeight * 0.4;
+      let current = TOC_ITEMS[0].id;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: "-30% 0px -55% 0px" }
-    );
+      for (const item of TOC_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (el && el.getBoundingClientRect().top <= triggerY) {
+          current = item.id;
+        }
+      }
 
-    TOC_ITEMS.forEach((item) => {
-      const el = document.getElementById(item.id);
-      if (el) observer.observe(el);
-    });
+      setActiveId((prev) => (prev === current ? prev : current));
+    };
 
-    return () => observer.disconnect();
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+    };
   }, []);
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -60,13 +61,13 @@ export function CaseStudyRail() {
   };
 
   return (
-    <aside className="sticky top-24 hidden flex-col gap-8 lg:flex">
+    <aside className="sticky top-24 hidden lg:block">
       <div>
-        <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
+        <p className="mb-2.5 font-mono text-xs uppercase tracking-[0.08em] text-muted">
           On this page
         </p>
 
-        <nav aria-label="Table of contents" className="mt-3.5 flex flex-col space-y-1">
+        <nav aria-label="Table of contents" className="flex flex-col">
           {TOC_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -74,16 +75,16 @@ export function CaseStudyRail() {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={(e) => scrollToSection(e, item.id)}
-                className={`group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all ${
+                className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[0.9375rem] transition-colors ${
                   isActive
-                    ? "bg-surface text-ink font-semibold"
-                    : "text-muted hover:bg-surface/60 hover:text-ink"
+                    ? "bg-[#F1F1F3] font-semibold text-ink"
+                    : "text-muted hover:text-ink"
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className={`h-1.5 w-1.5 rounded-full transition-transform ${
-                    isActive ? "scale-125 bg-brand" : "bg-line-strong group-hover:bg-muted"
+                  className={`h-[0.4375rem] w-[0.4375rem] flex-none rounded-full transition-colors ${
+                    isActive ? "bg-brand" : "bg-[#C9C9CF]"
                   }`}
                 />
                 <span>{item.label}</span>
@@ -94,16 +95,16 @@ export function CaseStudyRail() {
       </div>
 
       {/* Mini Demo Walkthrough CTA Card */}
-      <div className="rounded-[1.25rem] border border-line-strong/60 bg-surface/80 p-6 shadow-sm">
-        <p className="font-display text-lg font-semibold leading-tight text-ink">
+      <div className="mt-8 rounded-[1.25rem] bg-[#F7F7F8] p-6 shadow-[inset_0_0_0_0.0625rem_#EDEDEF]">
+        <p className="font-display text-[1.1875rem] font-semibold leading-[1.3] text-ink">
           See it on your own entities.
         </p>
-        <p className="mt-2 text-xs leading-relaxed text-muted">
+        <p className="mt-2 text-sm leading-[1.6] text-muted">
           A 30-minute walkthrough with Naveen.
         </p>
         <Link
           href={siteConfig.bookDemoHref}
-          className="mt-4.5 inline-flex h-10 items-center gap-2 rounded-full bg-brand px-5 font-sans text-xs font-semibold text-white shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-brand-hover"
+          className="mt-[1.125rem] inline-flex h-[2.875rem] items-center gap-2.5 rounded-full bg-brand px-[1.625rem] font-sans text-sm font-semibold text-white shadow-[0_18px_36px_-14px_rgba(179,18,30,0.75),inset_0_1px_0_rgba(255,255,255,0.3)] transition-transform hover:-translate-y-0.5 hover:bg-brand-hover"
         >
           <span>Book a demo</span>
           <ArrowRight className="h-3.5 w-3.5" />

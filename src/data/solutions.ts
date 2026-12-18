@@ -55,7 +55,7 @@ export const solutionsContent: SolutionsPageContent = {
         linkText: "Medical device company · 36 entities, 8 countries",
         linkHref: "/case-studies",
       },
-      image: "/images/solutions/01-consolidation.webp",
+      image: "/images/solutions/01-consolidation.jpg",
       chip: {
         primary: "36 entities",
         secondary: "Consolidated",
@@ -83,7 +83,7 @@ export const solutionsContent: SolutionsPageContent = {
         linkText: "CFO Guide · Designing the new AI finance stack",
         linkHref: "/cfo-guides",
       },
-      image: "/images/solutions/02-intercompany.webp",
+      image: "/images/solutions/02-intercompany.jpg",
       chip: {
         primary: "Intercompany",
         secondary: "Matched",
@@ -111,7 +111,7 @@ export const solutionsContent: SolutionsPageContent = {
         linkText: "“Plainflow streamlined management reporting across divisions and countries.”",
         linkHref: "/case-studies",
       },
-      image: "/images/solutions/03-reporting.webp",
+      image: "/images/solutions/03-reporting.jpg",
       chip: {
         primary: "Board pack",
         secondary: "Ready",
@@ -139,7 +139,7 @@ export const solutionsContent: SolutionsPageContent = {
         linkText: "Medical device company · preparing for IPO",
         linkHref: "/case-studies",
       },
-      image: "/images/solutions/04-audit.webp",
+      image: "/images/solutions/04-audit.jpg",
       chip: {
         primary: "Figure traced",
         secondary: "Source transaction",
@@ -167,7 +167,7 @@ export const solutionsContent: SolutionsPageContent = {
         linkText: "Student lending platform",
         linkHref: "/case-studies",
       },
-      image: "/images/solutions/05-data.webp",
+      image: "/images/solutions/05-data.jpg",
       chip: {
         primary: "Sources",
         secondary: "Consistent",
@@ -195,7 +195,7 @@ export const solutionsContent: SolutionsPageContent = {
         linkText: "International payments company",
         linkHref: "/case-studies",
       },
-      image: "/images/solutions/06-risk.webp",
+      image: "/images/solutions/06-risk.jpg",
       chip: {
         primary: "Alert",
         secondary: "Raised in real time",

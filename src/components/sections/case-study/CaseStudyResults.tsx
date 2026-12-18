@@ -15,13 +15,15 @@ interface CaseStudyResultsProps {
  */
 export function CaseStudyResults({ labels, detail }: CaseStudyResultsProps) {
   return (
-    <section aria-labelledby="results-title" className="bg-white pt-12 sm:pt-14 lg:pt-18">
-      <div className="mx-auto max-w-360 px-5 sm:px-8 lg:px-20">
+    <section aria-labelledby="results-title" className="bg-white pt-11 lg:pt-24 lg:pb-6">
+      <div className="mx-auto max-w-[60rem] px-5 sm:px-10 lg:max-w-[90rem] lg:px-20">
         <Reveal>
-          <Eyebrow dashes="start">{labels.eyebrow}</Eyebrow>
+          <Eyebrow dashes="start" dashClassName="w-6 lg:w-7 bg-brand lg:bg-sky">
+            {labels.eyebrow}
+          </Eyebrow>
           <h2
             id="results-title"
-            className="mt-3.5 max-w-[42ch] font-display text-[1.375rem] leading-[1.22] font-semibold tracking-[-0.02em] text-pretty text-ink sm:text-2xl lg:text-[1.875rem]"
+            className="mt-3.5 max-w-[56.25rem] font-display text-[1.625rem] leading-[1.25] font-semibold tracking-[-0.02em] text-balance text-ink lg:text-[2.125rem]"
           >
             {detail.outcomeStatement}
           </h2>
@@ -29,19 +31,21 @@ export function CaseStudyResults({ labels, detail }: CaseStudyResultsProps) {
 
         <Reveal
           delay={100}
-          className="mt-6 grid divide-y divide-line border-t-2 border-ink sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:mt-7.5"
+          className="mt-[1.375rem] grid grid-cols-1 lg:mt-9 lg:grid-cols-3 lg:divide-x lg:divide-line lg:border-t-[1.5px] lg:border-body"
         >
           {detail.after.map((result, index) => (
             <div
               key={result}
-              className="group py-5 sm:px-5 sm:pt-6 sm:pb-1 sm:first:pl-0 sm:last:pr-0 lg:px-7"
+              className="group border-t border-line py-[1.375rem] first:border-t-[1.5px] first:border-body lg:border-t-0 lg:px-[1.875rem] lg:pt-7 lg:pb-1 lg:first:border-t-0 lg:first:pl-0"
             >
-              <h3 className="font-display text-[1.375rem] leading-[1.15] font-semibold tracking-[-0.02em] text-balance text-ink group-first:text-brand lg:text-[1.75rem]">
+              <p className="mb-3 font-display text-[3.5rem] leading-none font-bold tracking-[-0.04em] text-ink group-first:text-brand lg:mb-[1.375rem] lg:text-[5.25rem]">
+                {detail.outcomeStats[index]}
+              </p>
+              <h3 className="font-display text-[1.1875rem] leading-[1.25] font-semibold text-ink lg:text-[1.375rem] lg:tracking-[-0.01em]">
                 {result}
               </h3>
-              <p className="mt-3 text-sm leading-[1.55] text-balance text-[#4A4A52]">
-                <span className="font-medium text-muted">{labels.beforeLabel}</span>{" "}
-                {detail.before[index]}
+              <p className="mt-2 text-sm text-muted lg:mt-3 lg:text-[0.9375rem] lg:leading-[1.55]">
+                {labels.beforeLabel} {detail.before[index]}
               </p>
             </div>
           ))}
