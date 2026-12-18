@@ -31,12 +31,14 @@ export function CaseStudyResults({ labels, detail }: CaseStudyResultsProps) {
 
         <Reveal
           delay={100}
-          className="mt-[1.375rem] grid grid-cols-1 lg:mt-9 lg:grid-cols-3 lg:divide-x lg:divide-line lg:border-t-[1.5px] lg:border-body"
+          className="mt-[1.375rem] grid grid-cols-1 lg:mt-9 lg:grid-cols-3 lg:border-t-[1.5px] lg:border-body"
         >
           {detail.after.map((result, index) => (
             <div
               key={result}
-              className="group border-t border-line py-[1.375rem] first:border-t-[1.5px] first:border-body lg:border-t-0 lg:px-[1.875rem] lg:pt-7 lg:pb-1 lg:first:border-t-0 lg:first:pl-0"
+              className={index > 0
+                ? "group border-t border-line py-[1.375rem] lg:border-t-0 lg:border-l lg:border-line lg:px-[1.875rem] lg:pt-7 lg:pb-1"
+                : "group border-t-[1.5px] border-body py-[1.375rem] lg:border-t-0 lg:pr-[1.875rem] lg:pt-7 lg:pb-1"}
             >
               <p className="mb-3 font-display text-[3.5rem] leading-none font-bold tracking-[-0.04em] text-ink group-first:text-brand lg:mb-[1.375rem] lg:text-[5.25rem]">
                 {detail.outcomeStats[index]}
