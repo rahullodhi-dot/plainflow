@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { Logo } from "@/components/layout/Logo";
+import { SocialIcon } from "@/components/ui/SocialIcon";
 import { footerContent } from "@/data/navigation";
 
 /**
@@ -14,7 +15,7 @@ import { footerContent } from "@/data/navigation";
  * All links and copy originate from src/data/navigation.ts (footerContent).
  */
 export function Footer() {
-  const { tagline, description, services, company, contact, copyright, compliance } =
+  const { tagline, description, services, company, contact, copyright, compliance, social } =
     footerContent;
 
   return (
@@ -34,6 +35,24 @@ export function Footer() {
             <p className="mt-2 lg:mt-3 max-w-[18.75rem] lg:max-w-[20rem] font-sans text-sm leading-[1.6] text-muted">
               {description}
             </p>
+
+            {/* Social profiles, opening in a new tab */}
+            <ul className="mt-5 flex items-center gap-2.5">
+              {social.map((profile) => (
+                <li key={profile.href}>
+                  <a
+                    href={profile.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={profile.label}
+                    title={profile.label}
+                    className="flex size-10 items-center justify-center rounded-full bg-brand text-white transition-colors duration-300 hover:bg-brand-hover"
+                  >
+                    <SocialIcon icon={profile.icon} className="size-4.5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Services column */}
@@ -86,6 +105,12 @@ export function Footer() {
               <span>{contact.ctaLabel}</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
+            <a
+              href={`mailto:${contact.email}`}
+              className="mt-4 block font-sans text-base text-[#2E2E33] transition-colors hover:text-brand"
+            >
+              {contact.email}
+            </a>
           </div>
         </div>
 
@@ -97,6 +122,12 @@ export function Footer() {
           <span>{contact.ctaLabel}</span>
           <ArrowRight className="h-4 w-4" />
         </Link>
+        <a
+          href={`mailto:${contact.email}`}
+          className="mt-4 block font-sans text-[0.9375rem] text-[#2E2E33] transition-colors hover:text-brand lg:hidden"
+        >
+          {contact.email}
+        </a>
 
         {/* Bottom bar with copyright and compliance */}
         <div className="mt-8 lg:mt-16 flex flex-wrap items-center justify-between gap-2 border-t border-sky-soft pt-5 lg:pt-6 text-[0.8125rem] lg:text-sm text-muted">

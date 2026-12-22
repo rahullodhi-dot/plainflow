@@ -40,12 +40,18 @@ export function HowItWorks({ bare = false }: { bare?: boolean }) {
           {content.title.end && ` ${content.title.end}`}
         </h2>
       </Reveal>
+      <Reveal delay={200}>
+        <p className="mt-4 text-[0.9375rem] leading-[1.6] text-white/72 lg:mt-3.5 lg:text-sm lg:leading-[1.55]">
+          {content.subtitle}
+        </p>
+      </Reveal>
     </>
   );
 
   const cta = (
     <Reveal delay={400} className="mt-5 lg:mt-4">
-      <p className="text-sm leading-[1.55] text-white/72 lg:max-w-112.5 lg:leading-[1.5]">{content.assurance}</p>
+      {/* Phones and tablets only; desktop shows this line under the panel */}
+      <p className="text-sm leading-[1.55] text-white/72 lg:hidden">{content.assurance}</p>
       <ButtonLink href={siteConfig.bookDemoHref} shape="pill" size="md" withArrow className="mt-6.5 h-12.5 lg:mt-3.5">
         Book a demo
       </ButtonLink>

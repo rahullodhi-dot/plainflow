@@ -1,7 +1,7 @@
 import { siteConfig } from "@/config/site";
+import { founderPageHref } from "@/data/founder";
 import type {
   ClosingCtaContent,
-  FounderAboutContent,
   FounderVideoContent,
   HeroDashboardContent,
   HeroFlowItem,
@@ -9,7 +9,6 @@ import type {
   HomeCaseStudiesContent,
   HomeFaqContent,
   HowItWorksContent,
-  NameBandContent,
   WhyPlainflowContent,
 } from "@/types";
 
@@ -104,26 +103,28 @@ export const heroProof: HeroProofContent = {
 export const howItWorksContent: HowItWorksContent = {
   eyebrow: "How it works",
   title: { lead: "Three steps. None of them is", highlight: "“replace your ERP.”", end: "" },
+  subtitle:
+    "Before anything is built, an accountant on our team writes down how your finance team really works, exceptions and workarounds included. Then the three steps below run on the systems you already have.",
   steps: [
     {
       number: "01",
       title: "Connect",
       description:
-        "We read from your ERPs, spreadsheets and bank files where they sit. Nothing to migrate. No connector? Its own export is enough to start.",
+        "We read from your ERPs, spreadsheets and bank files where they sit. Nothing to migrate. No connector for your ERP? Its own export is enough to start.",
       caption: "Many sources in. One traced view out.",
     },
     {
       number: "02",
       title: "Consolidate",
       description:
-        "Charts of accounts map to one group structure. Intercompany is eliminated, currencies translated. We propose the mapping; your team approves it.",
+        "Charts of accounts are mapped to one group structure. Intercompany is eliminated, currencies are translated, and timing differences are carried, not buried. We propose the mapping; your team approves it.",
       caption: "Accounts are mapped once. FX and eliminations run automatically.",
     },
     {
       number: "03",
       title: "Report",
       description:
-        "Statements, disclosures and management packs come from the same traced data. Click any group number to drill down to the entity transaction.",
+        "Statements, disclosures and management packs come from the same traced data. Click any group number and drill down to the entity transaction behind it.",
       caption: "One clean set of numbers for management and the board.",
     },
   ],
@@ -235,41 +236,10 @@ export const founderVideoContent: FounderVideoContent = {
     name: "Naveen Agnihotri",
     role: "Founder & CEO, Plainflow",
     avatar: "/images/naveen-agnihotri.webp",
+    profileHref: founderPageHref,
     watchAction: "Watch the talk",
     bookLabel: "Book 30 minutes with Naveen",
   },
-};
-
-/** "Plain first. Then flow." band that explains the name. */
-export const nameBandContent: NameBandContent = {
-  eyebrow: "Why Plainflow",
-  titleLines: ["Plain first.", "Then flow."],
-  description:
-    "Plain is understanding how the work really gets done: the exceptions, the workarounds and the judgement calls nobody wrote down. Flow is what happens once that is understood. The agents take the matching, chasing and re-keying, and your people keep the judgement.",
-};
-
-/** About the founder section, after the founder video. */
-export const founderAboutContent: FounderAboutContent = {
-  eyebrow: "About the founder",
-  name: { lead: "Dr. Naveen", highlight: "Agnihotri" },
-  role: "Founder and CEO, Plainflow",
-  bio: [
-    "Dr. Naveen Agnihotri is the Founder and CEO of Plainflow, which applies artificial intelligence to enterprise operations, including finance workflows and the undocumented exceptions that standard tools miss. Its AI agents run inside clients’ own systems to automate reconciliations, consolidations and reporting, with every figure traceable to source. An AI entrepreneur and investor, he has been building technology companies since 2005, with experience spanning financial services, healthcare, security and blockchain.",
-    "He holds a PhD from Columbia University, where he worked with Nobel laureate Eric Kandel on how the brain stores memories. He continued his research at MIT, developing algorithms inspired by the way the brain processes information. This background in neuroscience informed his subsequent work in artificial intelligence and its commercial applications.",
-    "Before Plainflow, Naveen co-founded Cumberland Labs with the global trading firm DRW, focusing on technology incubation. He previously served as Venture Partner and Head of AI at CerraCap Ventures, supporting investment and technology development across its portfolio.",
-    "Earlier, he co-founded LenddoEFL, developing alternative-data credit scoring for financial institutions. His entrepreneurial career began with Milabra, where he built image and video analysis technology for applications including child safety, facial recognition and content moderation.",
-    "Across these roles, his work has connected AI research, product development and investment with the practical needs of businesses.",
-  ],
-  readMoreLabel: "Read more",
-  readLessLabel: "Read less",
-  photo: {
-    src: "/images/naveen-agnihotri.webp",
-    alt: "Dr. Naveen Agnihotri, Founder and CEO of Plainflow",
-    width: 1488,
-    height: 1882,
-  },
-  credentials: ["MIT", "Columbia"],
-  ctaLabel: "Book 30 minutes with Naveen",
 };
 
 /**
@@ -284,7 +254,10 @@ export const homeCaseStudiesContent: HomeCaseStudiesContent = {
     end: ".",
   },
   description:
-    "From IPO-ready consolidations to real-time fraud monitoring, see how teams get to clarity in days.",
+    "Case studies coming soon. We'll add anonymised stories here once each client has approved them.",
+  cta: { label: "Book a demo", href: siteConfig.bookDemoHref },
+  // The cards stay hidden until each client approves their story. Set to true to show them.
+  showStories: false,
   featured: {
     id: "medical-device",
     tag: "Healthcare · IPO",
@@ -292,7 +265,7 @@ export const homeCaseStudiesContent: HomeCaseStudiesContent = {
     description:
       "Automated consolidation across every entity, cutting reporting time and cost ahead of an IPO.",
     quote: "“Plainflow streamlined management reporting across divisions and countries.”",
-    href: "/case-studies",
+    href: "/case-studies/medical-device",
     image: "/images/case-study-medical.webp",
     imageAlt: "Operating room medical technology",
     stats: [
@@ -309,7 +282,7 @@ export const homeCaseStudiesContent: HomeCaseStudiesContent = {
       description:
         "AI agents consolidate data from multiple streams, adding consistency, visibility and alerts.",
       quote: "“Bring clarity to our messy data ingestion systems.”",
-      href: "/case-studies",
+      href: "/case-studies/student-lending",
       image: "/images/case-study-lending.webp",
       imageAlt: "Student using financial technology platform",
       badge: "Consistency",
@@ -321,7 +294,7 @@ export const homeCaseStudiesContent: HomeCaseStudiesContent = {
       description:
         "Risk and fraud models plus AI agents monitor activity in real time and raise alerts.",
       quote: "“Rapidly curb rampant fraud.”",
-      href: "/case-studies",
+      href: "/case-studies/international-payments",
       image: "/images/case-study-payments.webp",
       imageAlt: "Security operations center risk dashboard",
       badge: "Real-time alerts",
@@ -430,7 +403,6 @@ export const homeFaqContent: HomeFaqContent = {
  * Closing call-to-action section on the homepage.
  */
 export const closingCtaContent: ClosingCtaContent = {
-  eyebrow: "Get started",
   title: {
     lead: "Bring us your hardest",
     badge: "close",

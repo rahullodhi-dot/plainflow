@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -51,7 +52,13 @@ export function AboutTeam({ team }: AboutTeamProps) {
                   )}
                   <div>
                     <h3 className="font-display text-lg font-semibold text-ink sm:text-xl">
-                      {member.name}
+                      {member.profileHref ? (
+                        <Link href={member.profileHref} className="transition-colors hover:text-brand">
+                          {member.name}
+                        </Link>
+                      ) : (
+                        member.name
+                      )}
                     </h3>
                     <p className="font-sans text-xs sm:text-sm font-medium text-brand">
                       {member.role}

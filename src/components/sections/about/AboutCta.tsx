@@ -5,6 +5,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { siteConfig } from "@/config/site";
 import type { AboutPageContent } from "@/types";
+import { FounderNameText } from "@/components/shared/FounderNameText";
 
 interface AboutCtaProps {
   cta: AboutPageContent["cta"];
@@ -34,7 +35,7 @@ export function AboutCta({ cta }: AboutCtaProps) {
               </h2>
 
               <p className="mt-5 max-w-xl font-sans text-base leading-relaxed text-white/75 sm:text-lg">
-                {description}
+                <FounderNameText text={description} />
               </p>
 
               <div className="mt-9">

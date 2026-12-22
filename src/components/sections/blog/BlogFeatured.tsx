@@ -3,12 +3,14 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { Reveal } from "@/components/ui/Reveal";
+import { cn } from "@/lib/utils";
 import type { BlogFeaturedArticle } from "@/types";
 
 interface BlogFeaturedProps {
   featured: BlogFeaturedArticle;
 }
 
+/** Featured article banner on /blog: a chart card on the left, title and author on the right. */
 export function BlogFeatured({ featured }: BlogFeaturedProps) {
   const {
     slug,
@@ -19,10 +21,10 @@ export function BlogFeatured({ featured }: BlogFeaturedProps) {
     title,
     description,
     author,
-    plannedMultiple,
-    actualMultiple,
-    tagline,
+    detail,
   } = featured;
+  // The chart card shows the same label, bars and tagline as the article's own page
+  const chart = detail.hero;
 
   return (
     <section className="bg-white pb-12 lg:pb-[6.5rem]">
@@ -32,50 +34,51 @@ export function BlogFeatured({ featured }: BlogFeaturedProps) {
             href={`/blog/${slug}`}
             className="group grid grid-cols-1 items-center lg:grid-cols-[42.5rem_minmax(0,1fr)] lg:gap-16"
           >
-            {/* Left Column: Visual Data Graphic Card */}
+            {/* Left Column: chart card. Label and bars at the top, the tagline at the bottom */}
             <div
               aria-hidden="true"
-              className="relative aspect-[680/440] lg:aspect-auto lg:h-[27.5rem] overflow-hidden rounded-[1.375rem] lg:rounded-[1.75rem] text-white bg-[radial-gradient(70%_90%_at_100%_0%,rgba(139,0,13,0.62),transparent_70%),radial-gradient(50%_70%_at_0%_100%,rgba(78,159,216,0.16),transparent_70%),linear-gradient(160deg,#0C0C12,#050507)] shadow-[0_1.875rem_3.75rem_-2.125rem_rgba(10,10,14,0.8)] lg:shadow-[0_3.125rem_5.625rem_-2.875rem_rgba(10,10,14,0.8),inset_0_0_0_1px_rgba(255,255,255,0.1)] transition-transform duration-500 ease-out-expo group-hover:scale-[1.01]"
+              className="relative flex flex-col justify-between gap-8 overflow-hidden rounded-[1.375rem] p-5 text-white sm:p-9 lg:min-h-[27.5rem] lg:gap-10 lg:rounded-[1.75rem] lg:px-14 lg:py-[3.25rem] bg-[radial-gradient(70%_90%_at_100%_0%,rgba(139,0,13,0.62),transparent_70%),radial-gradient(50%_70%_at_0%_100%,rgba(78,159,216,0.16),transparent_70%),linear-gradient(160deg,#0C0C12,#050507)] shadow-[0_1.875rem_3.75rem_-2.125rem_rgba(10,10,14,0.8)] lg:shadow-[0_3.125rem_5.625rem_-2.875rem_rgba(10,10,14,0.8),inset_0_0_0_1px_rgba(255,255,255,0.1)] transition-transform duration-500 ease-out-expo group-hover:scale-[1.01]"
             >
               {/* Subtle top edge highlight */}
               <div className="hidden lg:block absolute inset-x-14 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
               <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(5,5,8,0.92)_0%,rgba(5,5,8,0.5)_42%,rgba(5,5,8,0.12)_75%,rgba(5,5,8,0.35)_100%)]" />
 
-              {/* Card Eyebrow */}
-              <p className="absolute left-5 top-[1.125rem] sm:left-9 sm:top-8 lg:left-14 lg:top-[3.25rem] flex items-center gap-2.5 lg:gap-3.5 font-mono text-xs font-medium tracking-[0.08em] uppercase text-white/85">
-                <span className="h-[1.5px] w-[1.375rem] lg:w-7 bg-brand-bright" />
-                <span>Open vs. closed AI</span>
-              </p>
-
-              {/* Data Comparison Bars */}
-              <div className="absolute left-5 right-5 top-[3.25rem] sm:left-9 sm:right-9 sm:top-[4.75rem] lg:left-14 lg:right-14 lg:top-[7rem] space-y-3 font-mono text-xs lg:text-[0.8125rem] text-white/70">
-                <div className="grid grid-cols-[3.75rem_minmax(0,1fr)_2.75rem] lg:grid-cols-[4.5rem_minmax(0,1fr)_2.75rem] items-center gap-3">
-                  <span>Planned</span>
-                  <div className="h-4 lg:h-[1.375rem] rounded-md bg-white/[0.07]">
-                    <span className="block h-full w-[40.4%] rounded-md bg-sky-soft" />
-                  </div>
-                  <span className="text-right text-sky-soft">{plannedMultiple}</span>
+              <div className="relative">
+                {/* Card eyebrow, with the reading time on the right on desktop */}
+                <div className="flex items-center justify-between gap-4">
+                  <p className="flex items-center gap-2.5 lg:gap-3.5 font-mono text-xs font-medium tracking-[0.08em] uppercase text-white/85">
+                    <span className="h-[1.5px] w-[1.375rem] lg:w-7 bg-brand-bright" />
+                    <span>{chart.eyebrow}</span>
+                  </p>
+                  <span className="hidden lg:inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-3.5 py-2 font-mono text-xs font-medium text-white backdrop-blur-md">
+                    <span className="h-[7px] w-[7px] rounded-full bg-brand-bright" />
+                    <span>{readTime}</span>
+                  </span>
                 </div>
 
-                <div className="grid grid-cols-[3.75rem_minmax(0,1fr)_2.75rem] lg:grid-cols-[4.5rem_minmax(0,1fr)_2.75rem] items-center gap-3">
-                  <span>Actual</span>
-                  <div className="h-4 lg:h-[1.375rem] rounded-md bg-brand-bright" />
-                  <span className="text-right text-white">{actualMultiple}</span>
+                {/* The article's bar chart */}
+                <div className="mt-4 grid grid-cols-[max-content_minmax(0,1fr)_max-content] items-center gap-x-3 gap-y-3 font-mono text-xs text-white/70 sm:mt-6 lg:mt-8 lg:text-[0.8125rem]">
+                  {chart.bars.map((bar) => (
+                    <div key={bar.label} className="contents">
+                      <span>{bar.label}</span>
+                      <div className="h-4 lg:h-[1.375rem] rounded-md bg-white/[0.07]">
+                        <span
+                          className={cn("block h-full rounded-md", bar.highlight ? "bg-brand-bright" : "bg-sky-soft")}
+                          style={{ width: `${bar.percent}%` }}
+                        />
+                      </div>
+                      <span className={cn("text-right", bar.highlight ? "text-white" : "text-sky-soft")}>{bar.value}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              {/* Big Dramatic Tagline */}
-              <p className="absolute left-5 right-5 bottom-4 sm:left-9 sm:right-9 sm:bottom-[1.875rem] lg:left-[3.25rem] lg:right-14 lg:bottom-12 font-display text-[2.125rem] leading-[1.04] font-semibold tracking-[-0.02em] text-white drop-shadow-[0_8px_30px_rgba(0,0,0,0.35)] sm:text-[3.625rem] lg:text-[4.125rem] lg:leading-[1.02] lg:tracking-[-0.025em]">
-                {tagline.lead}
+              {/* Tagline */}
+              <p className="relative font-display text-[1.75rem] leading-[1.06] font-semibold tracking-[-0.02em] text-white drop-shadow-[0_8px_30px_rgba(0,0,0,0.35)] sm:text-[2.75rem] lg:text-[3rem] lg:leading-[1.04] lg:tracking-[-0.025em]">
+                {chart.lead}
                 <br />
-                <span className="text-brand-bright">{tagline.highlight}</span>
+                <span className="text-brand-bright">{chart.highlight}</span>
               </p>
-
-              {/* Reading time pill in bottom right (desktop only per BlogR.dc.html) */}
-              <span className="hidden lg:inline-flex absolute right-[3.25rem] bottom-14 items-center gap-2 rounded-full border border-white/25 bg-white/12 px-3.5 py-2 font-mono text-xs font-medium text-white backdrop-blur-md">
-                <span className="h-[7px] w-[7px] rounded-full bg-brand-bright" />
-                <span>{readTime}</span>
-              </span>
             </div>
 
             {/* Right Column: Editorial Copy */}

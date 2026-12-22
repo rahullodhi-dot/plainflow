@@ -184,6 +184,18 @@ function MobileGroup({ item, onNavigate }: { item: NavItem; onNavigate: () => vo
                 </Link>
               </li>
             ))}
+            {item.allLink && (
+              <li>
+                <Link
+                  href={item.allLink.href}
+                  onClick={onNavigate}
+                  className="inline-flex items-center gap-2 py-2.5 text-[1.0625rem] font-semibold text-brand"
+                >
+                  {item.allLink.label}
+                  <ArrowRight aria-hidden="true" className="size-4" />
+                </Link>
+              </li>
+            )}
           </ul>
         </div>
       </div>

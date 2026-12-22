@@ -30,12 +30,12 @@ export function UseCaseCard({ useCase, index }: UseCaseCardProps) {
   return (
     <section
       id={useCase.id}
-      className="scroll-mt-28 bg-white pt-20 sm:pt-24 lg:pt-[6rem]"
+      className="scroll-mt-36 bg-white pt-14 sm:pt-24 lg:pt-[6rem]"
     >
       <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-20">
         <Reveal>
           <div
-            className={`grid grid-cols-1 items-center gap-12 lg:gap-20 ${
+            className={`grid grid-cols-1 items-center gap-7 sm:gap-12 lg:gap-20 ${
               isImageRight
                 ? "lg:grid-cols-[minmax(0,1fr)_35rem]"
                 : "lg:grid-cols-[35rem_minmax(0,1fr)]"
@@ -43,7 +43,7 @@ export function UseCaseCard({ useCase, index }: UseCaseCardProps) {
           >
             {/* Visual Photo Card */}
             <div
-              className={`group relative h-[25rem] w-full overflow-hidden rounded-[1.625rem] shadow-[0_50px_90px_-50px_rgba(10,10,14,0.7)] transition-all duration-700 sm:h-[30rem] lg:h-[32.5rem] ${
+              className={`group relative aspect-[4/3] w-full overflow-hidden rounded-[1.25rem] shadow-[0_50px_90px_-50px_rgba(10,10,14,0.7)] transition-all duration-700 sm:aspect-auto sm:h-[30rem] sm:rounded-[1.625rem] lg:h-[32.5rem] ${
                 isImageRight ? "lg:order-2" : "lg:order-1"
               }`}
             >
@@ -62,13 +62,13 @@ export function UseCaseCard({ useCase, index }: UseCaseCardProps) {
               {/* Large number watermark */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-4.5 right-6 font-display text-7xl font-semibold leading-none text-white/90 drop-shadow-[0_10px_30px_rgba(0,0,0,0.35)] sm:text-[5.5rem]"
+                className="pointer-events-none absolute top-3.5 right-4.5 font-display text-6xl sm:top-4.5 sm:right-6 sm:text-7xl font-semibold leading-none text-white/90 drop-shadow-[0_10px_30px_rgba(0,0,0,0.35)] sm:text-[5.5rem]"
               >
                 {useCase.number}
               </span>
 
               {/* Floating verified status chip */}
-              <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl bg-white/95 p-3 pr-4.5 shadow-[0_24px_40px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md">
+              <div className="absolute bottom-4 left-4 flex items-center gap-3 rounded-2xl sm:bottom-6 sm:left-6 bg-white/95 p-3 pr-4.5 shadow-[0_24px_40px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md">
                 <span className="flex h-7.5 w-7.5 flex-none items-center justify-center rounded-full bg-success text-white">
                   <Check className="h-3.5 w-3.5 stroke-[3]" />
                 </span>
@@ -92,7 +92,7 @@ export function UseCaseCard({ useCase, index }: UseCaseCardProps) {
               </p>
 
               {/* Heading */}
-              <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.02em] leading-tight text-ink sm:text-4xl lg:text-[2.5rem] lg:leading-[1.12]">
+              <h2 className="mt-3.5 font-display text-[1.75rem] font-semibold tracking-[-0.02em] leading-[1.15] sm:mt-4 sm:text-3xl sm:leading-tight text-ink sm:text-4xl lg:text-[2.5rem] lg:leading-[1.12]">
                 {useCase.heading}
               </h2>
 

@@ -2,7 +2,6 @@
 
 import { useCallback, useRef } from "react";
 
-import { easeOutCubic } from "@/lib/animation";
 import { cn } from "@/lib/utils";
 import type { HeroDashboardContent, HeroFlowItem } from "@/types";
 
@@ -45,15 +44,17 @@ export function HeroLaptop({ sources, outcomes, dashboard, label, progress, clas
     onFrame: drawLines,
   });
 
-  const { time } = frame;
-  const screenOpacity = easeOutCubic((time - 1.0) / 0.9);
+  // The screen, its figures and every chip show straight away, already reconciled. Only the
+  // lines still play the tangled to clean animation, and the outcome chips light up with them.
+  const screenOpacity = 1;
+  const dashboardProgress = 1;
 
   return (
     <div ref={containerRef} role="group" aria-label={label} className={cn("relative h-130 w-360", className)}>
       <FlowLines ref={linesRef} sourceCount={sources.length} outcomeCount={outcomes.length} />
 
       <LaptopFrame screenOpacity={screenOpacity}>
-        <LaptopDashboard content={dashboard} sources={sources} progress={frame.progress} hover={frame.hover} />
+        <LaptopDashboard content={dashboard} sources={sources} progress={dashboardProgress} hover={frame.hover} />
       </LaptopFrame>
 
       {sources.map((item, index) => (
@@ -62,7 +63,7 @@ export function HeroLaptop({ sources, outcomes, dashboard, label, progress, clas
           item={item}
           side="left"
           centerY={rowCenterY(index, sources.length)}
-          entrance={easeOutCubic((time - (0.5 + 0.12 * index)) / 0.9)}
+          entrance={1}
           highlight={frame.hover[index] ?? 0}
           onPointerEnter={() => setHoveredSource(index)}
           onPointerLeave={() => setHoveredSource(-1)}
@@ -75,7 +76,7 @@ export function HeroLaptop({ sources, outcomes, dashboard, label, progress, clas
           item={item}
           side="right"
           centerY={rowCenterY(index, outcomes.length)}
-          entrance={easeOutCubic((time - (1.6 + 0.1 * index)) / 0.9)}
+          entrance={1}
           highlight={outcomeLitLevel(frame.progress, index)}
         />
       ))}

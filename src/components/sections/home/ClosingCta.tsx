@@ -73,21 +73,29 @@ export function ClosingCta() {
         <circle cx="88" cy="92" r="3" />
       </svg>
 
+      {/* Phones and tablets: red glow rising behind the buttons and a fading dot grid */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-1 lg:hidden">
+        <div className="absolute -bottom-24 left-1/2 h-64 w-[130%] -translate-x-1/2 rounded-full bg-brand/45 blur-3xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.22)_1px,transparent_1.2px)] bg-size-[1.375rem_1.375rem] mask-[radial-gradient(60%_50%_at_50%_30%,#000,transparent)]" />
+      </div>
+
       <div className="relative z-10 mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-20">
         <Reveal>
-          {/* Eyebrow */}
-          <div className="flex justify-center">
-            <Eyebrow
-              dashes="both"
-              dashClassName="bg-brand-bright"
-              className="text-white/70"
-            >
-              {eyebrow}
-            </Eyebrow>
-          </div>
+          {/* Eyebrow, only when the data has one */}
+          {eyebrow && (
+            <div className="mb-5 flex justify-center">
+              <Eyebrow
+                dashes="both"
+                dashClassName="bg-brand-bright"
+                className="text-white/70"
+              >
+                {eyebrow}
+              </Eyebrow>
+            </div>
+          )}
 
           {/* Headline */}
-          <h2 className="mx-auto mt-5 max-w-250 font-display text-4xl font-semibold tracking-[-0.015em] text-white sm:text-5xl lg:text-[3.125rem] lg:leading-[1.2]">
+          <h2 className="mx-auto max-w-250 font-display text-[2.5rem] leading-[1.15] font-semibold tracking-[-0.015em] text-white sm:text-5xl lg:text-[3.125rem] lg:leading-[1.2]">
             {title.lead}{" "}
             <span className="inline-block rounded-[0.2em] bg-brand px-[0.22em] pb-[0.06em] text-white shadow-[0_0.625rem_1.625rem_-0.5rem_rgba(179,18,30,0.7),inset_0_0.0625rem_0_rgba(255,255,255,0.25)]">
               {title.badge}
@@ -100,14 +108,15 @@ export function ClosingCta() {
           </p>
 
           {/* Action CTAs */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+          {/* Full width and stacked on phones, side by side from tablet up */}
+          <div className="mx-auto mt-8 flex max-w-sm flex-col items-stretch gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
             <ButtonLink
               href={primaryCta.href}
               variant="primary"
               shape="pill"
               size="md"
               withArrow
-              className="h-14 px-7.5 text-base shadow-[0_1.125rem_2.25rem_-0.75rem_rgba(179,18,30,0.7)]"
+              className="min-h-14 px-7.5 text-base shadow-[0_1.125rem_2.25rem_-0.75rem_rgba(179,18,30,0.7)]"
             >
               {primaryCta.label}
             </ButtonLink>
@@ -117,7 +126,7 @@ export function ClosingCta() {
               variant="secondary"
               shape="pill"
               size="md"
-              className="h-14 px-7.5 text-base text-white shadow-[inset_0_0_0_0.09375rem_rgba(255,255,255,0.35)] hover:bg-white/10 hover:shadow-[inset_0_0_0_0.09375rem_rgba(255,255,255,0.7)] before:hidden"
+              className="min-h-14 px-7.5 text-base text-white shadow-[inset_0_0_0_0.09375rem_rgba(255,255,255,0.35)] backdrop-blur-sm max-sm:bg-white/6 hover:bg-white/10 hover:shadow-[inset_0_0_0_0.09375rem_rgba(255,255,255,0.7)] before:hidden"
             >
               {secondaryCta.label}
             </ButtonLink>

@@ -38,7 +38,7 @@ export function BlogArticleSchema({ article }: { article: PublishedArticle }) {
             <meta itemProp="jobTitle" content={author.role} />
             <meta itemProp="description" content={author.bio} />
             <link itemProp="image" href={toAbsoluteUrl(author.avatar)} />
-            <link itemProp="url" href={toAbsoluteUrl("/about")} />
+            <link itemProp="url" href={toAbsoluteUrl(author.profileHref ?? "/about")} />
             {author.linkedInUrl && <link itemProp="sameAs" href={author.linkedInUrl} />}
             <div itemProp="worksFor" itemScope itemType="https://schema.org/Organization">
               <meta itemProp="name" content={siteConfig.name} />

@@ -205,7 +205,7 @@ export function createFlowScene(sourceCount: number, outcomeCount: number) {
         item.ys[s] = item.startY + (item.endY - item.startY) * EASE_ALONG[s] + item.wobble(s, 0.95, time);
       }
 
-      const drawn = reducedMotion ? 1 : easeOutCubic((time - (1.3 + 0.06 * item.k)) / 1.1);
+      const drawn = reducedMotion ? 1 : easeOutCubic((time - (0.1 + 0.05 * item.k)) / 0.7);
       // A hovered source stands out and the others dim
       const opacity = (0.88 + 0.12 * hovered) * (1 - 0.6 * anyHover * (1 - hovered));
 
@@ -225,7 +225,7 @@ export function createFlowScene(sourceCount: number, outcomeCount: number) {
     const ghostOpacity = 0.5 * (1 - smootherStep(untangled * 1.15));
 
     for (const item of right) {
-      const drawn = reducedMotion ? 1 : easeOutCubic((time - (1.9 + 0.08 * item.j)) / 1.2);
+      const drawn = reducedMotion ? 1 : easeOutCubic((time - (0.4 + 0.06 * item.j)) / 0.8);
 
       // Faint tangled line that fades away as things untangle; skipped once invisible
       if (ghostOpacity > 0.0005 || !item.ghost.d) {

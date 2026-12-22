@@ -1,7 +1,5 @@
-import Link from "next/link";
-
 import { FaqAccordion } from "@/components/sections/home/FaqAccordion";
-import { ButtonLink } from "@/components/ui/Button";
+import { FaqSupportCard } from "@/components/shared/FaqSupportCard";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import type { SolutionsPageContent } from "@/types";
@@ -19,9 +17,9 @@ interface SolutionsFaqProps {
  */
 export function SolutionsFaq({ faq }: SolutionsFaqProps) {
   return (
-    <section className="relative bg-white pt-20 pb-24 sm:pt-28 sm:pb-32 lg:pt-[7rem] lg:pb-[7rem]">
+    <section className="relative bg-white pt-16 pb-16 sm:pt-28 sm:pb-32 lg:pt-[7rem] lg:pb-[7rem]">
       <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-20">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[25rem_minmax(0,1fr)] lg:gap-24">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[25rem_minmax(0,1fr)] lg:gap-24">
           {/* Left Column: Sticky Intro & Support Card */}
           <div className="lg:sticky lg:top-12">
             <Reveal>
@@ -35,40 +33,16 @@ export function SolutionsFaq({ faq }: SolutionsFaqProps) {
                 {faq.subtitle}
               </p>
 
-              {/* Support Card */}
-              <div className="mt-8 rounded-[1.25rem] bg-ink p-6 text-white sm:p-6.5">
-                <h3 className="font-display text-lg font-semibold sm:text-[1.1875rem]">
-                  {faq.card.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/70">
-                  {faq.card.description}
-                </p>
-
-                <div className="mt-4.5 flex flex-wrap items-center gap-4.5">
-                  <ButtonLink
-                    href={faq.card.buttonHref}
-                    variant="primary"
-                    shape="pill"
-                    size="sm"
-                    withArrow
-                  >
-                    {faq.card.buttonLabel}
-                  </ButtonLink>
-
-                  <Link
-                    href={faq.card.allQuestionsHref}
-                    className="text-sm font-semibold text-sky-soft transition-colors hover:text-white"
-                  >
-                    {faq.card.allQuestionsLabel}
-                  </Link>
-                </div>
-              </div>
+              {/* Desktop: the support card sits under the intro */}
+              <FaqSupportCard card={faq.card} className="mt-8 hidden lg:block" />
             </Reveal>
           </div>
 
           {/* Right Column: FAQ Accordion List */}
           <Reveal delay={150} className="w-full">
             <FaqAccordion items={faq.items} />
+            {/* Phones and tablets: the support card closes the list instead */}
+            <FaqSupportCard card={faq.card} className="mt-5 lg:hidden" />
           </Reveal>
         </div>
       </div>

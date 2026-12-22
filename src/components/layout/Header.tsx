@@ -35,7 +35,8 @@ export function Header({ variant = "sticky", className }: HeaderProps) {
         className,
       )}
     >
-      <div className="mx-auto flex h-16 max-w-360 items-center justify-between gap-3 px-5 sm:h-18 sm:px-10 lg:px-20">
+      {/* relative: the wide Blog dropdown is positioned against this row */}
+      <div className="relative mx-auto flex h-16 max-w-360 items-center justify-between gap-3 px-5 sm:h-18 sm:px-10 lg:px-20">
         <Logo preload className="w-33 lg:w-37.5" />
 
         <Navigation items={mainNavigation} />

@@ -2,7 +2,16 @@
 export interface NavLink {
   label: string;
   href: string;
+  /** Short line under the label in a desktop dropdown, e.g. "Watch walkthroughs and explainers". */
+  description?: string;
+  /** Icon shown beside the label in a desktop dropdown. */
+  icon?: NavIconKey;
+  /** Small label above the link in the Blog menu, e.g. "Month-end close". */
+  category?: string;
 }
+
+/** Icons available to dropdown links. Mapped to Lucide icons in components/layout/navIcons.ts. */
+export type NavIconKey = "book-open" | "video" | "help-circle";
 
 /**
  * A top-level navigation item. When `children` is present the item
@@ -10,6 +19,20 @@ export interface NavLink {
  */
 export interface NavItem extends NavLink {
   children?: NavLink[];
+  /**
+   * "list" (default): a small panel under the item.
+   * "featured": a wide panel across the header. The first child is shown as a large
+   * featured card and the rest as a two column grid. Used by the Blog menu.
+   */
+  menuStyle?: "list" | "featured";
+  /** Headings for the "featured" panel. */
+  menuLabels?: {
+    featured: string;
+    featuredCta: string;
+    list: string;
+  };
+  /** Link under the children, e.g. "View all articles". Shown on desktop and mobile. */
+  allLink?: NavLink;
 }
 
 /** A column of links in the site footer. */
@@ -106,6 +129,8 @@ export interface ConsolidationEntity {
 export interface HowItWorksContent {
   eyebrow: string;
   title: { lead: string; highlight: string; end: string };
+  /** Line under the heading, before the steps. */
+  subtitle: string;
   steps: [HowItWorksStep, HowItWorksStep, HowItWorksStep];
   /** Short reassurance line between the steps and the button. */
   assurance: string;
@@ -205,12 +230,14 @@ export interface FounderVideoContent {
     name: string;
     role: string;
     avatar: string;
+    /** The founder's own page; the name and photo link there. */
+    profileHref: string;
     watchAction: string;
     bookLabel: string;
   };
 }
 
-/** Name band ("Plain first. Then flow.") between case studies and the founder video. */
+/** "Plain first. Then flow." band on the About page that explains the name. */
 export interface NameBandContent {
   eyebrow: string;
   /** Each entry is one line on desktop; phones run them together. */
@@ -218,15 +245,16 @@ export interface NameBandContent {
   description: string;
 }
 
-/** About the founder section on the homepage. */
-export interface FounderAboutContent {
+/** The founder's own page (/about/naveen-agnihotri). */
+export interface FounderProfileContent {
+  metadata: { title: string; description: string };
+  /** Small link back to the About page above the profile. */
+  backLink: { label: string; href: string };
   eyebrow: string;
   name: { lead: string; highlight: string };
   role: string;
-  /** One entry per paragraph. The first always shows, the rest open with Read more. */
+  /** One entry per paragraph, all shown. */
   bio: string[];
-  readMoreLabel: string;
-  readLessLabel: string;
   photo: { src: string; alt: string; width: number; height: number };
   /** Short credential chips, e.g. universities. */
   credentials: string[];
@@ -286,6 +314,10 @@ export interface HomeCaseStudiesContent {
     end: string;
   };
   description: string;
+  /** Button shown under the description while the story cards are hidden. */
+  cta: { label: string; href: string };
+  /** False shows only the header and button, until clients approve their stories. */
+  showStories: boolean;
   featured: HomeCaseStudyItem;
   items: [HomeCaseStudyItem, HomeCaseStudyItem];
 }
@@ -431,7 +463,8 @@ export interface HomeFaqContent {
 
 /** Content for the closing CTA section on the homepage. */
 export interface ClosingCtaContent {
-  eyebrow: string;
+  /** Optional small label above the heading. Homepage Copy v2 has none. */
+  eyebrow?: string;
   /** The badge word sits in a red box at the end of the heading. */
   title: {
     lead: string;
@@ -488,7 +521,8 @@ export interface SolutionsPageContent {
       line2: string;
       line3: string;
     };
-    description: string;
+    /** Subhead paragraphs, shown one after another. */
+    description: string[];
     primaryCta: {
       label: string;
       href: string;
@@ -500,15 +534,18 @@ export interface SolutionsPageContent {
     quickSolveHeading: string;
   };
   useCases: UseCaseItem[];
+  /** "How Plainflow Works": three steps drawn as a left to right workflow. Keep exactly 3. */
   pillars: {
     eyebrow: string;
     title: string;
     description: string;
     items: {
+      /** Two digit step number, e.g. "01". */
       step: string;
       title: string;
+      /** One line that says what the step is, shown in bold under the title. */
+      lead: string;
       description: string;
-      highlight?: boolean;
     }[];
   };
   faq: {
@@ -681,6 +718,8 @@ export interface BlogAuthor {
   bio?: string;
   /** Public LinkedIn profile, shown in the author box and used in the structured data. */
   linkedInUrl?: string;
+  /** The author's page on this site, if they have one. Bylines link there. */
+  profileHref?: string;
 }
 
 export interface BlogArticleItem {
@@ -715,12 +754,7 @@ export interface BlogFeaturedArticle {
   /** Used when the article is shared, and on related article cards. */
   image: string;
   author: BlogAuthor;
-  plannedMultiple: string;
-  actualMultiple: string;
-  tagline: {
-    lead: string;
-    highlight: string;
-  };
+  /** The article body. The banner's chart card uses detail.hero (label, bars and tagline). */
   detail: BlogArticleDetail;
 }
 
@@ -819,6 +853,8 @@ export interface AboutTeamMember {
   bio: string;
   avatar: string;
   initials?: string;
+  /** Personal page, if the member has one. The name and photo link there. */
+  profileHref?: string;
 }
 
 export interface AboutPageContent {
@@ -844,8 +880,11 @@ export interface AboutPageContent {
       name: string;
       role: string;
       avatar: string;
+      profileHref: string;
     };
   };
+  /** "Plain first. Then flow." band explaining the name, after the story. */
+  name: NameBandContent;
   principles: {
     eyebrow: string;
     title: string;

@@ -16,12 +16,16 @@ export const solutionsContent: SolutionsPageContent = {
   hero: {
     eyebrow: "Product & Solutions · Use cases",
     title: {
-      line1: "The SOP is 80%.",
-      line2: "The job is the",
+      line1: "The SOP covers the 80%.",
+      line2: "We handle the",
       line3: "messy 20%.",
     },
-    description:
-      "Plainflow handles the exceptions, workarounds and judgment calls behind every close. Pick the problem you’re solving.",
+    // One string per paragraph
+    description: [
+      "Your SOP (Standard Operating Procedure) isn’t how finance really works. It documents the process. It doesn’t document the exceptions, the workarounds, the judgment calls or the vendor quirks that your finance team has learned to navigate over the years.",
+      "That’s the other messy 20%. And it’s probably the most valuable knowledge in your finance operation.",
+      "Plainflow makes financial operations not only automated but understood, documented and repeatable so you can scale. Pick the problem you’re solving.",
+    ],
     primaryCta: {
       label: "Book a demo",
       href: siteConfig.bookDemoHref,
@@ -53,7 +57,7 @@ export const solutionsContent: SolutionsPageContent = {
       outcome: {
         highlight: "Close in days, not weeks.",
         linkText: "Medical device company · 36 entities, 8 countries",
-        linkHref: "/case-studies",
+        linkHref: "/case-studies/medical-device",
       },
       image: "/images/solutions/01-consolidation.jpg",
       chip: {
@@ -80,8 +84,8 @@ export const solutionsContent: SolutionsPageContent = {
       ],
       outcome: {
         highlight: "Eliminations and translation, handled in the flow.",
-        linkText: "CFO Guide · Designing the new AI finance stack",
-        linkHref: "/cfo-guides",
+        linkText: "Medical device company · intercompany and FX across 8 countries",
+        linkHref: "/case-studies/medical-device",
       },
       image: "/images/solutions/02-intercompany.jpg",
       chip: {
@@ -109,7 +113,7 @@ export const solutionsContent: SolutionsPageContent = {
       outcome: {
         highlight: "Consistent reporting across every division.",
         linkText: "“Plainflow streamlined management reporting across divisions and countries.”",
-        linkHref: "/case-studies",
+        linkHref: "/case-studies/medical-device",
       },
       image: "/images/solutions/03-reporting.jpg",
       chip: {
@@ -137,7 +141,7 @@ export const solutionsContent: SolutionsPageContent = {
       outcome: {
         highlight: "Audit-ready numbers, ahead of an IPO.",
         linkText: "Medical device company · preparing for IPO",
-        linkHref: "/case-studies",
+        linkHref: "/case-studies/medical-device",
       },
       image: "/images/solutions/04-audit.jpg",
       chip: {
@@ -165,7 +169,7 @@ export const solutionsContent: SolutionsPageContent = {
       outcome: {
         highlight: "The same number means the same thing everywhere.",
         linkText: "Student lending platform",
-        linkHref: "/case-studies",
+        linkHref: "/case-studies/student-lending",
       },
       image: "/images/solutions/05-data.jpg",
       chip: {
@@ -193,7 +197,7 @@ export const solutionsContent: SolutionsPageContent = {
       outcome: {
         highlight: "Real-time alerts, not after-the-fact reviews.",
         linkText: "International payments company",
-        linkHref: "/case-studies",
+        linkHref: "/case-studies/international-payments",
       },
       image: "/images/solutions/06-risk.jpg",
       chip: {
@@ -203,28 +207,30 @@ export const solutionsContent: SolutionsPageContent = {
     },
   ],
   pillars: {
-    eyebrow: "Behind every use case",
-    title: "Plain is understanding.\nFlow is action.",
-    description: "The same three steps sit under every use case. That’s complexity untangled.",
+    eyebrow: "How Plainflow Works",
+    title: "How Plainflow Works",
+    description: "The same three steps sit under every use case.",
     items: [
       {
-        step: "01 · Plain",
+        step: "01",
         title: "Understand",
+        lead: "Learn how finance actually operates.",
         description:
-          "We sit with your team and learn how finance really works: the processes, and the exceptions, workarounds and judgment calls that procedures miss.",
+          "Capture existing processes, exceptions, business rules and institutional knowledge.",
       },
       {
-        step: "02 · Flow",
+        step: "02",
         title: "Automate",
+        lead: "Turn that understanding into AI-powered workflows.",
         description:
-          "That understanding becomes tailored automations and AI agents that run in your environment, on your data, with full auditability.",
-        highlight: true,
+          "Connect systems, reconcile data, resolve exceptions and automate repeatable tasks.",
       },
       {
-        step: "03 · Yours",
-        title: "Own",
+        step: "03",
+        title: "Control",
+        lead: "Keep people accountable and the business in control.",
         description:
-          "Your data. Your environment. Your processes, documented. Yours to keep, whatever model runs underneath.",
+          "Approve actions, trace every number, retain the logic and own the data.",
       },
     ],
   },

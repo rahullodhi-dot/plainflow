@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+import { FounderNameText } from "@/components/shared/FounderNameText";
 import { siteConfig } from "@/config/site";
 
 interface TocItem {
@@ -100,7 +101,7 @@ export function CaseStudyRail() {
           See it on your own entities.
         </p>
         <p className="mt-2 text-sm leading-[1.6] text-muted">
-          A 30-minute walkthrough with Naveen.
+          <FounderNameText text="A 30-minute walkthrough with Naveen." />
         </p>
         <Link
           href={siteConfig.bookDemoHref}

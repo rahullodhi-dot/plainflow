@@ -33,9 +33,11 @@ const variantClasses: Record<ButtonVariant, string> = {
     "bg-transparent text-ink shadow-[inset_0_0_0_0.09375rem_var(--color-line-strong)] hover:shadow-[inset_0_0_0_0.09375rem_var(--color-ink)] before:bg-surface-strong",
 };
 
+// Minimum heights rather than fixed ones, so a long label that wraps on a narrow phone
+// grows the button instead of spilling out of it
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-11 px-5 text-sm",
-  md: "h-13 px-6.5 text-base",
+  sm: "min-h-11 px-5 py-2 text-sm leading-tight",
+  md: "min-h-13 px-6.5 py-2.5 text-base leading-tight",
 };
 
 const shapeClasses: Record<ButtonShape, string> = {
@@ -61,11 +63,11 @@ export function ButtonLink({
       className={cn(baseClasses, variantClasses[variant], sizeClasses[size], shapeClasses[shape], className)}
       {...linkProps}
     >
-      <span>{children}</span>
+      <span className="text-center">{children}</span>
       {withArrow && (
         <ArrowRight
           aria-hidden="true"
-          className="size-4 transition-transform duration-600 ease-out-expo group-hover:translate-x-1.25"
+          className="size-4 flex-none transition-transform duration-600 ease-out-expo group-hover:translate-x-1.25"
         />
       )}
     </Link>

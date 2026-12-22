@@ -5,6 +5,7 @@ import { FaqAccordion } from "@/components/sections/home/FaqAccordion";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import type { CaseStudiesPageContent } from "@/types";
+import { FounderNameText } from "@/components/shared/FounderNameText";
 
 interface CaseStudiesFaqProps {
   faq: CaseStudiesPageContent["faq"];
@@ -65,7 +66,7 @@ export function CaseStudiesFaq({ faq, variant = "index" }: CaseStudiesFaqProps) 
                 {card.title}
               </h3>
               <p className="mt-1.5 text-sm leading-[1.6] text-white/70">
-                {card.description}
+                <FounderNameText text={card.description} />
               </p>
 
               <div className="mt-[1.125rem] flex flex-wrap items-center gap-[1.125rem]">

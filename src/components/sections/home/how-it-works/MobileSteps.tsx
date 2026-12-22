@@ -15,15 +15,22 @@ const rowClasses =
   "flex items-center justify-between gap-2.5 border-b border-sky-soft/60 py-[0.5625rem] text-sm text-ink-soft last:border-b-0";
 
 /**
- * Phone and tablet version of How it works (HomeR.dc.html): three tabs with a filling bar,
- * the step description, and a simple white panel showing the finished state of each step.
+ * Phone and tablet version of How it works (HomeR.dc.html, restyled for a richer mobile look).
+ * A numbered stepper with a filling bar, a glass card with the active step's text and caption,
+ * and an app-style window showing the finished state of each step.
  */
 export function MobileSteps({ content, active, onSelect }: MobileStepsProps) {
+  const activeStep = content.steps[active];
+
   return (
     <>
-      <div role="tablist" aria-label={content.eyebrow} className="mt-6 flex gap-2">
+      <div role="tablist" aria-label={content.eyebrow} className="relative mt-7 grid grid-cols-3 gap-2">
+        {/* Track joining the three step numbers */}
+        <span aria-hidden="true" className="absolute inset-x-[16%] top-5 h-px bg-white/15" />
+
         {content.steps.map((step, index) => {
           const isActive = index === active;
+          const isDone = index < active;
           return (
             <button
               key={step.number}
@@ -31,30 +38,67 @@ export function MobileSteps({ content, active, onSelect }: MobileStepsProps) {
               role="tab"
               aria-selected={isActive}
               onClick={() => onSelect(index)}
-              className={cn(
-                "block min-w-0 flex-1 cursor-pointer rounded-[0.875rem] p-3 text-left transition-colors duration-300 sm:px-4.5 sm:py-4",
-                isActive ? "bg-white text-ink" : "bg-white/6 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]",
-              )}
+              className="group relative flex min-w-0 cursor-pointer flex-col items-center text-center"
             >
-              <span className={cn("block text-xs font-semibold tracking-[0.1em]", isActive ? "text-brand" : "text-white/55")}>
-                {step.number}
+              <span
+                className={cn(
+                  "relative flex size-10 items-center justify-center rounded-full font-mono text-[0.8125rem] font-medium transition-[background-color,box-shadow,color] duration-500",
+                  isActive && "bg-brand text-white shadow-[0_0_0_0.3125rem_rgba(139,0,13,0.25),0_0.75rem_1.75rem_-0.5rem_rgba(221,43,76,0.7)]",
+                  isDone && "bg-white text-brand",
+                  !isActive && !isDone && "bg-[#15151B] text-white/55 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)]",
+                )}
+              >
+                {isDone ? <Check aria-hidden="true" strokeWidth={3} className="size-4" /> : step.number}
               </span>
-              <span className="mt-1 block truncate text-[0.9375rem] font-semibold">{step.title}</span>
-              <span className={cn("mt-3 block h-[0.1875rem] overflow-hidden rounded-[0.1875rem]", isActive ? "bg-surface-strong" : "bg-white/12")}>
-                {isActive && <span className="block h-full origin-left animate-step-progress bg-brand" />}
+              <span className={cn("mt-2.5 block text-xs font-semibold transition-colors min-[360px]:text-[0.8125rem] min-[390px]:text-sm", isActive ? "text-white" : "text-white/55")}>
+                {step.title}
+              </span>
+              <span className="mt-2 block h-0.5 w-12 overflow-hidden rounded-full bg-white/12">
+                {isActive && <span className="block h-full origin-left animate-step-progress bg-brand-bright" />}
               </span>
             </button>
           );
         })}
       </div>
 
-      <p className="mt-4.5 text-base leading-[1.6] text-white/80">{content.steps[active].description}</p>
+      {/* Active step text. The key restarts the fade each time the step changes. */}
+      <div
+        key={`text-${active}`}
+        className="relative mt-6 animate-fade-in overflow-hidden rounded-[1.25rem] bg-white/6 p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] backdrop-blur-sm"
+      >
+        <span aria-hidden="true" className="pointer-events-none absolute -top-4 right-3 font-mono text-[5.5rem] leading-none font-medium text-white/6">
+          {activeStep.number}
+        </span>
+        <p className="relative text-[0.9375rem] leading-[1.65] text-white/82">{activeStep.description}</p>
+        <p className="relative mt-4 inline-flex items-center gap-2 rounded-full bg-brand/25 px-3 py-1.5 text-xs font-medium text-white shadow-[inset_0_0_0_1px_rgba(221,43,76,0.45)]">
+          <span aria-hidden="true" className="size-1.5 flex-none rounded-full bg-brand-bright" />
+          {activeStep.caption}
+        </p>
+      </div>
 
-      <div className="mt-5.5 rounded-[1.25rem] bg-white/6 p-1.5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]">
-        <div className="rounded-[0.9375rem] bg-white p-4 text-ink">
-          {active === 0 && <ConnectPanel content={content.connect} />}
-          {active === 1 && <ConsolidatePanel content={content.consolidate} />}
-          {active === 2 && <ReportPanel content={content.report} />}
+      <div className="relative mt-5">
+        {/* Red glow so the window stands out from the dark background */}
+        <div aria-hidden="true" className="absolute inset-x-6 -bottom-4 top-10 rounded-[2rem] bg-brand/45 blur-3xl" />
+
+        <div className="relative overflow-hidden rounded-[1.25rem] bg-[#121218] shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_1.75rem_3.5rem_-1.5rem_rgba(0,0,0,0.8)]">
+          {/* Window bar with the step name and the sample data badge */}
+          <div className="flex items-center gap-3 px-4 py-3">
+            <span aria-hidden="true" className="flex gap-1.5">
+              <span className="size-2 rounded-full bg-white/25" />
+              <span className="size-2 rounded-full bg-white/25" />
+              <span className="size-2 rounded-full bg-white/25" />
+            </span>
+            <span className="min-w-0 flex-1 truncate font-mono text-xs text-white/60">
+              {activeStep.number} · {activeStep.title}
+            </span>
+            <span className="rounded-full bg-white/10 px-2.5 py-1 text-[0.6875rem] font-medium text-white/75">{content.panelBadge}</span>
+          </div>
+
+          <div key={`panel-${active}`} className="mx-1.5 mb-1.5 animate-fade-in rounded-[0.9375rem] bg-white p-4 text-ink">
+            {active === 0 && <ConnectPanel content={content.connect} />}
+            {active === 1 && <ConsolidatePanel content={content.consolidate} />}
+            {active === 2 && <ReportPanel content={content.report} />}
+          </div>
         </div>
       </div>
     </>

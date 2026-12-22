@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState, type ReactNode } from "react";
 
 import type { FounderVideoContent } from "@/types";
 
@@ -11,6 +11,8 @@ interface FounderVideoPlayerProps {
   founder: FounderVideoContent["founder"];
   /** Where the "Book 30 minutes" button goes. */
   bookHref: string;
+  /** Link the founder's name and photo to his page. Off on that page itself. */
+  linkFounder?: boolean;
 }
 
 /**
@@ -24,7 +26,7 @@ interface FounderVideoPlayerProps {
  *
  * Used inside FounderVideo.tsx on the homepage.
  */
-export function FounderVideoPlayer({ video, founder, bookHref }: FounderVideoPlayerProps) {
+export function FounderVideoPlayer({ video, founder, bookHref, linkFounder = true }: FounderVideoPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -167,54 +169,77 @@ export function FounderVideoPlayer({ video, founder, bookHref }: FounderVideoPla
         </div>
       </div>
 
-      {/* Title of the talk, with a small live dot */}
-      <p className="mt-5 flex items-center gap-2.5 text-left text-sm text-body">
-        <span aria-hidden="true" className="relative flex size-2 flex-none">
-          <span className="animate-pulse-live absolute inline-flex size-full rounded-full bg-brand opacity-75" />
-          <span className="relative inline-flex size-2 rounded-full bg-brand" />
-        </span>
-        {video.title}
-      </p>
+      {/* Title of the talk, founder and actions. On phones and tablets they sit together in one white card. */}
+      <div
+        className={
+          "mt-5 rounded-[1.25rem] bg-white p-4.5 text-left shadow-[0_0_0_1px_#E7E7EA,0_1.25rem_2.5rem_-1.75rem_rgba(10,10,14,0.45)] " +
+          "lg:mt-0 lg:rounded-none lg:bg-transparent lg:p-0 lg:shadow-none"
+        }
+      >
+        <p className="flex items-start gap-2.5 text-left text-sm leading-[1.45] text-body lg:mt-5 lg:items-center">
+          <span aria-hidden="true" className="relative mt-1.5 flex size-2 flex-none lg:mt-0">
+            <span className="animate-pulse-live absolute inline-flex size-full rounded-full bg-brand opacity-75" />
+            <span className="relative inline-flex size-2 rounded-full bg-brand" />
+          </span>
+          {video.title}
+        </p>
 
-      {/* Founder info and actions below the title */}
-      <div className="mt-3.5 flex flex-col gap-4 text-left sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-        <div className="flex items-center gap-3.5">
-          <div className="relative h-11 w-11 flex-none overflow-hidden rounded-full ring-2 ring-white shadow-sm ring-offset-2 ring-offset-brand">
-            <Image
-              src={founder.avatar}
-              alt={founder.name}
-              width={44}
-              height={44}
-              className="h-full w-full object-cover object-[50%_20%]"
-            />
-          </div>
-          <div>
-            <p className="text-ink font-sans text-base font-semibold leading-snug">
-              {founder.name}
-            </p>
-            <p className="text-muted text-sm leading-none mt-0.5">
-              {founder.role}
-            </p>
-          </div>
-        </div>
+        {/* Founder info and actions below the title */}
+        <div className="mt-4 flex flex-col gap-4 border-t border-line pt-4 text-left sm:flex-row sm:items-center sm:justify-between sm:gap-6 lg:mt-3.5 lg:border-t-0 lg:pt-0">
+          {/* The name and photo lead to the founder's page, except on that page */}
+          <FounderIdentity href={linkFounder ? founder.profileHref : undefined}>
+            <div className="relative h-11 w-11 flex-none overflow-hidden rounded-full ring-2 ring-white shadow-sm ring-offset-2 ring-offset-brand">
+              <Image
+                src={founder.avatar}
+                alt={founder.name}
+                width={44}
+                height={44}
+                className="h-full w-full object-cover object-[50%_20%]"
+              />
+            </div>
+            <div>
+              <p className="text-ink font-sans text-base font-semibold leading-snug transition-colors group-hover:text-brand">
+                {founder.name}
+              </p>
+              <p className="text-muted text-sm leading-none mt-0.5">
+                {founder.role}
+              </p>
+            </div>
+          </FounderIdentity>
 
-        <div className="flex flex-wrap items-center gap-4 text-sm sm:gap-5.5">
-          <button
-            type="button"
-            onClick={handlePlay}
-            className="inline-flex cursor-pointer items-center gap-2 font-semibold text-brand transition-colors hover:text-brand-hover"
-          >
-            {founder.watchAction}
-            <span aria-hidden="true">→</span>
-          </button>
-          <Link
-            href={bookHref}
-            className="inline-flex h-10 items-center rounded-full bg-brand px-4.5 font-semibold whitespace-nowrap text-white transition-colors hover:bg-brand-hover"
-          >
-            {founder.bookLabel}
-          </Link>
+          {/* Phones: two full width buttons. Tablet and desktop: a text link and a pill. */}
+          <div className="grid gap-2.5 text-sm sm:flex sm:flex-wrap sm:items-center sm:gap-5.5">
+            <button
+              type="button"
+              onClick={handlePlay}
+              className={
+                "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full font-semibold text-brand shadow-[inset_0_0_0_0.09375rem_rgba(139,0,13,0.3)] transition-colors hover:text-brand-hover " +
+                "sm:min-h-0 sm:rounded-none sm:shadow-none"
+              }
+            >
+              {founder.watchAction}
+              <span aria-hidden="true">→</span>
+            </button>
+            <Link
+              href={bookHref}
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand px-4.5 py-2 text-center font-semibold text-white shadow-[0_0.75rem_1.5rem_-0.75rem_rgba(139,0,13,0.7)] transition-colors hover:bg-brand-hover sm:min-h-10 sm:shadow-none"
+            >
+              {founder.bookLabel}
+            </Link>
+          </div>
         </div>
       </div>
     </div>
+  );
+}
+
+/** Wraps the founder's photo and name: a link when there is somewhere to go, else a plain row. */
+function FounderIdentity({ href, children }: { href?: string; children: ReactNode }) {
+  const className = "group flex items-center gap-3.5";
+  if (!href) return <div className={className}>{children}</div>;
+  return (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
   );
 }

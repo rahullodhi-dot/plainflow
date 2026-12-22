@@ -36,14 +36,17 @@ export default function ProductAndSolutionsPage() {
       {/* Hero section */}
       <SolutionsHero hero={hero} useCases={useCases} />
 
-      {/* Sticky Sub-navigation */}
-      <SolutionsNav useCases={useCases} />
+      {/* The wrapper ends the sticky sub-navigation after the last use case */}
+      <div>
+        {/* Sticky Sub-navigation */}
+        <SolutionsNav useCases={useCases} />
 
-      {/* 6 Use Case Deep-Dive Cards */}
-      <div className="flex flex-col gap-8 pb-16 lg:gap-12 lg:pb-24">
-        {useCases.map((useCase, index) => (
-          <UseCaseCard key={useCase.id} useCase={useCase} index={index} />
-        ))}
+        {/* 6 Use Case Deep-Dive Cards */}
+        <div className="flex flex-col gap-8 pb-16 lg:gap-12 lg:pb-24">
+          {useCases.map((useCase, index) => (
+            <UseCaseCard key={useCase.id} useCase={useCase} index={index} />
+          ))}
+        </div>
       </div>
 
       {/* Behind every use case: 3 Pillars */}

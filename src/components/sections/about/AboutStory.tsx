@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -51,7 +52,11 @@ export function AboutStory({ story }: AboutStoryProps) {
                   {founderQuote}
                 </p>
 
-                <div className="mt-8 flex items-center gap-4 border-t border-sky-soft/60 pt-6">
+                {/* Name and photo link to the founder's own page */}
+                <Link
+                  href={founder.profileHref}
+                  className="group mt-8 flex items-center gap-4 border-t border-sky-soft/60 pt-6"
+                >
                   <Image
                     src={founder.avatar}
                     alt={founder.name}
@@ -60,10 +65,10 @@ export function AboutStory({ story }: AboutStoryProps) {
                     className="h-14 w-14 rounded-full object-cover object-[50%_20%] shadow-[0_0_0_2px_#fff,0_0_0_3px_#E4E4E7]"
                   />
                   <div>
-                    <p className="font-sans text-base font-semibold text-ink">{founder.name}</p>
+                    <p className="font-sans text-base font-semibold text-ink transition-colors group-hover:text-brand">{founder.name}</p>
                     <p className="font-sans text-xs sm:text-sm text-muted">{founder.role}</p>
                   </div>
-                </div>
+                </Link>
               </div>
             </div>
           </Reveal>

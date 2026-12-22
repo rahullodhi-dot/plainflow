@@ -18,13 +18,14 @@ export const metadata: Metadata = {
  * Blog Directory Page (/blog).
  * Sourced directly from Blog.dc.html:
  * 1. Blog Hero with live update status and "Most read this month" aside card.
- * 2. High-impact Featured Article banner with visual Planned vs. Spent comparative bar chart.
+ * 2. Featured article banner, with the bar chart from that article's own hero.
  * 3. Latest articles filterable grid (Category tabs, real-time search, responsive 3-column cards).
  * 4. "Designing the modern AI finance stack" guide callout band with angled book cover.
  * 5. Monthly CFO brief newsletter subscription banner.
  */
 export default function BlogPage() {
-  const topArticles = gridArticles.slice(0, 3);
+  // "Start here" lists the first three articles in reading order
+  const topArticles = publishedArticles.slice(0, 3);
 
   return (
     <>

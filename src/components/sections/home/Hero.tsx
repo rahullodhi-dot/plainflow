@@ -23,7 +23,8 @@ export function Hero() {
     <section
       aria-labelledby="hero-title"
       className={
-        "relative overflow-hidden px-5 pt-9 pb-2 text-center sm:px-10 sm:pt-14 lg:overflow-visible " +
+        // Phones read left aligned like an editorial page; tablet and desktop are centred
+        "relative overflow-hidden px-5 pt-10 pb-2 text-left sm:px-10 sm:pt-14 sm:text-center lg:overflow-visible " +
         // Desktop height is the 828px design scaled by --hero-fit, so the page below follows directly
         "lg:h-[calc(51.75rem*var(--hero-fit))] lg:px-20 lg:pt-0 lg:pb-0"
       }
@@ -38,19 +39,21 @@ export function Hero() {
       <HeroWaves />
 
       {/* On desktop the whole column shrinks from the top centre to fit the screen */}
-      <div className="relative flex flex-col items-center lg:origin-top lg:scale-(--hero-fit) lg:pt-7.5">
+      <div className="relative flex flex-col items-start sm:items-center lg:origin-top lg:scale-(--hero-fit) lg:pt-7.5">
         <Eyebrow
           dashes="both"
           dashClassName="hidden lg:block"
-          className="justify-center leading-[1.6] lg:animate-fade-up"
+          className="animate-fade-up leading-[1.6] max-[389px]:text-[0.6875rem] max-[389px]:tracking-[0.05em] sm:justify-center"
         >
+          {/* Phones only: one short dash before the label, like the other section eyebrows */}
+          <span aria-hidden="true" className="mr-2.5 inline-block h-[0.09375rem] w-4 bg-sky align-middle min-[390px]:mr-3 min-[390px]:w-6 sm:hidden" />
           {eyebrow}
         </Eyebrow>
 
         <h1
           id="hero-title"
           className={
-            "mt-3.5 text-[2.375rem] leading-[1.18] font-semibold tracking-[-0.015em] text-ink " +
+            "mt-4 animate-fade-up text-[2.5rem] leading-[1.08] font-semibold tracking-[-0.03em] text-ink [animation-delay:120ms] sm:leading-[1.18] sm:tracking-[-0.015em] lg:animate-none " +
             "sm:text-[3.75rem] lg:mt-4 lg:text-[2.875rem] lg:leading-[1.12] lg:tracking-[-0.02em] lg:whitespace-nowrap"
           }
         >
@@ -67,7 +70,7 @@ export function Hero() {
 
         <p
           className={
-            "mx-auto mt-4 max-w-140 text-base leading-[1.6] text-body sm:text-lg " +
+            "mt-5 max-w-140 animate-fade-up text-[0.9375rem] leading-[1.65] text-body [animation-delay:220ms] sm:mx-auto sm:mt-4 sm:text-lg sm:leading-[1.6] " +
             "lg:mt-3.5 lg:max-w-245 lg:animate-fade-up lg:text-[1.0625rem] lg:leading-[1.55] lg:[animation-delay:900ms]"
           }
         >
@@ -75,7 +78,7 @@ export function Hero() {
         </p>
 
         {/* On desktop the laptop mockup takes the place of these buttons */}
-        <div className="mt-6 flex w-full flex-col items-stretch gap-3 sm:flex-row sm:justify-center lg:hidden">
+        <div className="mt-7 flex w-full animate-fade-up flex-col items-stretch gap-3 [animation-delay:320ms] sm:flex-row sm:justify-center lg:hidden">
           <ButtonLink href={siteConfig.bookDemoHref} withArrow>
             Book a demo
           </ButtonLink>

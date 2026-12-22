@@ -19,10 +19,10 @@ export interface HeroFrame {
 }
 
 // Auto play timings, in seconds
-const AUTO_PLAY_DELAY = 1.4;
-const AUTO_PLAY_DURATION = 2.2;
-// Every chip and the screen have finished their entrance by 2.8s; after this React can rest
-const ENTRANCE_DURATION = 3;
+const AUTO_PLAY_DELAY = 0.5;
+const AUTO_PLAY_DURATION = 1.3;
+// The lines have finished drawing in by about 1.4s; after this React can rest
+const ENTRANCE_DURATION = 1.8;
 // Updating 30 times a second is smooth for this effect and halves the work
 const FRAME_INTERVAL_MS = 32;
 // Fraction of the remaining distance a hover highlight covers each frame
@@ -92,8 +92,6 @@ export function useHeroTimeline({ sourceCount, progress, containerRef, onFrame }
     let animationFrame = 0;
     let isVisible = false;
 
-    const SETTLE_AFTER = AUTO_PLAY_DELAY + AUTO_PLAY_DURATION;
-
     const startLoop = () => {
       if (!isVisible || animationFrame) return;
       animationFrame = requestAnimationFrame(loop);
@@ -132,7 +130,7 @@ export function useHeroTimeline({ sourceCount, progress, containerRef, onFrame }
         }
       }
 
-      // The lines are redrawn only while the timeline or hover interaction is active
+      // Redraw the lines outside React
       onFrameRef.current?.(current);
 
       // React only renders when something it draws has changed
@@ -143,18 +141,8 @@ export function useHeroTimeline({ sourceCount, progress, containerRef, onFrame }
         setFrame(snapshot(current));
       }
 
-      // Stop scheduling frames once the entrance and auto-play settle and nothing is hovered,
-      // letting the main thread go idle for Lighthouse/GTmetrix. Interaction wakes it again.
-      const isSettled =
-        current.time >= SETTLE_AFTER &&
-        !isProgressChanging &&
-        !isHoverFading &&
-        hoveredIndex.current < 0 &&
-        (current.progress >= 1 || (scrollProgress !== undefined && scrollProgress >= 0));
-
-      if (!isSettled) {
-        animationFrame = requestAnimationFrame(loop);
-      }
+      // The lines wobble and their dots travel for as long as the laptop is on screen
+      animationFrame = requestAnimationFrame(loop);
     };
 
     wakeLoopRef.current = startLoop;
@@ -171,11 +159,8 @@ export function useHeroTimeline({ sourceCount, progress, containerRef, onFrame }
     });
     if (containerRef.current) observer.observe(containerRef.current);
 
-    window.addEventListener("scroll", startLoop, { passive: true });
-
     return () => {
       wakeLoopRef.current = null;
-      window.removeEventListener("scroll", startLoop);
       cancelAnimationFrame(animationFrame);
       observer.disconnect();
     };

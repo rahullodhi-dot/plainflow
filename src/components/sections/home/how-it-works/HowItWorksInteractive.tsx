@@ -21,14 +21,23 @@ interface HowItWorksInteractiveProps {
   cta: ReactNode;
 }
 
-/** Length of one step, in seconds. CSS reads the same value through --step-duration. */
+/**
+ * Length of one step in scene time, in seconds. CSS reads the same value through
+ * --step-duration, and every scene timing is written against it.
+ */
 const STEP_DURATION = 8;
+/**
+ * How much faster than scene time the steps actually play. 1.35 makes each step about
+ * 5.9 real seconds. The JS clock and every CSS animation inside the panel use the same
+ * rate, so the scenes keep their timing relative to each other.
+ */
+const PLAYBACK_SPEED = 1.35;
 // Live values (lines, numbers) update 30 times a second
 const TICK_INTERVAL_MS = 32;
 
 /**
  * The interactive part of How it works: step selection, auto play, the animated panel and
- * the pointer parallax. Steps advance every 8 seconds while the section is on screen.
+ * the pointer parallax. Steps advance about every 6 seconds while the section is on screen.
  *
  * How the animation is split, for performance:
  * - Fades, bars, progress bars and the ring are CSS animations. Pausing sets
@@ -76,6 +85,13 @@ export function HowItWorksInteractive({ content, intro, cta }: HowItWorksInterac
     clock.set(reducedMotion ? STEP_DURATION : 0);
   }, [clock, step, reducedMotion]);
 
+  // The new step's CSS animations play at the same speed as the clock
+  useEffect(() => {
+    rootRef.current?.getAnimations({ subtree: true }).forEach((animation) => {
+      animation.playbackRate = PLAYBACK_SPEED;
+    });
+  }, [step]);
+
   // The clock loop. It runs only while playing and on screen, and resumes where it stopped.
   useEffect(() => {
     if (!isRunning) return;
@@ -86,7 +102,7 @@ export function HowItWorksInteractive({ content, intro, cta }: HowItWorksInterac
     let frame = requestAnimationFrame(function loop(now) {
       // Cap the step so a long pause (for example a background tab) does not skip ahead.
       // The first frame's timestamp can be slightly earlier than lastFrameAt, so never go backwards.
-      elapsed += Math.min(0.1, Math.max(0, (now - lastFrameAt) / 1000));
+      elapsed += Math.min(0.1, Math.max(0, (now - lastFrameAt) / 1000)) * PLAYBACK_SPEED;
       lastFrameAt = now;
 
       if (elapsed >= STEP_DURATION) {
@@ -153,13 +169,22 @@ export function HowItWorksInteractive({ content, intro, cta }: HowItWorksInterac
               <MobileSteps content={content} active={step} onSelect={selectStep} />
             </div>
 
-            {cta}
+            {/* Phones and tablets: the button follows the steps */}
+            <div className="lg:hidden">{cta}</div>
           </div>
 
-          <div ref={panelRef} className="-mt-1.5 hidden justify-self-end will-change-transform lg:block">
-            <StagePanel content={content} step={step} isPlaying={isPlaying} onTogglePlay={() => setIsPlaying((playing) => !playing)}>
-              {scenes[step]}
-            </StagePanel>
+          <div className="hidden justify-self-end lg:block">
+            <div ref={panelRef} className="-mt-1.5 will-change-transform">
+              <StagePanel content={content} step={step} isPlaying={isPlaying} onTogglePlay={() => setIsPlaying((playing) => !playing)}>
+                {scenes[step]}
+              </StagePanel>
+            </div>
+            {/*
+              Desktop: the reassurance line and button sit under the panel. The section height is
+              fixed for the scroll zoom, and the left column has no room left once the subhead is in.
+            */}
+            <p className="mt-6 max-w-140 text-sm leading-[1.5] text-white/72">{content.assurance}</p>
+            {cta}
           </div>
         </div>
       </div>

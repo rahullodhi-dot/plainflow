@@ -52,6 +52,8 @@ export function useScrollZoom(): ScrollZoomRefs {
     let target = 0;
     let smoothed = 0;
     let frame = 0;
+    // Set once the hero has zoomed away, so it can be rebuilt when the visitor comes back
+    let hasZoomed = false;
 
     /** Clears every inline style so the mobile layout is untouched. */
     const reset = () => {
@@ -121,6 +123,7 @@ export function useScrollZoom(): ScrollZoomRefs {
       const { screen } = targets;
 
       heroScrollProgress.current = zoom.dashboardProgress;
+      if (progress > 0) hasZoomed = true;
 
       darkness.current.style.opacity = zoom.darkness.toFixed(3);
 
@@ -167,12 +170,27 @@ export function useScrollZoom(): ScrollZoomRefs {
       if (hero.current) hero.current.style.willChange = isMoving ? "transform" : "";
     };
 
+    /*
+      After a zoom the browser keeps painting the hero in a slow way, and the moving wave dots
+      then drop the page to about 20 fps. Hiding and showing the hero in the same frame makes
+      the browser rebuild it, which brings it back to full speed. Nothing flashes on screen.
+    */
+    const refreshHero = () => {
+      const clip = refs.heroClip.current;
+      if (!clip) return;
+      clip.style.display = "none";
+      void clip.offsetHeight;
+      clip.style.display = "";
+      hasZoomed = false;
+    };
+
     const loop = () => {
       const gap = target - smoothed;
       if (Math.abs(gap) < 0.2) {
         smoothed = target;
         draw();
         setMoving(false);
+        if (hasZoomed && smoothed <= (layout?.preScroll ?? 0)) refreshHero();
         frame = 0;
         return;
       }

@@ -1,3 +1,4 @@
+import { founderPageHref } from "@/data/founder";
 import type { BlogAuthor, BlogPageContent } from "@/types";
 
 import { aiPilotsDetail } from "./blog-posts/aiPilots";
@@ -10,7 +11,8 @@ export const blogAuthors: Record<string, BlogAuthor> = {
   naveen: {
     name: "Naveen Agnihotri",
     role: "Founder & CEO",
-    avatar: "/images/blog/author-naveen.webp",
+    avatar: "/images/naveen-agnihotri.webp",
+    profileHref: founderPageHref,
     bio: "Naveen Agnihotri is the founder of Plainflow. He holds a PhD from Columbia University, continued his research at MIT, and works with CFOs and controllers at manufacturing, distribution and construction companies on faster, auditable closes.",
   },
   team: {
@@ -44,26 +46,21 @@ export const blogContent: BlogPageContent = {
     badge: "New articles every week",
     mostReadTitle: "Start here",
   },
+  // The big banner on /blog. It is the first article in the reading order the content team set.
+  // Its chart comes from the article's own hero (detail.hero), so it always matches the article page.
   featured: {
-    slug: "open-vs-closed-ai",
+    slug: "new-cfo-first-100-days",
     badge: "Featured",
-    category: "AI strategy",
-    date: "14 Nov 2026",
-    isoDate: "2026-11-14",
-    readTime: "7 min read",
-    title:
-      "The AI bill came in at 2.5x plan. Here’s the question CFOs should have asked first.",
+    category: "Close",
+    date: "15 Dec 2026",
+    isoDate: "2026-12-15",
+    readTime: "3 min read",
+    title: "What should a new CFO do in the first 100 days?",
     description:
-      "Open models now do most of the work on some platforms, yet most enterprise AI dollars still go to closed APIs by default. For a CFO, the question that matters is where the data goes and who controls the meter.",
-    image: "/images/blog/ai-in-finance.webp",
-    plannedMultiple: "1.9x",
-    actualMultiple: "4.7x",
-    tagline: {
-      lead: "Planned 1.9x.",
-      highlight: "Spent 4.7x.",
-    },
+      "A first-100-days plan for new CFOs at mid-market companies: diagnose the month-end close first, with benchmarks and a six-question checklist.",
+    image: "/images/blog/new-cfo-100-days.jpg",
     author: blogAuthors.naveen,
-    detail: openVsClosedAiDetail,
+    detail: newCfoDetail,
   },
   categories: [
     "All",
@@ -74,33 +71,9 @@ export const blogContent: BlogPageContent = {
     "Product updates",
   ],
   // Articles without a `detail` are not written yet. They stay hidden until one is added.
+  // The published ones follow the reading order the content team set, after the featured
+  // article above (see publishedArticles in src/lib/blog.ts).
   articles: [
-    {
-      slug: "why-ai-pilots-fail-in-finance",
-      title: "Why do AI pilots fail in finance, and how do you get one into production?",
-      description:
-        "Most finance AI pilots stall before production. Here’s why, what the 2026 data shows for mid-market companies, and four steps to get a pilot live.",
-      category: "AI in finance",
-      date: "15 Dec 2026",
-      isoDate: "2026-12-15",
-      readTime: "3 min read",
-      image: "/images/blog/ai-pilots-fail.jpg",
-      author: blogAuthors.naveen,
-      detail: aiPilotsDetail,
-    },
-    {
-      slug: "new-cfo-first-100-days",
-      title: "What should a new CFO do in the first 100 days?",
-      description:
-        "A first-100-days plan for new CFOs at mid-market companies: diagnose the month-end close first, with benchmarks and a six-question checklist.",
-      category: "Close",
-      date: "15 Dec 2026",
-      isoDate: "2026-12-15",
-      readTime: "3 min read",
-      image: "/images/blog/new-cfo-100-days.jpg",
-      author: blogAuthors.naveen,
-      detail: newCfoDetail,
-    },
     {
       slug: "cost-of-slow-month-end-close",
       title: "What does a slow month-end close cost a mid-market company?",
@@ -115,6 +88,19 @@ export const blogContent: BlogPageContent = {
       detail: slowCloseDetail,
     },
     {
+      slug: "why-ai-pilots-fail-in-finance",
+      title: "Why do AI pilots fail in finance, and how do you get one into production?",
+      description:
+        "Most finance AI pilots stall before production. Here’s why, what the 2026 data shows for mid-market companies, and four steps to get a pilot live.",
+      category: "AI in finance",
+      date: "15 Dec 2026",
+      isoDate: "2026-12-15",
+      readTime: "3 min read",
+      image: "/images/blog/ai-pilots-fail.jpg",
+      author: blogAuthors.naveen,
+      detail: aiPilotsDetail,
+    },
+    {
       slug: "can-ai-be-trusted-with-financial-numbers",
       title: "Can AI be trusted with financial numbers?",
       description:
@@ -126,6 +112,20 @@ export const blogContent: BlogPageContent = {
       image: "/images/blog/trust-ai-numbers.jpg",
       author: blogAuthors.naveen,
       detail: aiTrustDetail,
+    },
+    {
+      slug: "open-vs-closed-ai",
+      title:
+        "The AI bill came in at 2.5x plan. Here’s the question CFOs should have asked first.",
+      description:
+        "Open models now do most of the work on some platforms, yet most enterprise AI dollars still go to closed APIs by default. For a CFO, the question that matters is where the data goes and who controls the meter.",
+      category: "AI in finance",
+      date: "14 Nov 2026",
+      isoDate: "2026-11-14",
+      readTime: "7 min read",
+      image: "/images/blog/ai-in-finance.webp",
+      author: blogAuthors.naveen,
+      detail: openVsClosedAiDetail,
     },
     {
       slug: "close-12-days-to-4",

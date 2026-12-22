@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { FounderNameText } from "@/components/shared/FounderNameText";
+import { cn } from "@/lib/utils";
 import type { FaqItem } from "@/types";
 
 interface FaqAccordionProps {
@@ -32,30 +34,42 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
         return (
           <div
             key={item.id}
-            className={`border-t border-sky-soft/70 transition-colors ${
-              isLast ? "border-b" : ""
-            }`}
+            className={cn(
+              "border-t border-sky-soft/70 transition-[background-color,box-shadow] duration-500",
+              isLast && "border-b",
+              // Phones and tablets: each question is its own card, tinted red while open
+              "max-lg:mb-3 max-lg:rounded-2xl max-lg:border-0 max-lg:px-4 sm:max-lg:px-6",
+              isOpen
+                ? "max-lg:bg-linear-to-b max-lg:from-[#FFF5F6] max-lg:to-white max-lg:shadow-[inset_0_0_0_1px_rgba(139,0,13,0.25),0_1.25rem_2.5rem_-1.75rem_rgba(139,0,13,0.45)]"
+                : "max-lg:bg-white max-lg:shadow-[inset_0_0_0_1px_#E4E4E7,0_0.75rem_1.5rem_-1.25rem_rgba(10,10,14,0.25)]",
+            )}
           >
             <button
               type="button"
               onClick={() => toggle(item.id)}
               aria-expanded={isOpen}
-              className="group grid w-full cursor-pointer grid-cols-[2.75rem_minmax(0,1fr)_2.5rem] items-center gap-4 py-6 text-left transition-colors focus-visible:outline-2 focus-visible:outline-ink sm:gap-5"
+              className="group grid w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)_2.25rem] items-center gap-3 py-4.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-ink sm:gap-5 lg:grid-cols-[2.75rem_minmax(0,1fr)_2.5rem] lg:py-6"
             >
               {/* Question Number */}
-              <span className="font-mono text-sm font-medium text-sky-deep">
+              <span
+                className={cn(
+                  "font-mono text-sm font-medium text-sky-deep",
+                  "max-lg:rounded-md max-lg:px-1.5 max-lg:py-0.5 max-lg:text-xs",
+                  isOpen ? "max-lg:bg-brand max-lg:text-white" : "max-lg:bg-sky-soft/25",
+                )}
+              >
                 {item.number}
               </span>
 
               {/* Question Title */}
-              <span className="font-display text-lg font-semibold leading-snug tracking-[-0.01em] text-ink transition-colors group-hover:text-brand sm:text-xl">
+              <span className="font-display text-base font-semibold leading-snug tracking-[-0.01em] text-ink transition-colors group-hover:text-brand sm:text-xl">
                 {item.question}
               </span>
 
               {/* Rotating +/- Circular Icon */}
               <span
                 aria-hidden="true"
-                className={`relative ml-auto flex h-10 w-10 items-center justify-center rounded-full transition-all duration-500 ease-out ${
+                className={`relative ml-auto flex size-9 items-center lg:size-10 justify-center rounded-full transition-all duration-500 ease-out ${
                   isOpen
                     ? "rotate-45 bg-brand text-white shadow-none"
                     : "bg-transparent text-ink shadow-[inset_0_0_0_1.5px_#A9CBEA] group-hover:shadow-[inset_0_0_0_1.5px_#4E9FD8]"
@@ -76,8 +90,9 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
               </span>
             </button>
 
-            {/* Answer Drawer */}
+            {/* Answer Drawer. inert keeps links in a closed answer out of the keyboard order */}
             <div
+              inert={!isOpen}
               className={`grid transition-[grid-template-rows,opacity] duration-400 ease-out ${
                 isOpen
                   ? "grid-rows-[1fr] opacity-100"
@@ -85,9 +100,9 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
               }`}
             >
               <div className="overflow-hidden">
-                <div className="pt-1 pr-4 pb-6.5 pl-11 sm:pl-[3.75rem] sm:pr-8">
-                  <p className="max-w-[40rem] font-sans text-base leading-relaxed text-body">
-                    {item.answer}
+                <div className="pt-0 pb-5 lg:pt-1 lg:pr-8 lg:pb-6.5 lg:pl-[3.75rem]">
+                  <p className="max-w-[40rem] font-sans text-[0.9375rem] leading-relaxed text-body lg:text-base">
+                    <FounderNameText text={item.answer} />
                   </p>
                 </div>
               </div>

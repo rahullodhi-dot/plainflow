@@ -3,7 +3,7 @@ import type { BlogArticleDetail } from "@/types";
 /** Body of /blog/open-vs-closed-ai. */
 export const openVsClosedAiDetail: BlogArticleDetail = {
   hero: {
-    eyebrow: "Open vs. closed AI",
+    eyebrow: "Open vs. closed AI models",
     lead: "Planned 1.9x.",
     highlight: "Spent 4.7x.",
     bars: [

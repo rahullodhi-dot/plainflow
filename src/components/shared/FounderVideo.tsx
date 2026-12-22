@@ -4,17 +4,18 @@ import { siteConfig } from "@/config/site";
 import { founderVideoContent } from "@/data/home";
 
 import { FounderVideoPlayer } from "./FounderVideoPlayer";
+import { FounderNameText } from "@/components/shared/FounderNameText";
 
 /**
  * Founder video section ("From the founder").
  *
- * Sits on the homepage after How it works and before the About the founder section.
+ * Used on the homepage (after the case studies) and on the founder's page.
  * Features an animated video player card with glowing aura,
  * poster preview, and founder credentials.
  *
  * All text and metadata come from src/data/home.ts (founderVideoContent).
  */
-export function FounderVideo() {
+export function FounderVideo({ linkFounder = true }: { linkFounder?: boolean }) {
   const { eyebrow, title, description, video, founder } = founderVideoContent;
 
   return (
@@ -33,6 +34,10 @@ export function FounderVideo() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 [background-image:radial-gradient(rgba(78,159,216,0.34)_1px,transparent_1.2px)] [background-size:1.625rem_1.625rem] [mask-image:radial-gradient(60%_55%_at_50%_62%,#000,transparent)]"
       />
+
+      {/* Phones and tablets: smaller, static glows behind the video */}
+      <div aria-hidden="true" className="pointer-events-none absolute top-[45%] -left-24 size-72 rounded-full bg-brand/15 blur-3xl lg:hidden" />
+      <div aria-hidden="true" className="pointer-events-none absolute top-[30%] -right-24 size-72 rounded-full bg-sky/25 blur-3xl lg:hidden" />
 
       {/* Ambient background glowing auras */}
       <div
@@ -56,13 +61,18 @@ export function FounderVideo() {
             </h2>
 
             <p className="mt-4 max-w-160 font-sans text-base text-body sm:mt-5 sm:text-lg sm:leading-relaxed">
-              {description}
+              <FounderNameText text={description} />
             </p>
           </div>
         </Reveal>
 
         <Reveal delay={150}>
-          <FounderVideoPlayer video={video} founder={founder} bookHref={siteConfig.bookDemoHref} />
+          <FounderVideoPlayer
+            video={video}
+            founder={founder}
+            bookHref={siteConfig.bookDemoHref}
+            linkFounder={linkFounder}
+          />
         </Reveal>
       </div>
     </section>

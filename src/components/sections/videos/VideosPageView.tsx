@@ -10,6 +10,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { VideoCard } from "@/components/sections/videos/VideoCard";
 import { VideoPlayerDialog } from "@/components/shared/VideoPlayerDialog";
 import type { VideoArticleLink, VideoLibraryItem, VideosPageContent } from "@/types";
+import { FounderNameText } from "@/components/shared/FounderNameText";
 
 interface VideosPageViewProps {
   content: VideosPageContent;
@@ -235,7 +236,7 @@ export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
               <span className="text-brand-bright">{content.cta.title.highlight}</span>
             </h2>
             <p className="mt-4 text-base leading-relaxed text-white/70 sm:text-[1.0625rem]">
-              {content.cta.description}
+              <FounderNameText text={content.cta.description} />
             </p>
           </div>
           <ButtonLink

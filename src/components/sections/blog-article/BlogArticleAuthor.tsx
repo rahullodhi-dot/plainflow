@@ -1,5 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 
+import { FounderNameText } from "@/components/shared/FounderNameText";
 import type { PublishedArticle } from "@/lib/blog";
 
 /**
@@ -21,9 +23,19 @@ export function BlogArticleAuthor({ article }: { article: PublishedArticle }) {
       />
       <div>
         <p className="font-mono text-xs font-semibold text-muted uppercase">Written by</p>
-        <p className="mt-1 font-display text-lg font-semibold text-ink">{author.name}</p>
+        <p className="mt-1 font-display text-lg font-semibold text-ink">
+          {author.profileHref ? (
+            <Link href={author.profileHref} className="transition-colors hover:text-brand">
+              {author.name}
+            </Link>
+          ) : (
+            author.name
+          )}
+        </p>
         <p className="font-sans text-xs text-muted">{author.role}</p>
-        <p className="mt-3 font-sans text-sm leading-relaxed text-body">{author.bio}</p>
+        <p className="mt-3 font-sans text-sm leading-relaxed text-body">
+          <FounderNameText text={author.bio} />
+        </p>
         {author.linkedInUrl && (
           <a
             href={author.linkedInUrl}

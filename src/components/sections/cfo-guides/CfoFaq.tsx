@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import type { CfoGuidesPageContent } from "@/types";
+import { FounderNameText } from "@/components/shared/FounderNameText";
 
 interface CfoFaqProps {
   faq: CfoGuidesPageContent["faq"];
@@ -43,7 +44,7 @@ export function CfoFaq({ faq }: CfoFaqProps) {
                   {card.title}
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-white/70">
-                  {card.description}
+                  <FounderNameText text={card.description} />
                 </p>
 
                 <div className="mt-4.5 flex flex-wrap items-center gap-4.5">

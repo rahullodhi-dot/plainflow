@@ -11,7 +11,7 @@ function isPublished(article: BlogArticleItem): article is PublishedArticle {
 /** Articles for the blog grid, without the featured one. Unwritten articles are left out. */
 export const gridArticles: PublishedArticle[] = blogContent.articles.filter(isPublished);
 
-/** Every article with its own page, the featured one first. */
+/** Every article with its own page, in reading order. The featured one comes first. */
 export const publishedArticles: PublishedArticle[] = [blogContent.featured, ...gridArticles];
 
 /** Filter tabs for the grid. Topics with no published article are left out. */

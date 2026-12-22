@@ -3,15 +3,15 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ClosingCta } from "@/components/sections/home/ClosingCta";
-import { FounderAbout } from "@/components/sections/home/FounderAbout";
-import { FounderVideo } from "@/components/sections/home/FounderVideo";
 import { Hero } from "@/components/sections/home/Hero";
 import { HomeStickyHeader } from "@/components/sections/home/HomeStickyHeader";
-import { HomeCaseStudies } from "@/components/sections/home/HomeCaseStudies";
+// Case studies are off the homepage for now (team decision). To bring them back, uncomment
+// this import and <HomeCaseStudies /> below.
+// import { HomeCaseStudies } from "@/components/sections/home/HomeCaseStudies";
 import { HomeFaq } from "@/components/sections/home/HomeFaq";
-import { NameBand } from "@/components/sections/home/NameBand";
 import { HowItWorks } from "@/components/sections/home/how-it-works/HowItWorks";
 import { HomeScrollStage } from "@/components/sections/home/scroll-zoom/HomeScrollStage";
+import { FounderVideo } from "@/components/shared/FounderVideo";
 import { WhyPlainflow } from "@/components/sections/home/WhyPlainflow";
 
 export const metadata: Metadata = {
@@ -42,11 +42,14 @@ export default function HomePage() {
           howItWorks={<HowItWorks bare />}
         />
         <HomeStickyHeader />
-        <FounderVideo />
-        <FounderAbout />
+        {/*
+          Order follows Homepage Copy v2, except How it works stays straight after the hero:
+          the desktop scroll zoom lands on it. The name band moved to About, and the founder
+          bio to his own page (/about/naveen-agnihotri).
+        */}
         <WhyPlainflow />
-        <HomeCaseStudies />
-        <NameBand />
+        {/* <HomeCaseStudies /> */}
+        <FounderVideo />
         <HomeFaq />
         <ClosingCta />
       </main>

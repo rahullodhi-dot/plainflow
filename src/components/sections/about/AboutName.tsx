@@ -1,18 +1,17 @@
 import { Fragment } from "react";
 
 import { Reveal } from "@/components/ui/Reveal";
-import { nameBandContent } from "@/data/home";
+import type { NameBandContent } from "@/types";
 
 /**
  * Blue gradient band that explains the name ("Plain first. Then flow.").
- * Sits on the homepage between the case studies and the FAQ.
- * Text comes from nameBandContent in src/data/home.ts.
+ * Sits on the About page after the story. Text comes from aboutContent.name in src/data/about.ts.
  */
-export function NameBand() {
-  const { eyebrow, titleLines, description } = nameBandContent;
+export function AboutName({ content }: { content: NameBandContent }) {
+  const { eyebrow, titleLines, description } = content;
 
   return (
-    <section aria-labelledby="name-band-title" className="bg-white pt-14 sm:pt-20 lg:pt-28">
+    <section aria-labelledby="name-band-title" className="bg-white pb-16 sm:pb-20 lg:pb-24">
       <div className="mx-auto max-w-240 px-5 sm:px-10 lg:max-w-360 lg:px-20">
         <Reveal>
           <div

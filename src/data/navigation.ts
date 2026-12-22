@@ -12,25 +12,51 @@ export const mainNavigation: NavItem[] = [
     label: "Resources",
     href: "/cfo-guides",
     children: [
-      { label: "CFO Guides", href: "/cfo-guides" },
-      { label: "Videos", href: "/videos" },
-      { label: "FAQ", href: "/faq" },
+      {
+        label: "CFO Guides",
+        href: "/cfo-guides",
+        description: "Practical reading for finance leaders",
+        icon: "book-open",
+      },
+      {
+        label: "Videos",
+        href: "/videos",
+        description: "Watch walkthroughs and explainers",
+        icon: "video",
+      },
+      {
+        label: "FAQ",
+        href: "/faq",
+        description: "Quick answers to common questions",
+        icon: "help-circle",
+      },
     ],
   },
   {
     label: "Blog",
     href: "/blog",
-    // Short names for the published articles. Add a line here when a new article goes live.
-    // Kept as plain links, because importing the blog data would send every article's text
-    // to the browser with the homepage header.
+    menuStyle: "featured",
+    menuLabels: {
+      featured: "Featured",
+      featuredCta: "Read the article",
+      list: "Latest reading",
+    },
+    // Short names for the published articles, in reading order. The first one is the
+    // featured card. Add a line here when a new article goes live. Kept as plain links,
+    // because importing the blog data would send every article's text to the browser
+    // with the homepage header.
     children: [
-      { label: "All articles", href: "/blog" },
-      { label: "Open vs. closed AI", href: "/blog/open-vs-closed-ai" },
-      { label: "Why AI pilots fail in finance", href: "/blog/why-ai-pilots-fail-in-finance" },
-      { label: "A new CFO’s first 100 days", href: "/blog/new-cfo-first-100-days" },
-      { label: "The cost of a slow close", href: "/blog/cost-of-slow-month-end-close" },
-      { label: "Can AI be trusted with numbers?", href: "/blog/can-ai-be-trusted-with-financial-numbers" },
+      { label: "A new CFO’s first 100 days", href: "/blog/new-cfo-first-100-days", category: "CFO role" },
+      { label: "The cost of a slow close", href: "/blog/cost-of-slow-month-end-close", category: "Month-end close" },
+      { label: "Why AI pilots fail in finance", href: "/blog/why-ai-pilots-fail-in-finance", category: "AI in finance" },
+      {
+        label: "Can AI be trusted with numbers?",
+        href: "/blog/can-ai-be-trusted-with-financial-numbers",
+        category: "AI in finance",
+      },
+      { label: "Open vs. closed AI models", href: "/blog/open-vs-closed-ai", category: "AI in finance" },
     ],
+    allLink: { label: "View all articles", href: "/blog" },
   },
   { label: "About", href: "/about" },
 ];
@@ -40,26 +66,28 @@ export const mainNavigation: NavItem[] = [
  * Sourced directly from Footer.dc.html in the design prototype.
  */
 export const footerContent: FooterContent = {
-  tagline: "Complexity untangled.",
+  tagline: "Consolidation, reporting and automation for multi-entity groups.",
   description:
-    "AI-first financial consolidation for large, multi-entity organizations.",
+    "AI agents that run inside your systems and handle the exceptions your procedure never mentioned.",
   services: {
     title: "Services",
     links: [
-      { label: "Financial insights", href: "/product-and-solutions" },
-      { label: "Automated consolidations", href: "/product-and-solutions" },
-      { label: "Data analysis", href: "/product-and-solutions" },
-      { label: "Enterprise AI solutions", href: "/product-and-solutions" },
+      { label: "Consolidation and intercompany", href: "/product-and-solutions#uc-interco" },
+      { label: "Financial statements and disclosures", href: "/product-and-solutions#uc-audit" },
+      { label: "Reconciliation and close", href: "/product-and-solutions#uc-close" },
+      { label: "Payables, payroll and treasury", href: "/product-and-solutions" },
+      { label: "Management and investor reporting", href: "/product-and-solutions#uc-board" },
     ],
   },
+  // Privacy and Terms from the copy doc are left out until those pages exist
   company: {
     title: "Company",
     links: [
       { label: "How it works", href: "/#how-it-works" },
       { label: "Case studies", href: "/case-studies" },
-      { label: "Contact", href: "/contact" },
-      { label: "About", href: "/about" },
       { label: "FAQ", href: "/faq" },
+      { label: "About", href: "/about" },
+      { label: "Contact", href: "/#contact" },
     ],
   },
   contact: {
@@ -68,10 +96,13 @@ export const footerContent: FooterContent = {
     ctaHref: siteConfig.bookDemoHref,
     email: "info@plainflow.ai",
   },
-  copyright: "© 2026 Plainflow",
+  copyright: "© 2026 Plainflow Solutions Pte. Ltd. Singapore.",
   compliance: {
-    code: "SOC 2",
+    code: "SOC 2 Type II",
     text: "compliant",
   },
-  social: [],
+  social: [
+    { label: "Plainflow on LinkedIn", href: "https://www.linkedin.com/company/plainflow-ai/", icon: "linkedin" },
+    { label: "Plainflow on YouTube", href: "https://www.youtube.com/@PlainflowAI", icon: "youtube" },
+  ],
 };

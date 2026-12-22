@@ -20,7 +20,7 @@ interface SolutionsHeroProps {
  */
 export function SolutionsHero({ hero, useCases }: SolutionsHeroProps) {
   return (
-    <section className="relative overflow-hidden contain-paint bg-ink pt-14 pb-20 text-white sm:pt-16 sm:pb-24 lg:pt-[4.5rem] lg:pb-[5.5rem]">
+    <section className="relative overflow-hidden contain-paint bg-ink pt-12 pb-14 text-white sm:pt-16 sm:pb-24 lg:pt-[4.5rem] lg:pb-[5.5rem]">
       {/* Bottom accent gradient strip */}
       <div
         aria-hidden="true"
@@ -40,7 +40,7 @@ export function SolutionsHero({ hero, useCases }: SolutionsHeroProps) {
       />
 
       <div className="relative z-10 mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-20">
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,1fr)_37.5rem] lg:gap-18">
+        <div className="grid grid-cols-1 items-center gap-10 sm:gap-14 lg:grid-cols-[minmax(0,1fr)_37.5rem] lg:gap-18">
           {/* Left Column: Heading and CTAs */}
           <Reveal immediate>
             <div>
@@ -48,24 +48,27 @@ export function SolutionsHero({ hero, useCases }: SolutionsHeroProps) {
                 {hero.eyebrow}
               </Eyebrow>
 
-              <h1 className="mt-5 font-display text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl lg:text-[4rem] lg:leading-[1.05]">
+              <h1 className="mt-5 font-display text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
                 <span className="block">{hero.title.line1}</span>
                 <span className="block text-brand-bright">{hero.title.line2}</span>
                 <span className="block text-brand-bright">{hero.title.line3}</span>
               </h1>
 
-              <p className="mt-6 max-w-[32.5rem] font-sans text-base leading-relaxed text-white/75 sm:text-lg">
-                {hero.description}
-              </p>
+              <div className="mt-6 max-w-[32.5rem] space-y-3.5 font-sans text-base leading-relaxed text-white/75 sm:text-lg lg:space-y-3 lg:text-base">
+                {hero.description.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              {/* Stacked and full width on phones, side by side from tablet up */}
+              <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                 <ButtonLink
                   href={hero.primaryCta.href}
                   variant="primary"
                   shape="pill"
                   size="md"
                   withArrow
-                  className="h-13 px-6 text-[0.9375rem]"
+                  className="min-h-13 px-6 text-[0.9375rem]"
                 >
                   {hero.primaryCta.label}
                 </ButtonLink>
@@ -75,7 +78,7 @@ export function SolutionsHero({ hero, useCases }: SolutionsHeroProps) {
                   variant="secondary"
                   shape="pill"
                   size="md"
-                  className="h-13 border-white/35 px-6 text-[0.9375rem] text-white shadow-none hover:bg-white/10 hover:shadow-none before:hidden"
+                  className="min-h-13 px-6 text-[0.9375rem] text-white shadow-[inset_0_0_0_0.09375rem_rgba(255,255,255,0.35)] hover:bg-white/10 hover:shadow-[inset_0_0_0_0.09375rem_rgba(255,255,255,0.7)] before:hidden"
                 >
                   {hero.secondaryCta.label}
                 </ButtonLink>
@@ -85,17 +88,21 @@ export function SolutionsHero({ hero, useCases }: SolutionsHeroProps) {
 
           {/* Right Column: "I need to solve…" quick-jump grid */}
           <Reveal immediate delay={100}>
-            <div className="rounded-[1.625rem] border border-white/10 bg-white/[0.03] p-6 shadow-2xl backdrop-blur-md sm:p-7">
-              <p className="mb-4 font-mono text-xs font-medium tracking-[0.08em] text-white/60 uppercase">
+            {/* Phones: a plain index list with dividers. Tablet and desktop: a glass card of tiles. */}
+            <div className="sm:rounded-[1.625rem] sm:border sm:border-white/10 sm:bg-white/[0.03] sm:p-7 sm:shadow-2xl sm:backdrop-blur-md">
+              <p className="mb-3 font-mono sm:mb-4 text-xs font-medium tracking-[0.08em] text-white/60 uppercase">
                 {hero.quickSolveHeading}
               </p>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 border-t border-white/12 sm:grid-cols-2 sm:gap-3 sm:border-t-0">
                 {useCases.map((uc) => (
                   <a
                     key={uc.id}
                     href={`#${uc.id}`}
-                    className="group grid grid-cols-[2.25rem_minmax(0,1fr)_1.25rem] items-center gap-x-3 gap-y-1 rounded-[1.125rem] border border-sky-soft/20 bg-white/[0.05] p-4 text-left transition-all duration-300 hover:-translate-y-1 hover:border-sky-soft/60 hover:bg-white/10"
+                    className={
+                      "group grid grid-cols-[2rem_minmax(0,1fr)_1.25rem] items-center gap-x-3 gap-y-0.5 border-b border-white/12 py-3.5 text-left transition-all duration-300 " +
+                      "sm:grid-cols-[2.25rem_minmax(0,1fr)_1.25rem] sm:gap-y-1 sm:rounded-[1.125rem] sm:border sm:border-sky-soft/20 sm:bg-white/[0.05] sm:p-4 sm:hover:-translate-y-1 sm:hover:border-sky-soft/60 sm:hover:bg-white/10"
+                    }
                   >
                     <span className="row-span-2 font-mono text-xs font-medium text-sky-soft">
                       {uc.number}

@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { FaqCategory, FaqItem, FaqPageContent } from "@/types";
+import { FounderNameText } from "@/components/shared/FounderNameText";
 
 interface FaqPageViewProps {
   content: FaqPageContent;
@@ -75,6 +76,8 @@ function FaqQuestion({
       <div
         id={answerId}
         aria-hidden={!isOpen}
+        // Keeps the founder link in a closed answer out of the keyboard order
+        inert={!isOpen}
         className={`grid transition-[grid-template-rows,opacity] duration-400 ease-out ${
           isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         }`}
@@ -82,7 +85,7 @@ function FaqQuestion({
         <div className="overflow-hidden">
           <div className="pt-1 pr-0 pb-5 pl-[2.625rem] sm:pr-8 sm:pb-6.5 sm:pl-[3.75rem]">
             <p className="max-w-[40rem] font-sans text-[0.9375rem] leading-relaxed text-body sm:text-base">
-              {item.answer}
+              <FounderNameText text={item.answer} />
             </p>
           </div>
         </div>
@@ -206,7 +209,7 @@ export function FaqPageView({ content }: FaqPageViewProps) {
         {content.supportCard.title}
       </h2>
       <p className="mt-1.5 text-sm leading-relaxed text-white/70">
-        {content.supportCard.description}
+        <FounderNameText text={content.supportCard.description} />
       </p>
       <div className="mt-4.5">
         <ButtonLink

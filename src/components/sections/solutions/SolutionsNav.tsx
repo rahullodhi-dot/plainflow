@@ -43,7 +43,7 @@ export function SolutionsNav({ useCases }: SolutionsNavProps) {
   return (
     <nav
       aria-label="Use cases"
-      className="sticky top-18 z-20 border-b border-sky-soft/60 bg-white/95 backdrop-blur-md transition-all duration-300"
+      className="sticky top-16 z-20 sm:top-18 border-b border-sky-soft/60 bg-white/95 backdrop-blur-md transition-all duration-300"
     >
       <div className="mx-auto flex max-w-[90rem] gap-2 overflow-x-auto px-5 py-3 scrollbar-none sm:px-8 lg:px-20">
         {useCases.map((uc) => {

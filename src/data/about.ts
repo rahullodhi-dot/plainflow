@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { founderPageHref } from "@/data/founder";
 import type { AboutPageContent } from "@/types";
 
 export const aboutContent: AboutPageContent = {
@@ -42,8 +43,15 @@ export const aboutContent: AboutPageContent = {
     founder: {
       name: "Naveen Agnihotri",
       role: "Founder & CEO, Plainflow",
-      avatar: "/images/blog/author-naveen.webp",
+      avatar: "/images/naveen-agnihotri.webp",
+      profileHref: founderPageHref,
     },
+  },
+  name: {
+    eyebrow: "Our name",
+    titleLines: ["Plain first.", "Then flow."],
+    description:
+      "Plain is understanding how the work really gets done: the exceptions, the workarounds and the judgement calls nobody wrote down. Flow is what happens once that is understood. The agents take the matching, chasing and re-keying, and your people keep the judgement.",
   },
   principles: {
     eyebrow: "Our core principles",
@@ -86,8 +94,9 @@ export const aboutContent: AboutPageContent = {
       {
         name: "Naveen Agnihotri",
         role: "Founder & CEO",
-        avatar: "/images/blog/author-naveen.webp",
-        bio: "Former finance systems lead and entrepreneur dedicated to solving enterprise financial consolidation and automated close workflows.",
+        avatar: "/images/naveen-agnihotri.webp",
+        profileHref: founderPageHref,
+        bio: "AI entrepreneur and investor, building technology companies since 2005. PhD from Columbia University, with research at MIT.",
       },
       {
         name: "Plainflow Finance Practice",
