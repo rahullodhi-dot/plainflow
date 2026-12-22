@@ -23,7 +23,7 @@ export function CaseStudyResults({ labels, detail }: CaseStudyResultsProps) {
           </Eyebrow>
           <h2
             id="results-title"
-            className="mt-3.5 max-w-[56.25rem] font-display text-[1.625rem] leading-[1.25] font-semibold tracking-[-0.02em] text-balance text-ink lg:text-[2.125rem]"
+            className="mt-3.5 max-w-[56.25rem] font-display text-[1.625rem] leading-[1.25] font-semibold tracking-[-0.02em] text-balance text-ink sm:text-[2.125rem] lg:text-4xl"
           >
             {detail.outcomeStatement}
           </h2>

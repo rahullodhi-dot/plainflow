@@ -28,11 +28,11 @@ export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
   const featuredVideo = content.videos[0];
 
   const longVideos = useMemo(
-    () => content.videos.filter((video) => video.kind === "Long-form"),
+    () => content.videos.filter((video) => video.kind === "Explainer"),
     [content.videos],
   );
   const shortVideos = useMemo(
-    () => content.videos.filter((video) => video.kind === "Short"),
+    () => content.videos.filter((video) => video.kind === "Quick take"),
     [content.videos],
   );
   const showLong = filter !== "short";
@@ -79,7 +79,7 @@ export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
             >
               {content.hero.eyebrow}
             </Eyebrow>
-            <h1 className="animate-fade-up mt-5 font-display text-[2.5rem] leading-[1.06] font-semibold tracking-[-0.03em] text-white [animation-delay:100ms] sm:text-5xl lg:mt-[1.375rem] lg:text-[4.25rem] lg:leading-[1.04]">
+            <h1 className="animate-fade-up mt-5 font-display text-[2.5rem] leading-[1.06] font-semibold tracking-[-0.03em] text-white [animation-delay:100ms] sm:text-5xl lg:mt-[1.375rem] lg:text-[4rem] lg:leading-[1.06]">
               {content.hero.title.lead}{" "}
               <span className="text-brand-bright">{content.hero.title.highlight}</span>
             </h1>
@@ -231,7 +231,7 @@ export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
             className="absolute inset-0 bg-[radial-gradient(60%_120%_at_100%_0%,rgba(139,0,13,0.55),transparent_70%),linear-gradient(180deg,rgba(8,8,12,0.72),rgba(5,5,8,0.86))]"
           />
           <div className="relative max-w-[45rem]">
-            <h2 className="font-display text-[1.875rem] leading-[1.12] font-semibold tracking-[-0.025em] sm:text-4xl lg:text-[2.5rem] lg:leading-[1.1]">
+            <h2 className="font-display text-[1.875rem] leading-[1.12] font-semibold tracking-[-0.025em] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
               {content.cta.title.lead}{" "}
               <span className="text-brand-bright">{content.cta.title.highlight}</span>
             </h2>

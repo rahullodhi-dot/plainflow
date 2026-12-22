@@ -17,14 +17,14 @@ export function AboutName({ content }: { content: NameBandContent }) {
           <div
             className={
               "grid gap-4 rounded-[1.375rem] bg-linear-135 from-sky-soft to-sky p-7 text-[#111111] " +
-              "sm:p-10 lg:grid-cols-[minmax(0,1fr)_25rem] lg:items-end lg:gap-16 lg:rounded-[1.75rem] lg:px-18 lg:py-16"
+              "sm:p-10 lg:gap-5 lg:rounded-[1.75rem] lg:px-18 lg:py-16"
             }
           >
             <div>
               <p className="font-mono text-xs font-medium tracking-[0.08em] uppercase">{eyebrow}</p>
               <h2
                 id="name-band-title"
-                className="mt-3.5 font-display text-[2rem] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[2.75rem] lg:mt-5 lg:text-[3.5rem] lg:leading-[1.08] lg:tracking-[-0.025em]"
+                className="mt-3.5 font-display text-[1.875rem] leading-[1.12] font-semibold tracking-[-0.02em] sm:text-4xl lg:mt-5 lg:text-[2.75rem] lg:leading-[1.12] lg:tracking-[-0.025em]"
               >
                 {titleLines.map((line, index) => (
                   <Fragment key={line}>
@@ -35,7 +35,7 @@ export function AboutName({ content }: { content: NameBandContent }) {
                 ))}
               </h2>
             </div>
-            <p className="text-base leading-[1.65] sm:text-[1.0625rem]">{description}</p>
+            <p className="max-w-160 text-base leading-[1.65] sm:text-[1.0625rem]">{description}</p>
           </div>
         </Reveal>
       </div>

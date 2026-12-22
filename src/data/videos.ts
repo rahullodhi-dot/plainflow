@@ -4,12 +4,12 @@ import type { VideosPageContent } from "@/types";
 /** Video library content, including the Google Drive source for each talk. */
 export const videosPageContent: VideosPageContent = {
   metadata: {
-    title: "Videos",
+    title: "Founder Talks",
     description:
       "Talks from Plainflow founder Naveen Agnihotri on AI, finance teams, and the real work of the close.",
   },
   hero: {
-    eyebrow: "Videos",
+    eyebrow: "Founder Talks",
     title: {
       lead: "Finance, explained",
       highlight: "plainly.",
@@ -18,7 +18,7 @@ export const videosPageContent: VideosPageContent = {
       "Talks from our founder on AI, finance teams and the real work of the close. Pick one and press play.",
     watchLabel: "Watch the talk",
     playAction: "Play",
-    videoCountLabel: "{count} videos · {long} long-form · {short} short",
+    videoCountLabel: "{count} talks · {long} explainers · {short} quick takes",
     thumbnail: {
       src: "/images/videos-featured-naveen-agnihotri.webp",
       alt: "Featured talk: What every finance person should know, with Naveen Agnihotri, Founder and CEO of Plainflow",
@@ -31,12 +31,12 @@ export const videosPageContent: VideosPageContent = {
     title: "Every video, in one place.",
     filterLabel: "Filter videos",
     allLabel: "All",
-    longLabel: "Long-form",
-    shortLabel: "Short",
-    longSectionTitle: "Long-form talks",
+    longLabel: "Explainers",
+    shortLabel: "Quick Takes",
+    longSectionTitle: "Explainers",
     longSectionCountLabel: "{count} talks",
-    shortSectionTitle: "Shorts",
-    shortSectionCountLabel: "{count} quick takes",
+    shortSectionTitle: "Quick Takes",
+    shortSectionCountLabel: "{count} talks",
     watchCardLabel: "Watch",
   },
   cta: {
@@ -57,7 +57,7 @@ export const videosPageContent: VideosPageContent = {
   videos: [
     {
       id: "L1",
-      kind: "Long-form",
+      kind: "Explainer",
       title: "What every finance person should know",
       titleLead: "What every finance person should",
       titleHighlight: "know",
@@ -68,7 +68,7 @@ export const videosPageContent: VideosPageContent = {
     },
     {
       id: "L2",
-      kind: "Long-form",
+      kind: "Explainer",
       title: "What is the right AI finance stack today?",
       titleLead: "What is the right AI finance",
       titleHighlight: "stack",
@@ -80,7 +80,7 @@ export const videosPageContent: VideosPageContent = {
     },
     {
       id: "L3",
-      kind: "Long-form",
+      kind: "Explainer",
       title: "Why self-serve tools don’t work",
       titleLead: "Why self-serve tools",
       titleHighlight: "don’t work",
@@ -91,7 +91,7 @@ export const videosPageContent: VideosPageContent = {
     },
     {
       id: "S1",
-      kind: "Short",
+      kind: "Quick take",
       title: "The CFO’s real prize",
       titleLead: "The CFO’s real",
       titleHighlight: "prize",
@@ -102,7 +102,7 @@ export const videosPageContent: VideosPageContent = {
     },
     {
       id: "S2",
-      kind: "Short",
+      kind: "Quick take",
       title: "One question that beats open vs. closed models",
       titleLead: "One question that beats",
       titleHighlight: "open vs. closed",
@@ -114,7 +114,7 @@ export const videosPageContent: VideosPageContent = {
     },
     {
       id: "S4",
-      kind: "Short",
+      kind: "Quick take",
       title: "Self-serve tools aren’t always the answer",
       titleLead: "Self-serve tools aren’t always the",
       titleHighlight: "answer",
@@ -125,7 +125,7 @@ export const videosPageContent: VideosPageContent = {
     },
     {
       id: "S6",
-      kind: "Short",
+      kind: "Quick take",
       title: "Four costs",
       titleLead: "Four",
       titleHighlight: "costs",
@@ -136,7 +136,7 @@ export const videosPageContent: VideosPageContent = {
     },
     {
       id: "S7",
-      kind: "Short",
+      kind: "Quick take",
       title: "Don’t buy AI. Rent the model, own the data.",
       titleLead: "Don’t buy AI. Rent the model, own the",
       titleHighlight: "data.",
@@ -147,7 +147,7 @@ export const videosPageContent: VideosPageContent = {
     },
     {
       id: "S8",
-      kind: "Short",
+      kind: "Quick take",
       title: "What walks out the door when your finance team leaves",
       titleLead: "What walks out the door when your finance",
       titleHighlight: "team leaves",
@@ -158,7 +158,7 @@ export const videosPageContent: VideosPageContent = {
     },
     {
       id: "S10",
-      kind: "Short",
+      kind: "Quick take",
       title: "A login isn’t a solution",
       titleLead: "A login isn’t a",
       titleHighlight: "solution",
@@ -169,7 +169,7 @@ export const videosPageContent: VideosPageContent = {
     },
     {
       id: "S12",
-      kind: "Short",
+      kind: "Quick take",
       title: "Automation isn’t the product. Impact is.",
       titleLead: "Automation isn’t the product.",
       titleHighlight: "Impact",
@@ -181,7 +181,7 @@ export const videosPageContent: VideosPageContent = {
     },
     {
       id: "S13",
-      kind: "Short",
+      kind: "Quick take",
       title: "Not just your SOP: how your finance actually works",
       titleLead: "Not just your SOP: how your finance",
       titleHighlight: "actually works",

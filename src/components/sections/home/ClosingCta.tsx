@@ -95,7 +95,7 @@ export function ClosingCta() {
           )}
 
           {/* Headline */}
-          <h2 className="mx-auto max-w-250 font-display text-[2.5rem] leading-[1.15] font-semibold tracking-[-0.015em] text-white sm:text-5xl lg:text-[3.125rem] lg:leading-[1.2]">
+          <h2 className="mx-auto max-w-250 font-display text-[2.5rem] leading-[1.15] font-semibold tracking-[-0.015em] text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.14]">
             {title.lead}{" "}
             <span className="inline-block rounded-[0.2em] bg-brand px-[0.22em] pb-[0.06em] text-white shadow-[0_0.625rem_1.625rem_-0.5rem_rgba(179,18,30,0.7),inset_0_0.0625rem_0_rgba(255,255,255,0.25)]">
               {title.badge}

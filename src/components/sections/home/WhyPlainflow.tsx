@@ -22,23 +22,23 @@ export function WhyPlainflow() {
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-line" />
 
       <div className="mx-auto max-w-240 px-5 sm:px-10 lg:max-w-360 lg:px-20">
-        {/* Heading on the left, intro on the right from desktop up */}
+        {/* Eyebrow, heading and intro stacked on the left */}
         <Reveal>
-          <div className="lg:flex lg:items-end lg:justify-between lg:gap-16">
+          <div>
             <div>
               <Eyebrow dashes="start">{eyebrow}</Eyebrow>
               <h2
                 id="why-title"
                 className={
-                  "mt-3.5 max-w-180 font-display text-[1.75rem] leading-[1.28] font-semibold tracking-[-0.01em] text-balance text-ink " +
-                  "sm:text-[2.5rem] lg:mt-5 lg:text-[2.875rem] lg:leading-[1.15] lg:tracking-[-0.015em]"
+                  "mt-3.5 max-w-180 font-display text-[1.875rem] leading-[1.2] font-semibold tracking-[-0.01em] text-balance text-ink " +
+                  "sm:text-4xl lg:mt-5 lg:text-[2.75rem] lg:leading-[1.12] lg:tracking-[-0.015em]"
                 }
               >
                 {title.lead} <span className="text-brand">{title.highlight}</span>
                 {title.end}
               </h2>
             </div>
-            <p className="mt-3.5 max-w-140 text-base leading-[1.6] text-body sm:text-[1.0625rem] lg:mt-0 lg:max-w-115 lg:leading-[1.65]">
+            <p className="mt-3.5 max-w-140 text-base leading-[1.6] text-body sm:text-[1.0625rem] lg:mt-4 lg:max-w-160 lg:leading-[1.65]">
               {description}
             </p>
           </div>

@@ -88,7 +88,7 @@ export function CaseStudyCard({ study, index }: CaseStudyCardProps) {
               </p>
 
               {/* Heading */}
-              <h2 className="mt-4 lg:mt-[1.125rem] font-display text-[1.875rem] font-semibold tracking-[-0.02em] leading-[1.16] text-ink sm:text-[2.375rem] lg:text-[2.5rem] lg:leading-[1.12]">
+              <h2 className="mt-4 lg:mt-[1.125rem] font-display text-[1.875rem] font-semibold tracking-[-0.02em] leading-[1.16] text-ink sm:text-4xl lg:text-[2.5rem] lg:leading-[1.12]">
                 {study.heading}
               </h2>
 

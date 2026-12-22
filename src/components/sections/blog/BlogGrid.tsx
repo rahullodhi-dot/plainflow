@@ -61,7 +61,7 @@ export function BlogGrid({ categories, articles }: BlogGridProps) {
               <Eyebrow dashes="start" dashClassName="bg-sky" className="text-sky-dark">
                 Latest articles
               </Eyebrow>
-              <h2 className="mt-3.5 lg:mt-[1.125rem] font-display text-[1.75rem] font-semibold leading-[1.28] tracking-[-0.01em] text-ink sm:text-[2.5rem] lg:text-5xl lg:leading-[1.2] lg:tracking-[-0.015em]">
+              <h2 className="mt-3.5 lg:mt-[1.125rem] font-display text-[1.875rem] font-semibold leading-[1.2] tracking-[-0.01em] text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12] lg:tracking-[-0.015em]">
                 Fresh from the team.
               </h2>
             </div>

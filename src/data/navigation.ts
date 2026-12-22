@@ -19,9 +19,9 @@ export const mainNavigation: NavItem[] = [
         icon: "book-open",
       },
       {
-        label: "Videos",
+        label: "Founder Talks",
         href: "/videos",
-        description: "Watch walkthroughs and explainers",
+        description: "Explainers and quick takes from our founder",
         icon: "video",
       },
       {

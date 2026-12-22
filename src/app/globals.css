@@ -469,6 +469,24 @@
     @apply font-display;
   }
 
+  /*
+    Body paragraphs are justified across the site. Hyphens keep the word gaps even on
+    narrow phone columns. A text-center or text-left class on a paragraph still wins,
+    because utilities sit above this base layer.
+    Inside a centered block (text-center, sm:text-center and so on) a paragraph follows
+    its parent instead, so the hero and the Book a demo banners stay centered.
+  */
+  p {
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  /* Headline-style paragraphs (display font) and mono labels are short, so they stay unjustified */
+  :where([class*="text-center"]) p,
+  p:where(.font-display, .font-mono) {
+    text-align: inherit;
+  }
+
   /* One consistent keyboard focus ring across the whole site */
   a:focus-visible,
   button:focus-visible {

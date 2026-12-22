@@ -373,7 +373,7 @@ export interface FaqPageContent {
 /** Video entry displayed in the video library. */
 export interface VideoLibraryItem {
   id: string;
-  kind: "Long-form" | "Short";
+  kind: "Explainer" | "Quick take";
   title: string;
   titleLead: string;
   titleHighlight: string;

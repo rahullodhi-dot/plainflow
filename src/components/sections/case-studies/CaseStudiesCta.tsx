@@ -54,7 +54,7 @@ export function CaseStudiesCta({ cta, variant = "index" }: CaseStudiesCtaProps) 
                   </Eyebrow>
                 </div>
 
-                <h2 className="mt-4 font-display text-[1.875rem] leading-[1.15] font-semibold tracking-[-0.025em] text-white lg:mt-[1.375rem] lg:text-[3.375rem] lg:leading-[1.1]">
+                <h2 className="mt-4 font-display text-[1.875rem] leading-[1.15] font-semibold tracking-[-0.025em] text-white lg:mt-[1.375rem] lg:text-[3.25rem] lg:leading-[1.12]">
                   {title}
                 </h2>
 

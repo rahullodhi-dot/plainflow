@@ -86,7 +86,7 @@ export function BlogArticleHeader({
 
           {/* Article Main Headline */}
           <div className="mt-6 max-w-[62.5rem]">
-            <h1 className="font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[3.75rem]">
+            <h1 className="font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[3.5rem]">
               {title}
             </h1>
 

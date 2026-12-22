@@ -22,18 +22,18 @@ export function SolutionsPillars({ pillars }: SolutionsPillarsProps) {
     <section className="relative overflow-hidden contain-paint bg-ink py-16 text-white sm:py-24 lg:py-[6.5rem]">
       <div className="relative z-10 mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-20">
         <Reveal>
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+          <div className="flex flex-col gap-4">
             <div>
               <Eyebrow dashes="start" dashClassName="bg-brand-bright" className="text-sky-soft">
                 {pillars.eyebrow}
               </Eyebrow>
 
-              <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.02em] text-white sm:text-4xl lg:mt-4.5 lg:text-[3rem] lg:leading-[1.1]">
+              <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.02em] text-white sm:text-4xl lg:mt-4.5 lg:text-[2.75rem] lg:leading-[1.12]">
                 {pillars.title}
               </h2>
             </div>
 
-            <p className="max-w-[25rem] font-sans text-base leading-relaxed text-white/75 sm:text-[1.0625rem]">
+            <p className="max-w-160 font-sans text-base leading-relaxed text-white/75 sm:text-[1.0625rem]">
               {pillars.description}
             </p>
           </div>

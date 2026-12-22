@@ -52,7 +52,7 @@ export function SolutionsCta({ cta }: SolutionsCtaProps) {
                 </Eyebrow>
               </div>
 
-              <h2 className="mt-5 font-display text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl lg:text-[3.5rem] lg:leading-[1.05]">
+              <h2 className="mt-5 font-display text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl lg:text-[3.25rem] lg:leading-[1.12]">
                 {cta.title}
               </h2>
 

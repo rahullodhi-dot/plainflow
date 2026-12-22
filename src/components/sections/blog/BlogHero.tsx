@@ -32,7 +32,7 @@ export function BlogHero({ hero, topArticles, articlesCount, topicsCount }: Blog
                 {eyebrow}
               </Eyebrow>
 
-              <h1 className="mt-[0.875rem] lg:mt-[1.375rem] font-display text-[2.25rem] font-semibold leading-[1.18] tracking-[-0.015em] text-ink sm:text-[3.25rem] lg:text-[4rem] lg:leading-[1.12] lg:tracking-[-0.02em]">
+              <h1 className="mt-[0.875rem] lg:mt-[1.375rem] font-display text-[2.5rem] font-semibold leading-[1.1] tracking-[-0.015em] text-ink sm:text-5xl lg:text-[4rem] lg:leading-[1.12] lg:tracking-[-0.02em]">
                 {title.lead}{" "}
                 <span className="text-brand">{title.highlight}</span>
               </h1>

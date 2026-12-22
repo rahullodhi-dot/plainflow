@@ -71,7 +71,7 @@ export function CaseStudyDetailHero({ study }: CaseStudyDetailHeroProps) {
                     {company}
                   </Eyebrow>
 
-                  <h1 className="mt-4 lg:mt-5 font-display text-[2.25rem] leading-[1.12] font-semibold tracking-[-0.02em] text-white sm:text-[3.125rem] lg:leading-[1.08] lg:tracking-[-0.025em] text-balance">
+                  <h1 className="mt-4 lg:mt-5 font-display text-[2.25rem] leading-[1.12] font-semibold tracking-[-0.02em] text-white sm:text-[3.125rem] lg:text-[3.5rem] lg:leading-[1.08] lg:tracking-[-0.025em] text-balance">
                     {heading}
                   </h1>
 

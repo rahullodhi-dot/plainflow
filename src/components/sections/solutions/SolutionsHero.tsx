@@ -48,7 +48,7 @@ export function SolutionsHero({ hero, useCases }: SolutionsHeroProps) {
                 {hero.eyebrow}
               </Eyebrow>
 
-              <h1 className="mt-5 font-display text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
+              <h1 className="mt-5 font-display text-[2.5rem] leading-[1.08] font-semibold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
                 <span className="block">{hero.title.line1}</span>
                 <span className="block text-brand-bright">{hero.title.line2}</span>
                 <span className="block text-brand-bright">{hero.title.line3}</span>

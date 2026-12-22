@@ -63,13 +63,13 @@ export const aboutContent: AboutPageContent = {
         number: "01",
         title: "Preserve Existing Systems",
         description:
-          "We never demand rip-and-replace. Subsidiaries keep using SAP, NetSuite, Oracle, QuickBooks, or Excel. Plainflow unifies them on top without disrupting daily operations.",
+          "We never demand rip-and-replace. Your team can keep using SAP, NetSuite, Oracle, QuickBooks, or Excel. Plainflow unifies them on top without disrupting daily operations.",
       },
       {
         number: "02",
         title: "Auditability Over Black-Box AI",
         description:
-          "AI shouldn't be a magic box that produces unverifiable numbers. In Plainflow, every single metric, variance, and translation traces back directly to the source journal entry.",
+          "AI shouldn't be a magic box that produces unverifiable numbers. We make sure that every single metric, variance, and translation traces back directly to the source journal entry.",
       },
       {
         number: "03",

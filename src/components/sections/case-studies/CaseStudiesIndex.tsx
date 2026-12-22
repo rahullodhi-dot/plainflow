@@ -23,7 +23,7 @@ export function CaseStudiesIndex({ stories, studies }: CaseStudiesIndexProps) {
       <div className="mx-auto max-w-240 px-5 sm:px-10 lg:max-w-360 lg:px-20">
         <Reveal>
           <Eyebrow dashes="start">{eyebrow}</Eyebrow>
-          <h2 className="mt-4 font-display text-[1.875rem] leading-[1.16] font-semibold tracking-[-0.02em] text-ink sm:text-[2.375rem] lg:mt-5 lg:text-[2.625rem] lg:leading-[1.12]">
+          <h2 className="mt-4 font-display text-[1.875rem] leading-[1.16] font-semibold tracking-[-0.02em] text-ink sm:text-4xl lg:mt-5 lg:text-[2.75rem] lg:leading-[1.12]">
             {title}
           </h2>
         </Reveal>

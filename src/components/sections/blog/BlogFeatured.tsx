@@ -95,7 +95,7 @@ export function BlogFeatured({ featured }: BlogFeaturedProps) {
               </div>
 
               {/* Main Headline */}
-              <h2 className="mt-4 lg:mt-[1.375rem] font-display text-[1.6875rem] leading-[1.2] font-semibold tracking-[-0.015em] text-ink transition-colors group-hover:text-brand sm:text-[2.25rem] lg:text-[2.625rem] lg:leading-[1.16] lg:tracking-[-0.02em]">
+              <h2 className="mt-4 lg:mt-[1.375rem] font-display text-[1.6875rem] leading-[1.2] font-semibold tracking-[-0.015em] text-ink transition-colors group-hover:text-brand sm:text-[2.25rem] lg:text-[2.5rem] lg:leading-[1.16] lg:tracking-[-0.02em]">
                 {title}
               </h2>
 

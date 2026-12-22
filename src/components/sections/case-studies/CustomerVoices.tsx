@@ -30,14 +30,14 @@ export function CustomerVoices({ voices }: CustomerVoicesProps) {
     <section id="voices" className="bg-white pb-16 lg:pb-32 [content-visibility:auto] [contain-intrinsic-size:auto_30rem]">
       <div className="mx-auto max-w-[60rem] lg:max-w-[90rem] px-5 sm:px-10 lg:px-20">
         <Reveal>
-          <div className="flex flex-col gap-3.5 lg:flex-row lg:items-end lg:justify-between lg:gap-12 mb-6 lg:mb-8">
+          <div className="flex flex-col gap-3.5 lg:gap-4 mb-6 lg:mb-8">
             <div>
               <Eyebrow dashes="start">{eyebrow}</Eyebrow>
-              <h2 className="mt-4 lg:mt-5 max-w-[45rem] font-display text-[1.875rem] font-semibold leading-[1.16] tracking-[-0.02em] text-ink sm:text-[2.375rem] lg:text-[2.625rem] lg:leading-[1.12]">
+              <h2 className="mt-4 lg:mt-5 max-w-[45rem] font-display text-[1.875rem] font-semibold leading-[1.16] tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
                 {title}
               </h2>
             </div>
-            <p className="font-sans text-base leading-[1.6] text-[#4A4A52] lg:max-w-[23.75rem]">
+            <p className="font-sans text-base leading-[1.6] text-[#4A4A52] lg:max-w-160">
               {subtitle}
             </p>
           </div>

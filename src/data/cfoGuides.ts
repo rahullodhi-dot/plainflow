@@ -153,7 +153,7 @@ export const cfoGuidesContent: CfoGuidesPageContent = {
   },
   newsletter: {
     eyebrow: "The Plainflow Dispatch",
-    title: "Every two weeks: one idea on multi-entity finance.",
+    title: "Every month: one idea on multi-entity finance.",
     description:
       "One idea on multi-entity finance, one teardown of a real close, zero fluff. Join 3,200+ finance leaders.",
     privacyNote: "Unsubscribe any time. We never share your email.",

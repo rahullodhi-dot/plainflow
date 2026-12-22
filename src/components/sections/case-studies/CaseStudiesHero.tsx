@@ -77,7 +77,7 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
                 {eyebrow}
               </Eyebrow>
 
-              <h1 className="mt-3.5 lg:mt-6 font-display text-[2.625rem] font-semibold leading-[1.12] tracking-[-0.02em] text-white sm:text-[3.75rem] lg:text-[4.25rem] lg:leading-[1.04] lg:tracking-[-0.03em]">
+              <h1 className="mt-3.5 lg:mt-6 font-display text-[2.5rem] font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-5xl lg:text-[4rem] lg:leading-[1.06] lg:tracking-[-0.03em]">
                 <span>{title.lead} </span>
                 <br className="hidden lg:inline" />
                 <span className="text-brand-bright">{title.highlight}</span>

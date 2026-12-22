@@ -49,12 +49,12 @@ export function FounderVideo({ linkFounder = true }: { linkFounder?: boolean }) 
         className="animate-breathe pointer-events-none absolute right-1/4 top-1/2 hidden h-[26.25rem] w-[32.5rem] -translate-y-1/2 translate-x-1/2 rounded-full bg-sky-soft/40 blur-[8rem] [animation-delay:-4.5s] lg:block"
       />
 
-      <div className="relative z-10 mx-auto max-w-[90rem] px-5 text-center sm:px-8 lg:px-20">
+      <div className="relative z-10 mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-20">
         <Reveal>
-          <div className="mx-auto flex flex-col items-center">
-            <Eyebrow dashes="both">{eyebrow}</Eyebrow>
+          <div>
+            <Eyebrow dashes="start">{eyebrow}</Eyebrow>
 
-            <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.015em] text-ink sm:text-4xl lg:mt-5 lg:text-[3rem] lg:leading-[1.2]">
+            <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.015em] text-ink sm:text-4xl lg:mt-5 lg:text-[2.75rem] lg:leading-[1.12]">
               {title.lead}{" "}
               <span className="text-brand">{title.highlight}</span>
               {title.end}

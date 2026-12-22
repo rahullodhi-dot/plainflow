@@ -114,7 +114,7 @@ export function CaseStudiesQuotes({ testimonials }: CaseStudiesQuotesProps) {
           <div className="mb-6 lg:mb-10 lg:flex lg:items-end lg:justify-between lg:gap-10">
             <div>
               <Eyebrow dashes="start">{eyebrow}</Eyebrow>
-              <h2 className="mt-4 lg:mt-[1.125rem] font-display text-[1.875rem] font-semibold leading-[1.16] tracking-[-0.02em] text-ink sm:text-[2.375rem] lg:text-[2.75rem] lg:leading-[1.12]">
+              <h2 className="mt-4 lg:mt-[1.125rem] font-display text-[1.875rem] font-semibold leading-[1.16] tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
                 {title}
               </h2>
               <p className="mt-2.5 font-mono text-xs tracking-[0.08em] text-[#6B6B74] uppercase lg:hidden">

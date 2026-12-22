@@ -22,7 +22,7 @@ export function BlogArticleRelated({ relatedArticles }: BlogArticleRelatedProps)
               <Eyebrow dashes="start" dashClassName="bg-sky" className="text-sky-dark">
                 Related articles
               </Eyebrow>
-              <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+              <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl lg:text-4xl">
                 Keep reading.
               </h2>
             </div>

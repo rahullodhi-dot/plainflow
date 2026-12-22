@@ -71,7 +71,7 @@ export function CfoGuidesHero({ hero, guides }: CfoGuidesHeroProps) {
             <div>
               <Eyebrow dashes="start">{eyebrow}</Eyebrow>
 
-              <h1 className="mt-5 font-display text-4xl font-semibold tracking-[-0.02em] text-ink sm:text-5xl lg:text-[4rem] lg:leading-[1.12]">
+              <h1 className="mt-5 font-display text-[2.5rem] leading-[1.08] font-semibold tracking-[-0.02em] text-ink sm:text-5xl lg:text-[4rem] lg:leading-[1.12]">
                 {title.lead}
                 <br />
                 <span className="text-brand">{title.highlight}</span>

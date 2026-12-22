@@ -41,7 +41,7 @@ export function BlogNewsletter({ newsletter }: BlogNewsletterProps) {
                   {eyebrow}
                 </Eyebrow>
 
-                <h2 className="mt-3 lg:mt-4 font-display text-2xl font-semibold leading-[1.3] tracking-tight text-ink lg:text-[2.125rem] lg:leading-[1.25]">
+                <h2 className="mt-3 lg:mt-4 font-display text-2xl font-semibold leading-[1.3] tracking-tight text-ink lg:text-4xl lg:leading-[1.2]">
                   {title}
                 </h2>
 

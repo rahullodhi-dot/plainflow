@@ -247,7 +247,7 @@ export function FaqPageView({ content }: FaqPageViewProps) {
             >
               {content.hero.eyebrow}
             </Eyebrow>
-            <h1 className="mt-5 font-display text-[2.5rem] leading-[1.06] font-semibold tracking-[-0.025em] text-white sm:text-5xl lg:mt-[1.375rem] lg:text-[4.25rem] lg:leading-[1.04]">
+            <h1 className="mt-5 font-display text-[2.5rem] leading-[1.06] font-semibold tracking-[-0.025em] text-white sm:text-5xl lg:mt-[1.375rem] lg:text-[4rem] lg:leading-[1.06]">
               <span className="block overflow-hidden pb-[0.06em]">
                 <span className="animate-line-rise block">{content.hero.title.lead}</span>
               </span>

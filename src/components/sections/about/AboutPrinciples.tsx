@@ -18,7 +18,7 @@ export function AboutPrinciples({ principles }: AboutPrinciplesProps) {
               {eyebrow}
             </Eyebrow>
 
-            <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.015em] text-ink sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.015em] text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
               {title}
             </h2>
 

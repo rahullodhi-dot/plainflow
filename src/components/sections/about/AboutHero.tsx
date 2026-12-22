@@ -24,14 +24,14 @@ export function AboutHero({ hero }: AboutHeroProps) {
       />
 
       <div className="relative z-10 mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-20">
-        <div className="mx-auto max-w-4xl text-center">
+        <div>
           <Reveal immediate>
-            <div className="flex flex-col items-center">
-              <Eyebrow dashes="both" dashClassName="bg-sky" className="text-sky-dark">
+            <div className="max-w-4xl">
+              <Eyebrow dashes="start" dashClassName="bg-sky" className="text-sky-dark">
                 {eyebrow}
               </Eyebrow>
 
-              <h1 className="mt-5 font-display text-4xl font-semibold tracking-[-0.025em] text-ink sm:text-5xl lg:text-[4.25rem] lg:leading-[1.08]">
+              <h1 className="mt-5 font-display text-[2.5rem] leading-[1.08] font-semibold tracking-[-0.025em] text-ink sm:text-5xl lg:text-[4rem] lg:leading-[1.08]">
                 <span>{title.lead}</span>{" "}
                 <span className="text-brand">{title.highlight}</span>
               </h1>
