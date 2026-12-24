@@ -11,7 +11,7 @@ export const blogAuthors: Record<string, BlogAuthor> = {
   naveen: {
     name: "Naveen Agnihotri",
     role: "Founder & CEO",
-    avatar: "/images/naveen-agnihotri.webp",
+    avatar: "/images/naveen-agnihotri.jpg",
     profileHref: founderPageHref,
     bio: "Naveen Agnihotri is the founder of Plainflow. He holds a PhD from Columbia University, continued his research at MIT, and works with CFOs and controllers at manufacturing, distribution and construction companies on faster, auditable closes.",
   },
@@ -38,29 +38,25 @@ export const blogContent: BlogPageContent = {
   hero: {
     eyebrow: "The Plainflow blog",
     title: {
-      lead: "Insights for the Modern",
+      lead: "Insights for the modern",
       highlight: "CFO.",
     },
-    description:
-      "Practical writing on the close, consolidation, reporting and AI in finance, from the team building Plainflow and the finance leaders we work with.",
-    badge: "New articles every week",
-    mostReadTitle: "Start here",
+    description: "Practical writing on the close, reporting and AI in finance.",
   },
-  // The big banner on /blog. It is the first article in the reading order the content team set.
-  // Its chart comes from the article's own hero (detail.hero), so it always matches the article page.
+  // The big banner on /blog. Its chart comes from the article's own hero.
   featured: {
-    slug: "new-cfo-first-100-days",
+    slug: "open-vs-closed-ai",
     badge: "Featured",
-    category: "Close",
-    date: "15 Dec 2026",
-    isoDate: "2026-12-15",
-    readTime: "3 min read",
-    title: "What should a new CFO do in the first 100 days?",
+    category: "AI in finance",
+    date: "14 Nov 2026",
+    isoDate: "2026-11-14",
+    readTime: "7 min read",
+    title: "The AI bill came in at 2.5x plan. Here’s the question CFOs should have asked first.",
     description:
-      "A first-100-days plan for new CFOs at mid-market companies: diagnose the month-end close first, with benchmarks and a six-question checklist.",
-    image: "/images/blog/new-cfo-100-days.jpg",
+      "Open models now do most of the work on some platforms, yet most enterprise AI dollars still go to closed APIs by default. For a CFO, the question that matters is where the data goes and who controls the meter.",
+    image: "/images/blog/hero-open-vs-closed.jpg",
     author: blogAuthors.naveen,
-    detail: newCfoDetail,
+    detail: openVsClosedAiDetail,
   },
   categories: [
     "All",
@@ -74,6 +70,19 @@ export const blogContent: BlogPageContent = {
   // The published ones follow the reading order the content team set, after the featured
   // article above (see publishedArticles in src/lib/blog.ts).
   articles: [
+    {
+      slug: "new-cfo-first-100-days",
+      title: "What should a new CFO do in the first 100 days?",
+      description:
+        "A first-100-days plan for new CFOs at mid-market companies: diagnose the month-end close first, with benchmarks and a six-question checklist.",
+      category: "Close",
+      date: "15 Dec 2026",
+      isoDate: "2026-12-15",
+      readTime: "3 min read",
+      image: "/images/blog/new-cfo-100-days.jpg",
+      author: blogAuthors.naveen,
+      detail: newCfoDetail,
+    },
     {
       slug: "cost-of-slow-month-end-close",
       title: "What does a slow month-end close cost a mid-market company?",
@@ -112,20 +121,6 @@ export const blogContent: BlogPageContent = {
       image: "/images/blog/trust-ai-numbers.jpg",
       author: blogAuthors.naveen,
       detail: aiTrustDetail,
-    },
-    {
-      slug: "open-vs-closed-ai",
-      title:
-        "The AI bill came in at 2.5x plan. Here’s the question CFOs should have asked first.",
-      description:
-        "Open models now do most of the work on some platforms, yet most enterprise AI dollars still go to closed APIs by default. For a CFO, the question that matters is where the data goes and who controls the meter.",
-      category: "AI in finance",
-      date: "14 Nov 2026",
-      isoDate: "2026-11-14",
-      readTime: "7 min read",
-      image: "/images/blog/ai-in-finance.webp",
-      author: blogAuthors.naveen,
-      detail: openVsClosedAiDetail,
     },
     {
       slug: "close-12-days-to-4",

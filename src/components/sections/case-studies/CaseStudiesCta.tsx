@@ -93,7 +93,7 @@ export function CaseStudiesCta({ cta, variant = "index" }: CaseStudiesCtaProps) 
           <div className="relative overflow-hidden contain-paint rounded-3xl lg:rounded-[1.75rem] px-[1.375rem] py-12 text-center text-white shadow-[0_2.5rem_5rem_-2.75rem_rgba(10,10,14,0.75)] sm:px-12 sm:py-[4.5rem] lg:px-20 lg:py-24">
             {/* Background photo */}
             <Image
-              src="/images/solutions/cta-bg.jpg"
+              src="/images/case-studies/closing-cta.jpg"
               alt=""
               fill
               className="object-cover"

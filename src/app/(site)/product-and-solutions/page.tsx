@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
+import { ProductShowcase } from "@/components/sections/solutions/ProductShowcase";
 import { SolutionsCta } from "@/components/sections/solutions/SolutionsCta";
 import { SolutionsFaq } from "@/components/sections/solutions/SolutionsFaq";
 import { SolutionsHero } from "@/components/sections/solutions/SolutionsHero";
-import { SolutionsNav } from "@/components/sections/solutions/SolutionsNav";
 import { SolutionsPillars } from "@/components/sections/solutions/SolutionsPillars";
 import { UseCaseCard } from "@/components/sections/solutions/UseCaseCard";
 import { solutionsContent } from "@/data/solutions";
@@ -18,38 +18,35 @@ export const metadata: Metadata = {
 };
 
 /**
- * Product & Solutions Page (/product-and-solutions).
+ * Product & Solutions Page (/product-and-solutions, also re-exported at /solutions).
  *
- * Full deep-dive page mirroring Solutions.dc.html:
- * 1. Dark atmosphere Hero with radial glow and 6-use-case quick jumper matrix.
- * 2. Sticky Sub-Nav with dynamic IntersectionObserver highlight tracking.
- * 3. 6 alternating Use Case Deep Dive Cards (Visual image, watermark, messy part callout, 3 steps, outcome link).
- * 4. 3-Pillar Methodology ("Plain is understanding. Flow is action.").
- * 5. 2-Column FAQ section with sticky Naveen callout card and accordion.
- * 6. Closing Use Case CTA banner card.
+ * Mirrors Solutions.dc.html & SolutionsR.dc.html:
+ * 1. Dark atmosphere Hero with radial glow and 6-use-case quick-jump matrix.
+ * 2. 6 alternating Use Case Deep-Dive Cards with illustrations, bullets, and case study links.
+ * 3. Interactive "See the product" 6-screen showcase with scroll-pinned tabs.
+ * 4. "How Plainflow works." 3-step animated workflow (Understand, Automate, Control).
+ * 5. 2-Column FAQ section with sticky intro/card and accordion.
+ * 6. Closing CTA banner card.
  */
 export default function ProductAndSolutionsPage() {
-  const { hero, useCases, pillars, faq, cta } = solutionsContent;
+  const { hero, useCases, productShowcase, pillars, faq, cta } = solutionsContent;
 
   return (
     <>
       {/* Hero section */}
       <SolutionsHero hero={hero} useCases={useCases} />
 
-      {/* The wrapper ends the sticky sub-navigation after the last use case */}
+      {/* 6 Use Case Deep-Dive Cards */}
       <div>
-        {/* Sticky Sub-navigation */}
-        <SolutionsNav useCases={useCases} />
-
-        {/* 6 Use Case Deep-Dive Cards */}
-        <div className="flex flex-col gap-8 pb-16 lg:gap-12 lg:pb-24">
-          {useCases.map((useCase, index) => (
-            <UseCaseCard key={useCase.id} useCase={useCase} index={index} />
-          ))}
-        </div>
+        {useCases.map((useCase, index) => (
+          <UseCaseCard key={useCase.id} useCase={useCase} index={index} />
+        ))}
       </div>
 
-      {/* Behind every use case: 3 Pillars */}
+      {/* Interactive "See the product" 6-screen showcase */}
+      <ProductShowcase showcase={productShowcase} />
+
+      {/* How Plainflow works: 3 animated workflow steps */}
       <SolutionsPillars pillars={pillars} />
 
       {/* Solutions FAQ */}

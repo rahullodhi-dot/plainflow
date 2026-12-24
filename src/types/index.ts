@@ -8,6 +8,8 @@ export interface NavLink {
   icon?: NavIconKey;
   /** Small label above the link in the Blog menu, e.g. "Month-end close". */
   category?: string;
+  /** Background photo used on the featured card in the desktop Blog mega-menu. */
+  image?: string;
 }
 
 /** Icons available to dropdown links. Mapped to Lucide icons in components/layout/navIcons.ts. */
@@ -237,6 +239,18 @@ export interface FounderVideoContent {
   };
 }
 
+/** Homepage introduction to Naveen, shown after the founder video. */
+export interface HomeFounderAboutContent {
+  eyebrow: string;
+  name: { lead: string; highlight: string };
+  role: string;
+  bio: string[];
+  image: { src: string; alt: string; width: number; height: number };
+  credentials: string[];
+  readMoreLabel: string;
+  href: string;
+}
+
 /** "Plain first. Then flow." band on the About page that explains the name. */
 export interface NameBandContent {
   eyebrow: string;
@@ -453,8 +467,8 @@ export interface HomeFaqContent {
   card: {
     title: string;
     description: string;
-    buttonLabel: string;
-    buttonHref: string;
+    buttonLabel?: string;
+    buttonHref?: string;
     allQuestionsLabel: string;
     allQuestionsHref: string;
   };
@@ -487,25 +501,35 @@ export interface UseCaseItem {
   id: string;
   number: string;
   title: string;
-  shortDesc: string;
   tag: string;
   heading: string;
-  messyPart: {
-    label: string;
-    text: string;
-  };
-  handlesTitle: string;
+  description: string;
   steps: string[];
-  outcome: {
-    highlight: string;
+  outcome?: {
     linkText: string;
     linkHref: string;
   };
   image: string;
-  chip: {
-    primary: string;
-    secondary: string;
-  };
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+}
+
+/** One interactive screen in the "See the product" showcase on /product-and-solutions. */
+export interface ProductShowcaseItem {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+}
+
+/** "See the product" showcase section on the Solutions page. */
+export interface ProductShowcaseContent {
+  eyebrow: string;
+  title: string;
+  caption: string;
+  items: ProductShowcaseItem[];
 }
 
 /** Content for the Solutions page. */
@@ -521,24 +545,26 @@ export interface SolutionsPageContent {
       line2: string;
       line3: string;
     };
-    /** Subhead paragraphs, shown one after another. */
-    description: string[];
-    primaryCta: {
-      label: string;
-      href: string;
-    };
-    secondaryCta: {
+    description: string;
+    cta: {
       label: string;
       href: string;
     };
     quickSolveHeading: string;
   };
   useCases: UseCaseItem[];
-  /** "How Plainflow Works": three steps drawn as a left to right workflow. Keep exactly 3. */
+  productShowcase: ProductShowcaseContent;
+  /** "How Plainflow works.": three steps drawn as an animated workflow. Keep exactly 3. */
   pillars: {
     eyebrow: string;
-    title: string;
+    title: {
+      lead: string;
+      highlight: string;
+    };
     description: string;
+    understandChips: string[];
+    automateRows: string[];
+    controlChecks: string[];
     items: {
       /** Two digit step number, e.g. "01". */
       step: string;
@@ -555,8 +581,8 @@ export interface SolutionsPageContent {
     card: {
       title: string;
       description: string;
-      buttonLabel: string;
-      buttonHref: string;
+      buttonLabel?: string;
+      buttonHref?: string;
       allQuestionsLabel: string;
       allQuestionsHref: string;
     };
@@ -570,7 +596,7 @@ export interface SolutionsPageContent {
       label: string;
       href: string;
     };
-    secondaryCta: {
+    secondaryCta?: {
       label: string;
       href: string;
     };
@@ -792,7 +818,8 @@ export type BlogArticleBlock =
       note?: string;
     }
   | { type: "cards"; items: { tag: string; title: string; note?: string; highlight?: boolean }[] }
-  | { type: "checklist"; title: string; items: string[] };
+  | { type: "checklist"; title: string; items: string[] }
+  | { type: "image"; src: string; alt: string; width: number; height: number; caption?: string };
 
 export interface BlogArticleSection {
   id: string;
@@ -812,6 +839,7 @@ export interface BlogArticleHero {
 }
 
 export interface BlogArticleDetail {
+  heroBannerImage?: string;
   hero: BlogArticleHero;
   shortAnswer: {
     /** Leave out when the article title is already the question. */
@@ -919,8 +947,6 @@ export interface BlogPageContent {
       highlight: string;
     };
     description: string;
-    badge: string;
-    mostReadTitle: string;
   };
   featured: BlogFeaturedArticle;
   categories: string[];
@@ -999,6 +1025,7 @@ export interface CaseStudyItem {
   whatPlainflowDid: string;
   quote: {
     text: string;
+    speaker: string;
     role: string;
   };
   image: string;
@@ -1042,6 +1069,10 @@ export interface CaseStudiesPageContent {
       highlight: string;
     };
     description: string;
+    storyCta: {
+      label: string;
+      href: string;
+    };
     metrics: {
       value: string;
       label: string;
@@ -1081,11 +1112,12 @@ export interface CaseStudiesPageContent {
     eyebrow: string;
     beforeLabel: string;
   };
-  /** Heading of the card grid that links down to each study. */
+  /** Labels used by the full customer story features. */
   stories: {
     eyebrow: string;
     title: string;
     linkLabel: string;
+    numberLabel: string;
   };
   studies: CaseStudyItem[];
   voices: {

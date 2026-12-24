@@ -36,14 +36,14 @@ export function BlogArticleRelated({ relatedArticles }: BlogArticleRelatedProps)
           </div>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-7.5 sm:grid-cols-2 lg:grid-cols-3">
           {relatedArticles.map((article, idx) => (
             <Reveal key={article.slug} delay={idx * 80}>
               <Link
                 href={`/blog/${article.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-[1.375rem] border border-sky-soft/60 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_1.5rem_3.125rem_-1.25rem_rgba(10,10,14,0.12)]"
+                className="group flex h-full flex-col overflow-hidden rounded-[1.375rem] border border-[#D6E6F4] bg-white shadow-[0_1.25rem_2.5rem_-1.75rem_rgba(10,10,11,0.25)] transition-all duration-300 hover:-translate-y-1 hover:border-brand/30"
               >
-                <div className="relative h-48 w-full overflow-hidden bg-ink">
+                <div className="relative h-50 w-full overflow-hidden bg-ink">
                   <Image
                     src={article.image}
                     alt={article.title}
@@ -51,31 +51,23 @@ export function BlogArticleRelated({ relatedArticles }: BlogArticleRelatedProps)
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover transition-transform duration-500 ease-out-expo group-hover:scale-105"
                   />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"
-                  />
-                  <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-ink/40 px-3 py-1 font-mono text-xs font-medium text-white backdrop-blur-md">
+                  <span className="absolute top-4 left-4 rounded-full bg-ink/60 px-3 py-1 font-sans text-xs font-semibold text-white">
                     {article.category}
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col p-6">
-                  <p className="flex items-center gap-2 font-mono text-xs text-muted">
-                    <span>{article.date}</span>
-                    <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#A1A1AA]" />
-                    <span>{article.readTime}</span>
+                <div className="flex flex-1 flex-col px-6 py-5.5">
+                  <p className="font-mono text-xs text-muted">
+                    {article.date} · {article.readTime}
                   </p>
 
-                  <h3 className="mt-3 font-display text-base font-semibold leading-snug text-ink transition-colors group-hover:text-brand sm:text-lg">
+                  <h3 className="mt-3 min-h-[4.5rem] font-display text-lg font-semibold leading-[1.35] text-ink transition-colors group-hover:text-brand">
                     {article.title}
                   </h3>
 
-                  <div className="mt-auto flex items-center justify-between border-t border-sky-soft/40 pt-4">
-                    <span className="font-sans text-xs font-semibold text-brand">
-                      Read article
-                    </span>
-                    <ArrowRight className="h-4 w-4 text-brand transition-transform group-hover:translate-x-1" />
+                  <div className="mt-4 flex items-center justify-between border-t border-line pt-3.5 text-sm font-semibold text-brand">
+                    <span>Read article</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </div>
                 </div>
               </Link>

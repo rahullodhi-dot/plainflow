@@ -90,6 +90,7 @@ export default async function BlogArticleDetailPage({ params }: BlogArticlePageP
           updatedDate={article.updatedDate}
           readTime={article.readTime}
           author={article.author}
+          heroBannerImage={detail.heroBannerImage}
         />
 
         <BlogArticleHeroBand hero={detail.hero} />

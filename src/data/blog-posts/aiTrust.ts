@@ -2,6 +2,7 @@ import type { BlogArticleDetail } from "@/types";
 
 /** Body of /blog/can-ai-be-trusted-with-financial-numbers. */
 export const aiTrustDetail: BlogArticleDetail = {
+  heroBannerImage: "/images/blog/hero-ai-trust.jpg",
   hero: {
     eyebrow: "Human oversight of AI",
     lead: "55% want oversight.",
@@ -108,6 +109,14 @@ export const aiTrustDetail: BlogArticleDetail = {
       blocks: [
         // The client stays unnamed until it approves being named
         "One group preparing for an IPO needed to consolidate 36 entities. Using AI-built workings reviewed by people, its month-end close went from six weeks to six days, with every step traceable for public-market investors.",
+        {
+          type: "image",
+          src: "/images/solutions/product-trace.webp",
+          alt: "Tracing a reported figure back to its invoice in Plainflow, with sample data.",
+          width: 1300,
+          height: 838,
+          caption: "Tracing a reported figure back to its invoice in Plainflow, with sample data.",
+        },
       ],
     },
   ],

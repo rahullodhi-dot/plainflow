@@ -46,13 +46,13 @@ export function BlogArticleToc({ items }: BlogArticleTocProps) {
   return (
     <nav
       aria-label="Table of contents"
-      className="sticky top-24 hidden lg:block self-start w-full rounded-[1.375rem] border border-sky-soft/60 bg-white p-4 shadow-sm"
+      className="sticky top-25 hidden w-full self-start rounded-[1.375rem] border border-[#D6E6F4] bg-white p-4.5 lg:block"
     >
-      <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+      <p className="mb-2.5 ml-0.5 font-mono text-xs tracking-[0.1em] text-muted uppercase">
         Contents
       </p>
 
-      <ul className="mt-4 space-y-2.5">
+      <ul className="space-y-0.5">
         {items.map((item) => {
           const isActive = activeId === item.id;
           return (
@@ -60,20 +60,20 @@ export function BlogArticleToc({ items }: BlogArticleTocProps) {
               <a
                 href={`#${item.id}`}
                 onClick={(e) => scrollToSection(e, item.id)}
-                className={`group flex items-start gap-3 rounded-lg px-2.5 py-1.5 text-xs transition-all ${
+                className={`group flex gap-3 rounded-[0.625rem] px-2.5 py-2 text-sm leading-[1.35] transition-colors ${
                   isActive
-                    ? "bg-brand/5 font-semibold text-brand"
-                    : "text-body hover:bg-slate-50 hover:text-ink"
+                    ? "bg-[#FBEFF1] font-semibold text-brand"
+                    : "text-[#52525B] hover:bg-panel hover:text-ink"
                 }`}
               >
                 <span
-                  className={`font-mono transition-colors ${
-                    isActive ? "text-brand" : "text-muted group-hover:text-ink"
+                  className={`flex-none font-mono text-[0.8125rem] transition-colors ${
+                    isActive ? "text-brand" : "text-[#8A8A93] group-hover:text-ink"
                   }`}
                 >
                   {item.num}
                 </span>
-                <span className="leading-snug">{item.label}</span>
+                <span>{item.label}</span>
               </a>
             </li>
           );

@@ -46,7 +46,12 @@ export const mainNavigation: NavItem[] = [
     // because importing the blog data would send every article's text to the browser
     // with the homepage header.
     children: [
-      { label: "A new CFO’s first 100 days", href: "/blog/new-cfo-first-100-days", category: "CFO role" },
+      {
+        label: "A new CFO’s first 100 days",
+        href: "/blog/new-cfo-first-100-days",
+        category: "CFO role",
+        image: "/images/blog/new-cfo-100-days.jpg",
+      },
       { label: "The cost of a slow close", href: "/blog/cost-of-slow-month-end-close", category: "Month-end close" },
       { label: "Why AI pilots fail in finance", href: "/blog/why-ai-pilots-fail-in-finance", category: "AI in finance" },
       {

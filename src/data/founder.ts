@@ -28,7 +28,7 @@ export const founderProfileContent: FounderProfileContent = {
     "Across these roles, his work has connected AI research, product development and investment with the practical needs of businesses.",
   ],
   photo: {
-    src: "/images/naveen-agnihotri.webp",
+    src: "/images/naveen-agnihotri.jpg",
     alt: "Dr. Naveen Agnihotri, Founder and CEO of Plainflow",
     width: 1488,
     height: 1882,

@@ -20,23 +20,14 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       highlight: "not promises.",
     },
     description:
-      "How finance teams at global, multi-entity companies use Plainflow to close faster, report with confidence and see risk as it happens.",
-    metrics: [
-      {
-        value: "36",
-        label: "Entities",
-      },
-      {
-        value: "8",
-        label: "Countries",
-      },
-      {
-        value: "Weeks → days",
-        label: "Time to close",
-      },
-    ],
+      "How finance teams close faster and report with confidence.",
+    storyCta: {
+      label: "Read the stories",
+      href: "#stories",
+    },
+    metrics: [],
     stage: {
-      command: "Consolidate Q3 across 36 entities",
+      command: "Consolidate Q3 across 35 entities",
       systems: [
         { name: "SAP", country: "DE", x0: "25.4375rem", y0: "-14.75rem", x1: "0rem", y1: "-8.4375rem", delay: "0.0s" },
         { name: "NetSuite", country: "US", x0: "32.125rem", y0: "-3.5rem", x1: "7rem", y1: "-7.3125rem", delay: "0.12s" },
@@ -53,7 +44,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       ],
       plCard: {
         title: "Consolidated P&L · Q3",
-        entitiesLabel: "36 entities",
+        entitiesLabel: "35 entities",
         rows: [
           { label: "Revenue", value: "$482.6M", percent: 100, delay: "0.0s" },
           { label: "Gross margin", value: "61.4%", percent: 61, delay: "0.1s" },
@@ -72,10 +63,9 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       ],
       videoCtaLabel: "Customer videos",
       videoImages: [
-        "/images/case-studies/featured-video.jpg",
-        "/images/case-studies/video-medical.jpg",
-        "/images/case-studies/video-lending.jpg",
-        "/images/case-studies/video-payments.jpg",
+        "/images/case-studies/indospace.jpg",
+        "/images/case-studies/integris.jpg",
+        "/images/case-studies/mediamint.jpg",
       ],
     },
   },
@@ -86,255 +76,103 @@ export const caseStudiesContent: CaseStudiesPageContent = {
   stories: {
     eyebrow: "Customer stories",
     title: "How finance teams got there.",
-    linkLabel: "Read their story",
+    linkLabel: "Read the full story",
+    numberLabel: "Story",
   },
   studies: [
     {
-      id: "s1",
-      number: "01",
-      slug: "medical-device",
-      industry: "Healthcare · IPO",
-      company: "Medical device company",
-      heading: "One close across 36 entities and 8 countries.",
-      lead: "A global medical device company needed management reporting that held together across divisions, currencies and countries, without waiting weeks for the numbers.",
-      challenge:
-        "Reporting was assembled division by division. Every country closed at its own pace, so group numbers arrived late and were hard to trust going into an IPO.",
-      whatPlainflowDid:
-        "Plainflow brought every entity into one consolidation flow. Management reporting is now consistent across divisions and countries, and the close runs in days instead of weeks.",
-      quote: {
-        text: "Plainflow streamlined management reporting across divisions and countries.",
-        role: "Finance leader, medical device company",
-      },
-      image: "/images/case-studies/medical-device.jpg",
-      badge: {
-        value: "36",
-        label: "entities",
-      },
-      metrics: [
-        { label: "Entities", value: "36" },
-        { label: "Countries", value: "8" },
-        { label: "Close", value: "Weeks → days" },
-      ],
-      detail: {
-        customerTag: "MD",
-        challengeParagraphs: [
-          "A global medical device company was preparing for an IPO with 36 legal entities across 8 countries. Every division ran its own ledger, its own calendar and, often, its own spreadsheets.",
-          "Management reporting was assembled by hand, division by division. Every country closed at its own pace, so group numbers arrived weeks after month end and needed another round of checks before anyone would sign off on them.",
-        ],
-        steps: [
-          {
-            number: "01",
-            title: "Connect every entity",
-            description:
-              "Plainflow connected the ledgers of all 36 entities across 8 countries, without replacing a single system.",
-          },
-          {
-            number: "02",
-            title: "Consolidate in one flow",
-            description:
-              "One chart-of-accounts mapping, currency translation and intercompany eliminations, run in a single consolidation flow.",
-          },
-          {
-            number: "03",
-            title: "Report from one source",
-            description:
-              "Management reporting built from one trusted view, ready for the scrutiny that comes with an IPO.",
-          },
-        ],
-        outcomeStatement:
-          "The close now runs in days instead of weeks, and management reporting is consistent across every division and country.",
-        before: [
-          "Close took weeks after month end",
-          "Reporting assembled division by division",
-          "Group numbers needed rechecking before sign-off",
-        ],
-        after: [
-          "Close runs in days",
-          "One consolidation flow for all 36 entities",
-          "Consistent reporting across 8 countries",
-        ],
-        outcomeStats: ["Days", "36", "8"],
-        videoTitle: "How a medical device company runs one close across 36 entities",
-        videoPoster: "/images/case-studies/video-medical.jpg",
-      },
+      id: "s1", number: "01", slug: "indospace", industry: "Real estate · Fund reporting", company: "IndoSpace",
+      heading: "Automate quarterly investor reporting with source-level traceability.",
+      lead: "A Singapore-based real estate fund manager turned three quarterly co-investor reports from manual rebuilds into review-ready documents.",
+      challenge: "Seven teams sent PDFs and spreadsheets, often weeks after quarter-end. The first report was due in 15 days.",
+      whatPlainflowDid: "AI reads leases and supporting documents; fixed, auditable rules do the calculations. Every extracted value links back to its source.",
+      quote: { text: "The reports are now structured and consistent, and our team can focus on reviewing the results rather than rebuilding them.", speaker: "Alfred Wu", role: "Analyst, Fund Management" },
+      image: "/images/case-studies/indospace.jpg", badge: { value: "95%", label: "less Excel work" },
+      metrics: [{ label: "Less Excel work", value: "95%" }, { label: "Tested items", value: "85 / 85" }, { label: "Build time", value: "7 weeks" }],
+      detail: { customerTag: "IS", challengeParagraphs: ["The fund team delivered quarterly co-investor reports from PDFs and spreadsheets supplied by seven teams. Analysts rebuilt a master workbook by hand to meet a 15-day deadline."], steps: [{ number: "01", title: "Prove it on past quarters", description: "March and June reports were rebuilt and compared cell by cell." }, { number: "02", title: "AI reads, rules calculate", description: "AI extracts lease terms while fixed rules perform auditable calculations." }, { number: "03", title: "Keep people in control", description: "Source disagreements are flagged for review, and people approve the final report." }], outcomeStatement: "Quarterly investor reports are review-ready, with every extracted figure traceable to its source.", before: ["Reports rebuilt from seven teams’ files", "Several days spent preparing each report", "Failed lookups could appear as zero"], after: ["95% less Excel work", "Three reports generated for review", "85 tested items matched"], outcomeStats: ["95%", "3", "85"], videoTitle: "Quarterly investor reports, traceable to source.", videoPoster: "/images/case-studies/indospace.jpg" },
     },
     {
-      id: "s2",
-      number: "02",
-      slug: "student-lending",
-      industry: "Fintech · Lending",
-      company: "Student lending platform",
-      heading: "Clarity from messy data ingestion.",
-      lead: "A student lending platform pulled data from many systems, and each one described the same loan a little differently.",
-      challenge:
-        "Inconsistent feeds meant finance spent its time reconciling inputs instead of analysing the business.",
-      whatPlainflowDid:
-        "Plainflow put one consistent layer between the source systems and the ledger, so the same loan means the same thing everywhere it is reported.",
-      quote: {
-        text: "Bring clarity to our messy data ingestion systems.",
-        role: "Finance leader, student lending platform",
-      },
-      image: "/images/case-studies/student-lending.jpg",
-      badge: {
-        value: "Clean",
-        label: "data ingestion",
-      },
-      metrics: [
-        { label: "Industry", value: "Fintech" },
-        { label: "Focus", value: "Data ingestion" },
-        { label: "Outcome", value: "Consistency" },
-      ],
-      detail: {
-        customerTag: "SL",
-        challengeParagraphs: [
-          "A student lending platform pulled loan data from many source systems. Each one described the same loan a little differently: different fields, different timings, different definitions.",
-          "Finance spent its time reconciling inputs instead of analysing the business, and every report started with the same question: which number is right?",
-        ],
-        steps: [
-          {
-            number: "01",
-            title: "Map every source",
-            description:
-              "Plainflow connected the systems feeding loan data and mapped every field to one shared model.",
-          },
-          {
-            number: "02",
-            title: "One data standard",
-            description:
-              "A single definition for each loan, applied consistently before anything reaches the ledger.",
-          },
-          {
-            number: "03",
-            title: "Report with confidence",
-            description:
-              "Reports built on clean, consistent data, so the conversation moves from reconciling to deciding.",
-          },
-        ],
-        outcomeStatement:
-          "Data ingestion is consistent, so the same loan means the same thing everywhere it is reported.",
-        before: [
-          "Every source described loans differently",
-          "Time spent reconciling inputs",
-          "Reports started with “which number is right?”",
-        ],
-        after: [
-          "One consistent data layer",
-          "Clean inputs before the ledger",
-          "Time spent on analysis, not clean-up",
-        ],
-        outcomeStats: ["1", "Clean", "Analysis"],
-        videoTitle: "How a student lending platform brought clarity to data ingestion",
-        videoPoster: "/images/case-studies/video-lending.jpg",
-      },
+      id: "s2", number: "02", slug: "calibre", industry: "Manufacturing · Inventory valuation", company: "Calibre",
+      heading: "Accelerate inventory valuation by 75%, without replacing your ERP.",
+      lead: "A specialty chemicals manufacturer cut monthly inventory valuation from two full days to half a day using its existing ERP.",
+      challenge: "Stock valuation took two days each month, cash positions were rebuilt every morning, and receipts were matched only monthly.",
+      whatPlainflowDid: "Plainflow connected to the current ERP and processed bank letters and scanned plant documents. Finance reviews exceptions.",
+      quote: { text: "The Plainflow team helped us automate financial and management reporting, reduce dependence on manual processes and strengthen our reporting controls.", speaker: "Ashutosh Lenka", role: "CEO’s Office, Specialty chemicals manufacturer" },
+      image: "/images/case-studies/calibre.jpg", badge: { value: "75%", label: "faster valuation" },
+      metrics: [{ label: "Faster valuation", value: "75%" }, { label: "Receipts matched", value: "62%" }, { label: "First automation", value: "8 weeks" }],
+      detail: { customerTag: "CA", challengeParagraphs: ["Stock valuation took two days each month. Treasury rebuilt cash positions every morning, and receipts were matched to invoices only monthly."], steps: [{ number: "01", title: "Connect what exists", description: "Plainflow connected to the existing ERP and source documents without waiting for a replacement." }, { number: "02", title: "AI reads, rules calculate", description: "AI reads documents while fixed rules calculate values and cash." }, { number: "03", title: "Review exceptions", description: "Finance reviews flagged exceptions and keeps control of each workflow." }], outcomeStatement: "Monthly inventory valuation now takes half a day instead of two full days.", before: ["Two days for monthly valuation", "Cash positions rebuilt each morning", "Receipts matched only monthly"], after: ["75% faster valuation", "Connected cash workflows", "62% of receipts matched automatically"], outcomeStats: ["75%", "Daily", "62%"], videoTitle: "Inventory valuation, on the ERP they already had.", videoPoster: "/images/case-studies/calibre.jpg" },
     },
     {
-      id: "s3",
-      number: "03",
-      slug: "international-payments",
-      industry: "Payments · Risk",
-      company: "International payments company",
-      heading: "Fraud caught as it happens.",
-      lead: "An international payments company needed to see risk as it appeared, across every market it operates in.",
-      challenge:
-        "Fraud was spreading faster than periodic reviews could catch it.",
-      whatPlainflowDid:
-        "Plainflow watches activity continuously and raises alerts in real time, so finance and risk teams can act immediately.",
-      quote: {
-        text: "Rapidly curb rampant fraud.",
-        role: "Finance leader, international payments company",
-      },
-      image: "/images/case-studies/international-payments.jpg",
-      badge: {
-        value: "Live",
-        label: "fraud alerts",
-      },
-      metrics: [
-        { label: "Industry", value: "Payments" },
-        { label: "Focus", value: "Fraud" },
-        { label: "Outcome", value: "Real-time alerts" },
-      ],
-      detail: {
-        customerTag: "IP",
-        challengeParagraphs: [
-          "An international payments company processes activity across many markets, around the clock.",
-          "Fraud was spreading faster than periodic reviews could catch it. By the time a pattern showed up in a report, the losses had already happened.",
-        ],
-        steps: [
-          {
-            number: "01",
-            title: "Watch every stream",
-            description:
-              "Plainflow monitors transaction activity continuously across every market the company operates in.",
-          },
-          {
-            number: "02",
-            title: "Flag anomalies as they appear",
-            description:
-              "Unusual patterns are detected and surfaced as real-time alerts, not end-of-period findings.",
-          },
-          {
-            number: "03",
-            title: "Act immediately",
-            description:
-              "Finance and risk teams see the same alert at the same moment and can respond straight away.",
-          },
-        ],
-        outcomeStatement:
-          "Fraud is caught as it happens, with real-time alerts replacing after-the-fact reviews.",
-        before: [
-          "Fraud found in periodic reviews",
-          "Patterns visible only after losses",
-          "Finance and risk working from different views",
-        ],
-        after: [
-          "Real-time alerts",
-          "Anomalies flagged as they appear",
-          "One shared view for finance and risk",
-        ],
-        outcomeStats: ["Live", "Early", "1"],
-        videoTitle: "How an international payments company curbs fraud in real time",
-        videoPoster: "/images/case-studies/video-payments.jpg",
-      },
+      id: "s3", number: "03", slug: "mediamint", industry: "Media services · Payroll · Client profitability", company: "MediaMint",
+      heading: "Reduce client margin reporting from days to about 30 minutes.",
+      lead: "A 3,000-person media services company replaced manual payroll consolidation and client margin reporting with 14 automated workflows.",
+      challenge: "Finance spent three to five days calculating client profitability while payroll from seven countries arrived in different formats.",
+      whatPlainflowDid: "Plainflow works with existing files and systems. AI interprets payroll documents; fixed rules calculate and teams review exceptions.",
+      quote: { text: "The real value Plainflow has brought is the consistency and visibility to finance processes across our global offices, from country to country and client to client.", speaker: "Sanay Baliga", role: "Chief Financial Officer, Media services company" },
+      image: "/images/case-studies/mediamint.jpg", badge: { value: "98%", label: "faster margin reports" },
+      metrics: [{ label: "Faster reports", value: "98%" }, { label: "Automated workflows", value: "14" }, { label: "First automation", value: "7 weeks" }],
+      detail: { customerTag: "MM", challengeParagraphs: ["Finance spent three to five days each month calculating client profitability. Payroll arrived from seven countries in different formats, and acquisitions added more systems."], steps: [{ number: "01", title: "Connect existing sources", description: "Bring payroll and finance data together from the files and systems already in use." }, { number: "02", title: "Standardise and calculate", description: "AI interprets payroll documents and proposes matches; fixed rules perform calculations." }, { number: "03", title: "Review exceptions", description: "Preparer and checker roles keep finance in control of the results." }], outcomeStatement: "Key monthly margin reports now take about 30 minutes instead of several days.", before: ["Three to five days for margin reports", "Payroll arrived in different formats", "Manual finance administration"], after: ["About 30-minute reports", "Payroll consolidated across seven countries", "14 automated workflows"], outcomeStats: ["30m", "7", "14"], videoTitle: "Client margin reporting in about 30 minutes.", videoPoster: "/images/case-studies/mediamint.jpg" },
+    },
+    {
+      id: "s4", number: "04", slug: "integris", industry: "Medical technology · Multi-entity consolidation", company: "Integris",
+      heading: "Automate financial consolidation across 35 companies and 10 countries.",
+      lead: "A medical technology group reduced reporting time by 70% across 48 sets of books and four accounting platforms.",
+      challenge: "Controllers exported trial balances and built schedules by hand across 35 companies, 48 sets of books and four ERP platforms.",
+      whatPlainflowDid: "Plainflow connects read-only to each ERP, standardises data, matches intercompany transactions and prepares schedules for approval.",
+      quote: { text: "This work with the Plainflow team gave us a stronger foundation for both speed and accuracy, aligning KPIs and providing timely visibility across divisions and countries for our IPO readiness.", speaker: "Probir Das", role: "Group CEO" },
+      image: "/images/case-studies/integris.jpg", badge: { value: "70%", label: "faster reporting" },
+      metrics: [{ label: "Faster reporting", value: "70%" }, { label: "Sets of books", value: "48" }, { label: "First parallel run", value: "5 weeks" }],
+      detail: { customerTag: "IN", challengeParagraphs: ["Thirty-five companies kept 48 sets of books across four ERP platforms. Controllers exported trial balances and built schedules by hand."], steps: [{ number: "01", title: "Connect each ERP", description: "Read-only connections bring data from all four accounting platforms together." }, { number: "02", title: "Standardise and reconcile", description: "Plainflow standardises the data and matches intercompany transactions." }, { number: "03", title: "Approve every stage", description: "Consolidation schedules are prepared for controller review and approval." }], outcomeStatement: "Financial reporting time fell by 70% across the group.", before: ["Manual exports across four ERPs", "Schedules built by hand", "More than 100 hours at one entity"], after: ["Connected data collection", "Automated intercompany matching", "70% faster reporting"], outcomeStats: ["70%", "48", "4"], videoTitle: "Financial consolidation across 35 companies.", videoPoster: "/images/case-studies/integris.jpg" },
+    },
+    {
+      id: "s5", number: "05", slug: "wingify", industry: "SaaS · Month-end close · Finance operations", company: "Wingify",
+      heading: "Turn month-end close from inbox chasing into a controlled workflow.",
+      lead: "A SaaS company connected five finance workflows to replace fragmented email, messaging and spreadsheet processes.",
+      challenge: "A three-person accounts payable team spent the first days of each month chasing inputs from eight departments.",
+      whatPlainflowDid: "Plainflow processes existing bank, card and finance files. AI suggests matches, rules calculate and each workflow has reviewer approval.",
+      quote: { text: "My intention was to ensure that we are building a solution that genuinely reduces manual effort for AP while strengthening vendor verification and controls, rather than simply shifting the existing activities from Excel to another platform.", speaker: "Gaurav Pahwa", role: "Assistant Director – Accounting, Accounts Payable" },
+      image: "/images/case-studies/wingify.jpg", badge: { value: "5", label: "workflows, one platform" },
+      metrics: [{ label: "Workflows live", value: "5" }, { label: "Actions tracked", value: "1,915" }, { label: "Scope to first close", value: "~5 weeks" }],
+      detail: { customerTag: "WI", challengeParagraphs: ["A three-person accounts payable team spent the first three to four working days of each month chasing inputs from eight departments. Treasury, revenue assurance and tax also relied on spreadsheets."], steps: [{ number: "01", title: "Connect existing files", description: "Process bank, card and finance files in their current formats." }, { number: "02", title: "Match and calculate", description: "AI suggests merchants and matches while fixed rules perform calculations." }, { number: "03", title: "Keep clear ownership", description: "Maker, reviewer and approver roles create a controlled workflow." }], outcomeStatement: "Five connected workflows bring clearer ownership and exception-led month-end review.", before: ["Inputs chased across eight departments", "Finance processes split across spreadsheets", "Manual processing of every transaction"], after: ["Five workflows live", "1,915 actions tracked in 30 days", "Review focused on exceptions"], outcomeStats: ["5", "1,915", "~5 wks"], videoTitle: "A controlled workflow for month-end close.", videoPoster: "/images/case-studies/wingify.jpg" },
     },
   ],
   voices: {
     eyebrow: "Customer voices",
-    title: "Hear it from the people who run the close.",
+      title: "Hear it from the people who run the close.",
     subtitle:
       "Finance leaders on what changed when consolidation stopped being a monthly fire drill.",
     featured: {
       id: "v-feat",
       title: "A word from our customers",
-      speaker: "Finance leader",
-      role: "Medical device company",
+      speaker: "Alfred Wu",
+      role: "IndoSpace · Fund management",
       tag: "Featured",
-      poster: "/images/case-studies/featured-video.jpg",
-      videoSrc: "/videos/founder-message.mp4",
+      poster: "/images/case-studies/indospace.jpg",
     },
     videos: [
       {
         id: "v1",
-        title: "How a medical device company runs one close across 36 entities",
-        speaker: "Finance leader",
-        role: "Medical device company",
-        tag: "MD",
-        poster: "/images/case-studies/video-medical.jpg",
+        title: "Quarterly investor reports, traceable to source",
+        speaker: "Alfred Wu",
+        role: "IndoSpace · Fund management",
+        tag: "IS",
+        poster: "/images/case-studies/indospace.jpg",
       },
       {
         id: "v2",
-        title: "How a student lending platform brought clarity to data ingestion",
-        speaker: "Finance leader",
-        role: "Student lending platform",
-        tag: "SL",
-        poster: "/images/case-studies/video-lending.jpg",
+        title: "How a medical technology group consolidates 35 companies",
+        speaker: "Probir Das",
+        role: "Group CEO",
+        tag: "IN",
+        poster: "/images/case-studies/integris.jpg",
       },
       {
         id: "v3",
-        title: "How an international payments company curbs fraud in real time",
-        speaker: "Finance leader",
-        role: "International payments company",
-        tag: "IP",
-        poster: "/images/case-studies/video-payments.jpg",
+        title: "How a media services company cut margin reporting from days to 30 minutes",
+        speaker: "Sanay Baliga",
+        role: "MediaMint · Chief Financial Officer",
+        tag: "MM",
+        poster: "/images/case-studies/mediamint.jpg",
       },
     ],
   },
@@ -343,22 +181,34 @@ export const caseStudiesContent: CaseStudiesPageContent = {
     title: "What finance leaders say.",
     quotes: [
       {
-        quote: "Plainflow streamlined management reporting across divisions and countries.",
-        speaker: "Finance leader",
-        role: "Medical device company",
-        tag: "MD",
+        quote: "The reports are now structured and consistent, and our team can focus on reviewing the results rather than rebuilding them.",
+        speaker: "Alfred Wu",
+        role: "IndoSpace · Fund management",
+        tag: "IS",
       },
       {
-        quote: "Bring clarity to our messy data ingestion systems.",
-        speaker: "Finance leader",
-        role: "Student lending platform",
-        tag: "SL",
+        quote: "The Plainflow team helped us automate financial and management reporting, reduce dependence on manual processes and strengthen our reporting controls.",
+        speaker: "Ashutosh Lenka",
+        role: "CEO’s Office, Specialty chemicals manufacturer",
+        tag: "CA",
       },
       {
-        quote: "Rapidly curb rampant fraud.",
-        speaker: "Finance leader",
-        role: "International payments company",
-        tag: "IP",
+        quote: "The real value Plainflow has brought is the consistency and visibility to finance processes across our global offices, from country to country and client to client.",
+        speaker: "Sanay Baliga",
+        role: "MediaMint · Chief Financial Officer",
+        tag: "MM",
+      },
+      {
+        quote: "This work with the Plainflow team gave us a stronger foundation for both speed and accuracy, aligning KPIs and providing timely visibility across divisions and countries for our IPO readiness.",
+        speaker: "Probir Das",
+        role: "Group CEO, Integris",
+        tag: "IN",
+      },
+      {
+        quote: "My intention was to ensure that we are building a solution that genuinely reduces manual effort for AP while strengthening vendor verification and controls, rather than simply shifting the existing activities from Excel to another platform.",
+        speaker: "Gaurav Pahwa",
+        role: "Assistant Director – Accounting, Wingify",
+        tag: "WI",
       },
     ],
   },
@@ -368,8 +218,8 @@ export const caseStudiesContent: CaseStudiesPageContent = {
     subtitle:
       "If it can’t be traced, it isn’t published. That goes for our answers too.",
     card: {
-      title: "Still have a question?",
-      description: "Ask Naveen directly on a 30-minute call.",
+      title: "Don’t see yours?",
+      description: "Browse every question we get asked.",
       buttonLabel: "Book a demo",
       buttonHref: siteConfig.bookDemoHref,
       allQuestionsLabel: "All questions →",
@@ -381,21 +231,21 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         number: "01",
         question: "What results have customers seen?",
         answer:
-          "A medical device company runs one close across 36 entities in 8 countries, in days instead of weeks. A student lending platform brought consistency to messy data ingestion. An international payments company catches fraud with real-time alerts.",
+          "A real estate fund manager cut quarterly investor reporting work by 95%. A chemicals manufacturer made inventory valuation 75% faster. A media services company cut client margin reporting from days to about 30 minutes. A medical technology group reduced reporting time by 70% across 48 sets of books, and a SaaS company turned month-end close into a controlled workflow.",
       },
       {
         id: "time",
         number: "02",
         question: "How long until we see results?",
         answer:
-          "Customers have moved their close from weeks to days. How fast you get there depends on how many entities and systems you run; we map that with you on the first call.",
+          "Customers reached their first automated workflow in five to eight weeks. How quickly you get there depends on how many entities and systems you run; we map that with you on the first call.",
       },
       {
         id: "industries",
         number: "03",
         question: "Which industries does Plainflow work with?",
         answer:
-          "Our published stories come from healthcare, fintech lending and international payments. The common thread isn’t the industry; it’s multi-entity complexity.",
+          "Our published stories come from real estate, manufacturing, media services, medical technology and SaaS. The common thread isn’t the industry; it’s complexity across entities, systems and exceptions.",
       },
       {
         id: "ref",

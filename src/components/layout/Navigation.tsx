@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 
@@ -147,12 +148,27 @@ function FeaturedPanel({ item }: { item: NavItem }) {
       <div className="grid grid-cols-[25rem_minmax(0,1fr)]">
         <Link
           href={featured.href}
-          className="group/featured flex flex-col justify-between gap-12 bg-brand p-10 text-white transition-colors duration-400 hover:bg-brand-hover"
+          className="group/featured relative flex flex-col justify-between gap-12 overflow-hidden bg-brand p-10 text-white transition-colors duration-400 hover:bg-brand-hover"
         >
-          <span className="font-mono text-xs font-medium tracking-[0.12em] uppercase text-white/85">
+          {featured.image && (
+            <>
+              <Image
+                src={featured.image}
+                alt=""
+                fill
+                sizes="25rem"
+                className="object-cover object-[60%_30%] transition-transform duration-1200 ease-out-expo group-hover/featured:scale-105"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-[linear-gradient(180deg,rgba(90,0,8,0.62)_0%,rgba(139,0,13,0.30)_32%,rgba(125,0,12,0.88)_66%,#7A000B_100%)]"
+              />
+            </>
+          )}
+          <span className="relative z-10 font-mono text-xs font-medium tracking-[0.12em] uppercase text-white/85">
             {item.menuLabels?.featured}
           </span>
-          <span className="flex flex-col gap-5">
+          <span className="relative z-10 flex flex-col gap-5">
             <span className="font-display text-[2.125rem] leading-[1.2] font-semibold">{featured.label}</span>
             <span className="inline-flex items-center gap-2.5 text-[0.9375rem] font-medium">
               {item.menuLabels?.featuredCta}

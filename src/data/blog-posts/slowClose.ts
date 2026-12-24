@@ -2,6 +2,7 @@ import type { BlogArticleDetail } from "@/types";
 
 /** Body of /blog/cost-of-slow-month-end-close. */
 export const slowCloseDetail: BlogArticleDetail = {
+  heroBannerImage: "/images/blog/hero-slow-close.jpg",
   hero: {
     eyebrow: "Month-end close",
     lead: "Six weeks.",
@@ -95,6 +96,14 @@ export const slowCloseDetail: BlogArticleDetail = {
       tocLabel: "Do you need a new ERP",
       blocks: [
         "Usually not. Most of the value comes from fixing the work around the ERP: close, intercompany, consolidation and reporting. That avoids a seven-figure transformation program. For one pre-IPO group, Plainflow took the month-end close from six weeks to six days across 36 entities, on the systems already in place.",
+        {
+          type: "image",
+          src: "/images/solutions/product-close.webp",
+          alt: "The close view in Plainflow, with sample data.",
+          width: 1300,
+          height: 838,
+          caption: "The close view in Plainflow, with sample data.",
+        },
       ],
     },
   ],

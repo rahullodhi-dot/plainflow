@@ -420,6 +420,207 @@
       transform: scale(1);
     }
   }
+
+  /* Solutions "How Plainflow works" 12-second workflow loop */
+  @keyframes hpN {
+    0% {
+      background: var(--color-ink);
+      color: var(--color-sky-soft);
+      border-color: rgba(169, 203, 234, 0.4);
+    }
+    3%,
+    32% {
+      background: var(--color-brand);
+      color: #ffffff;
+      border-color: var(--color-brand);
+    }
+    37%,
+    100% {
+      background: var(--color-ink);
+      color: var(--color-sky-soft);
+      border-color: rgba(169, 203, 234, 0.4);
+    }
+  }
+
+  @keyframes hpR {
+    0%,
+    2% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    4% {
+      opacity: 0.9;
+      transform: scale(1);
+    }
+    16%,
+    100% {
+      opacity: 0;
+      transform: scale(1.7);
+    }
+  }
+
+  @keyframes hpB {
+    0% {
+      opacity: 0.6;
+    }
+    4%,
+    32% {
+      opacity: 1;
+    }
+    38%,
+    100% {
+      opacity: 0.6;
+    }
+  }
+
+  @keyframes hpF {
+    0%,
+    18% {
+      transform: scaleX(0);
+      opacity: 1;
+    }
+    33% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    44%,
+    100% {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+  }
+
+  @keyframes hpC {
+    0%,
+    17% {
+      left: 0;
+      opacity: 0;
+    }
+    19% {
+      opacity: 1;
+    }
+    32% {
+      left: calc(100% - 2.125rem);
+      opacity: 1;
+    }
+    34%,
+    100% {
+      left: calc(100% - 2.125rem);
+      opacity: 0;
+    }
+  }
+
+  @keyframes hpFy {
+    0%,
+    18% {
+      transform: scaleY(0);
+      opacity: 1;
+    }
+    33% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+    44%,
+    100% {
+      transform: scaleY(1);
+      opacity: 0;
+    }
+  }
+
+  @keyframes hpCy {
+    0%,
+    17% {
+      top: 0;
+      opacity: 0;
+    }
+    19% {
+      opacity: 1;
+    }
+    32% {
+      top: calc(100% - 0.5rem);
+      opacity: 1;
+    }
+    34%,
+    100% {
+      top: calc(100% - 0.5rem);
+      opacity: 0;
+    }
+  }
+
+  @keyframes hpD {
+    from {
+      transform: translate(0, -0.25rem);
+    }
+    to {
+      transform: translate(0.1875rem, 0.3125rem);
+    }
+  }
+
+  @keyframes hpS {
+    0%,
+    2% {
+      transform: translateX(-101%);
+    }
+    26%,
+    100% {
+      transform: translateX(300%);
+    }
+  }
+
+  @keyframes hpU {
+    0% {
+      transform: scaleX(0.06);
+    }
+    12%,
+    60% {
+      transform: scaleX(1);
+    }
+    66%,
+    100% {
+      transform: scaleX(0.06);
+    }
+  }
+
+  @keyframes hpK {
+    0% {
+      transform: scale(0.6);
+      background: rgba(255, 255, 255, 0.1);
+    }
+    4%,
+    60% {
+      transform: none;
+      background: var(--color-brand);
+    }
+    64%,
+    100% {
+      transform: scale(0.6);
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  @keyframes hpP {
+    0% {
+      stroke-dashoffset: 1;
+    }
+    4%,
+    60% {
+      stroke-dashoffset: 0;
+    }
+    63%,
+    100% {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  /* Blog article header wave banner subtle drift */
+  @keyframes bhDrift {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.08) translate(-1%, 1%);
+    }
+  }
 }
 
 @layer base {

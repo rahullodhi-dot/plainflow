@@ -70,19 +70,24 @@ export function CaseStudiesFaq({ faq, variant = "index" }: CaseStudiesFaqProps) 
               </p>
 
               <div className="mt-[1.125rem] flex flex-wrap items-center gap-[1.125rem]">
-                <Link
-                  href={card.buttonHref}
-                  className="inline-flex h-[2.875rem] items-center justify-center gap-2.5 rounded-[0.875rem] lg:rounded-full bg-brand px-6 font-sans text-sm font-semibold text-white shadow-[0_14px_28px_-14px_rgba(179,18,30,0.75)] transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
-                >
-                  <span>{card.buttonLabel}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                {isDetail && (
+                  <Link
+                    href={card.buttonHref}
+                    className="inline-flex h-[2.875rem] items-center justify-center gap-2.5 rounded-[0.875rem] lg:rounded-full bg-brand px-6 font-sans text-sm font-semibold text-white shadow-[0_14px_28px_-14px_rgba(179,18,30,0.75)] transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
+                  >
+                    <span>{card.buttonLabel}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                )}
 
                 <Link
                   href={card.allQuestionsHref}
-                  className="text-sm font-semibold text-sky-soft transition-colors hover:text-white"
+                  className={`text-sm font-semibold transition-colors hover:text-white ${
+                    isDetail ? "text-sky-soft" : "inline-flex items-center gap-2 text-white"
+                  }`}
                 >
                   {card.allQuestionsLabel}
+                  {!isDetail && <ArrowRight className="inline h-4 w-4" />}
                 </Link>
               </div>
             </div>

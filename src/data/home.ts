@@ -1,5 +1,5 @@
 import { siteConfig } from "@/config/site";
-import { founderPageHref } from "@/data/founder";
+import { founderPageHref, founderProfileContent } from "@/data/founder";
 import type {
   ClosingCtaContent,
   FounderVideoContent,
@@ -8,6 +8,7 @@ import type {
   HeroProofContent,
   HomeCaseStudiesContent,
   HomeFaqContent,
+  HomeFounderAboutContent,
   HowItWorksContent,
   WhyPlainflowContent,
 } from "@/types";
@@ -235,11 +236,30 @@ export const founderVideoContent: FounderVideoContent = {
   founder: {
     name: "Naveen Agnihotri",
     role: "Founder & CEO, Plainflow",
-    avatar: "/images/naveen-agnihotri.webp",
+    avatar: "/images/naveen-agnihotri.jpg",
     profileHref: founderPageHref,
     watchAction: "Watch the talk",
     bookLabel: "Book 30 minutes with Naveen",
   },
+};
+
+/** Short founder introduction shown on the homepage after the founder video. */
+export const homeFounderAboutContent: HomeFounderAboutContent = {
+  eyebrow: founderProfileContent.eyebrow,
+  name: founderProfileContent.name,
+  role: founderProfileContent.role,
+  bio: [
+    "Dr. Naveen Agnihotri is the Founder and CEO of Plainflow, which applies AI to enterprise operations and finance workflows that standard tools miss. Its AI agents run inside clients’ systems to automate reconciliations, consolidations and reporting, with every figure traceable to source. An AI entrepreneur and investor, he has been building technology companies since 2005. He holds a PhD from Columbia University and continued his research at MIT...",
+  ],
+  image: {
+    src: founderProfileContent.photo.src,
+    alt: founderProfileContent.photo.alt,
+    width: founderProfileContent.photo.width,
+    height: founderProfileContent.photo.height,
+  },
+  credentials: founderProfileContent.credentials,
+  readMoreLabel: "Read more",
+  href: founderPageHref,
 };
 
 /**

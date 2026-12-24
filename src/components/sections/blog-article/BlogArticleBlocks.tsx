@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Check } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -35,6 +36,8 @@ function ArticleBlock({ block }: { block: BlogArticleBlock }) {
       return <CardsBlock block={block} />;
     case "checklist":
       return <ChecklistBlock block={block} />;
+    case "image":
+      return <ImageBlock block={block} />;
   }
 }
 
@@ -62,38 +65,45 @@ function ListBlock({ block }: { block: BlockOf<"list"> }) {
 /** Comparison table. Scrolls sideways inside its own box on phones. */
 function TableBlock({ block }: { block: BlockOf<"table"> }) {
   return (
-    <div
-      role="region"
-      aria-label={block.caption}
-      tabIndex={0}
-      className="my-7 overflow-x-auto rounded-[1.25rem] border border-sky-soft/60 bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-ink"
-    >
-      <table className="w-full min-w-120 border-collapse text-left text-sm leading-normal sm:text-base">
-        <caption className="sr-only">{block.caption}</caption>
-        <thead className="bg-panel">
-          <tr>
-            {block.columns.map((column, index) => (
-              <th key={index} scope="col" className="px-5 py-3.5 text-sm font-semibold text-ink">
-                {column}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {block.rows.map(([heading, ...cells]) => (
-            <tr key={heading} className="border-t border-sky-soft/40 align-top">
-              <th scope="row" className="px-5 py-3.5 font-semibold text-ink">
-                {heading}
-              </th>
-              {cells.map((cell, index) => (
-                <td key={index} className="px-5 py-3.5">
-                  {cell}
-                </td>
+    <div className="my-6">
+      <p className="font-display text-[1.1875rem] font-semibold text-ink">{block.caption}</p>
+      <div
+        role="region"
+        aria-label={block.caption}
+        tabIndex={0}
+        className="mt-5 overflow-x-auto rounded-[0.875rem] border border-line bg-white focus-visible:outline-2 focus-visible:outline-ink"
+      >
+        <table className="w-full min-w-120 border-collapse text-left text-sm leading-[1.55] sm:text-base">
+          <caption className="sr-only">{block.caption}</caption>
+          <thead className="bg-ink text-white">
+            <tr>
+              {block.columns.map((column, index) => (
+                <th
+                  key={index}
+                  scope="col"
+                  className="px-3.5 py-3 font-mono text-xs font-medium tracking-[0.06em] uppercase"
+                >
+                  {column}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {block.rows.map(([heading, ...cells]) => (
+              <tr key={heading} className="border-t border-line align-top">
+                <th scope="row" className="px-3.5 py-3 font-semibold text-ink">
+                  {heading}
+                </th>
+                {cells.map((cell, index) => (
+                  <td key={index} className="px-3.5 py-3 text-body">
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
@@ -208,5 +218,26 @@ function ChecklistBlock({ block }: { block: BlockOf<"checklist"> }) {
         ))}
       </ul>
     </div>
+  );
+}
+
+/** Framed product screenshot inside an article section. */
+function ImageBlock({ block }: { block: BlockOf<"image"> }) {
+  return (
+    <figure className="mt-8 rounded-[1.375rem] bg-[#F1F7FC] px-5 pt-6 pb-5 sm:px-8 sm:pt-8 sm:pb-6.5">
+      <Image
+        src={block.src}
+        alt={block.alt}
+        width={block.width}
+        height={block.height}
+        sizes="(min-width: 1024px) 42.5rem, 100vw"
+        className="h-auto w-full drop-shadow-[0_1.25rem_1.125rem_rgba(16,30,54,0.2)]"
+      />
+      {block.caption && (
+        <figcaption className="mt-4.5 text-center font-sans text-sm leading-normal text-[#52525B]">
+          {block.caption}
+        </figcaption>
+      )}
+    </figure>
   );
 }

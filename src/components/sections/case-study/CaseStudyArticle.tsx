@@ -15,7 +15,7 @@ interface CaseStudyArticleProps {
  * Pull quote testimonial, and the Customer Video card matching CaseStudy.dc.html.
  */
 export function CaseStudyArticle({ study }: CaseStudyArticleProps) {
-  const { company, quote, metrics, detail } = study;
+  const { quote, detail } = study;
 
   if (!detail) return null;
 
@@ -95,7 +95,7 @@ export function CaseStudyArticle({ study }: CaseStudyArticleProps) {
             {/* Big Outcome Banner */}
             <div className="mt-[1.375rem] rounded-[1.25rem] bg-[linear-gradient(90deg,#EAF2FB,#fff)] px-[1.375rem] py-[1.625rem] shadow-[inset_0_0_0_0.0625rem_#DCEAF6] lg:mt-5 lg:grid lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-7 lg:rounded-3xl lg:px-[2.125rem] lg:py-[1.625rem]">
               <p className="font-display text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.03em] text-brand lg:text-[2.75rem] lg:leading-none lg:whitespace-nowrap">
-                {metrics[2]?.value || "4 days"}
+                {detail.outcomeStats[0]}
               </p>
               <span className="mt-3 block font-sans text-base leading-[1.6] text-body lg:mt-0 lg:text-lg">
                 {detail.outcomeStatement}
@@ -150,10 +150,10 @@ export function CaseStudyArticle({ study }: CaseStudyArticleProps) {
                 </span>
                 <div>
                   <p className="font-sans text-[0.9375rem] font-semibold text-white lg:text-base">
-                    {quote.role}
+                    {quote.speaker}
                   </p>
                   <p className="font-sans text-[0.8125rem] text-white/65 lg:text-sm">
-                    {company}
+                    {quote.role}
                   </p>
                 </div>
               </figcaption>
@@ -205,10 +205,10 @@ export function CaseStudyArticle({ study }: CaseStudyArticleProps) {
               {/* Caption in bottom left */}
               <div className="absolute bottom-3.5 left-[1.125rem] text-white lg:bottom-6 lg:left-7">
                 <p className="font-sans text-[0.9375rem] font-semibold lg:text-base">
-                  {quote.role}
+                  {quote.speaker}
                 </p>
                 <p className="mt-[0.1875rem] font-mono text-xs uppercase tracking-[0.06em] text-white/70 lg:mt-1 lg:tracking-[0.08em]">
-                  {company}
+                  {quote.role}
                 </p>
               </div>
             </div>

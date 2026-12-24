@@ -2,6 +2,7 @@ import type { BlogArticleDetail } from "@/types";
 
 /** Body of /blog/new-cfo-first-100-days. */
 export const newCfoDetail: BlogArticleDetail = {
+  heroBannerImage: "/images/blog/hero-new-cfo.jpg",
   hero: {
     eyebrow: "Days to close",
     lead: "Median: 6 days.",

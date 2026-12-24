@@ -71,15 +71,17 @@ export function SolutionsCta({ cta }: SolutionsCtaProps) {
                   {cta.primaryCta.label}
                 </ButtonLink>
 
-                <ButtonLink
-                  href={cta.secondaryCta.href}
-                  variant="secondary"
-                  shape="pill"
-                  size="md"
-                  className="border-white/35 text-white hover:bg-white/10 hover:text-white"
-                >
-                  {cta.secondaryCta.label}
-                </ButtonLink>
+                {cta.secondaryCta && (
+                  <ButtonLink
+                    href={cta.secondaryCta.href}
+                    variant="secondary"
+                    shape="pill"
+                    size="md"
+                    className="border-white/35 text-white hover:bg-white/10 hover:text-white"
+                  >
+                    {cta.secondaryCta.label}
+                  </ButtonLink>
+                )}
               </div>
             </div>
           </div>

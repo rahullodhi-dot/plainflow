@@ -35,11 +35,11 @@ export function BlogArticleProse({
   return (
     <article className="min-w-0 text-ink">
       {/* Short answer */}
-      <div className="rounded-[1.375rem] border border-sky-soft/80 bg-panel p-6 shadow-sm sm:p-8">
-        <p className="font-mono text-xs font-semibold tracking-[0.08em] text-sky-deep uppercase">
+      <div className="rounded-[1.5rem] border border-[#BFD6EA] bg-[#F7F7F8] p-6 sm:px-9 sm:py-8">
+        <p className="font-mono text-xs font-medium tracking-[0.1em] text-sky-deep uppercase">
           The short answer
         </p>
-        <p className="mt-3 font-sans text-base leading-relaxed text-body sm:text-[1.0625rem]">
+        <p className="mt-3.5 font-sans text-base leading-[1.65] text-[#27272A] sm:text-[1.125rem]">
           {shortAnswer.question && (
             <strong className="font-semibold text-ink">{shortAnswer.question} </strong>
           )}
@@ -69,17 +69,17 @@ export function BlogArticleProse({
       {/* Common questions */}
       <section className="mt-14" itemScope itemType="https://schema.org/FAQPage">
         <SectionHeading id="faq" index={sections.length} title="Common questions" />
-        <div className="mt-6 divide-y divide-sky-soft/40 rounded-[1.25rem] border border-sky-soft/60 bg-white">
+        <div className="mt-5 divide-y divide-line overflow-hidden rounded-[1.375rem] border border-[#D6E6F4] bg-white">
           {faqs.map((faq, index) => (
             <details
               key={faq.question}
-              className="group p-5 sm:p-6"
+              className="group px-5 py-5 sm:px-6.5 sm:py-5.5"
               open={index === 0 ? true : undefined}
               itemProp="mainEntity"
               itemScope
               itemType="https://schema.org/Question"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-semibold text-ink group-hover:text-brand">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-semibold text-ink group-hover:text-brand sm:text-lg">
                 <span itemProp="name">{faq.question}</span>
                 <ChevronDown
                   aria-hidden="true"
@@ -87,7 +87,7 @@ export function BlogArticleProse({
                 />
               </summary>
               <div itemProp="acceptedAnswer" itemScope itemType="https://schema.org/Answer">
-                <p itemProp="text" className="mt-3 font-sans text-sm leading-relaxed text-body">
+                <p itemProp="text" className="mt-3.5 font-sans text-base leading-[1.7] text-body">
                   {faq.answer}
                 </p>
               </div>
@@ -97,9 +97,9 @@ export function BlogArticleProse({
       </section>
 
       {/* Sources */}
-      <div className="mt-14 rounded-[1.25rem] border border-sky-soft/60 bg-panel p-6 text-xs text-muted">
-        <p className="font-mono font-semibold text-ink uppercase">Sources</p>
-        <ol className="mt-3 list-inside list-decimal space-y-2 font-sans">
+      <div className="mt-14 rounded-[1.375rem] border border-[#D6E6F4] bg-[#F7F7F8] p-6 sm:px-8 sm:py-7">
+        <p className="font-sans text-sm font-bold text-ink">Sources</p>
+        <ol className="mt-2.5 list-inside list-decimal space-y-2 font-sans text-[0.9375rem] leading-[1.6] text-[#27272A]">
           {sources.map(({ source, date, href }) => (
             <li key={source}>
               {href ? (
@@ -107,29 +107,29 @@ export function BlogArticleProse({
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-body underline decoration-sky-soft underline-offset-2 hover:text-brand"
+                  className="font-medium text-[#27272A] underline decoration-sky-soft underline-offset-2 hover:text-brand"
                 >
                   {source}
                 </a>
               ) : (
-                <span className="font-medium text-body">{source}</span>
+                <span>{source}</span>
               )}
-              {date && <span className="font-mono"> — {date}</span>}
+              {date && <span> — {date}</span>}
             </li>
           ))}
         </ol>
-        <p className="mt-4 font-mono text-[0.6875rem]">
+        <p className="mt-4 font-sans text-sm text-muted">
           {sourcesCheckedDate && `Figures checked against these sources on ${sourcesCheckedDate}. `}
           We update this article when new data is published.
         </p>
       </div>
 
       {/* Topics */}
-      <ul className="mt-8 flex flex-wrap gap-2">
+      <ul className="mt-6 flex flex-wrap gap-2">
         {tags.map((tag) => (
           <li
             key={tag}
-            className="rounded-full border border-sky-soft/80 bg-white px-3.5 py-1 font-mono text-xs text-body"
+            className="rounded-full bg-[#F3F3F4] px-3.5 py-1.5 font-sans text-[0.8125rem] text-ink-soft"
           >
             {tag}
           </li>
@@ -137,9 +137,9 @@ export function BlogArticleProse({
       </ul>
 
       {/* About Plainflow */}
-      <div className="mt-12 rounded-[1.375rem] border border-sky-soft/60 bg-panel p-6 sm:p-8">
-        <p className="font-display text-lg font-semibold text-ink">{aboutCompany.title}</p>
-        <p className="mt-3 font-sans text-sm leading-relaxed text-body">{aboutCompany.text}</p>
+      <div className="mt-8 rounded-[1.125rem] border border-line bg-[#F7F7F8] p-6 sm:px-8 sm:py-7">
+        <p className="font-sans text-[1.0625rem] font-semibold text-ink">{aboutCompany.title}</p>
+        <p className="mt-2.5 font-sans text-base leading-[1.7] text-[#52525B]">{aboutCompany.text}</p>
       </div>
 
       <BlogArticleAuthor article={article} />
@@ -152,9 +152,9 @@ function SectionHeading({ id, index, title }: { id: string; index: number; title
   return (
     <h2
       id={id}
-      className="scroll-mt-24 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl"
+      className="mt-14 scroll-mt-25 font-display text-2xl font-semibold leading-[1.25] tracking-[-0.015em] text-ink sm:text-[2rem]"
     >
-      <span className="mr-3 font-mono text-brand">{formatSectionNumber(index)}</span>
+      <span className="mr-2.5 text-brand">{formatSectionNumber(index)}</span>
       {title}
     </h2>
   );

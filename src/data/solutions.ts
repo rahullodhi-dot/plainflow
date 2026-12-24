@@ -3,7 +3,8 @@ import type { SolutionsPageContent } from "@/types";
 
 /**
  * Solutions page copy and structure.
- * Sourced directly from Solutions.dc.html in the design prototype.
+ * Sourced from Solutions.dc.html and SolutionsR.dc.html in the design prototype,
+ * preserving working case study routes in this repository.
  *
  * Content is kept strictly separate from UI components per AGENTS.md.
  */
@@ -16,21 +17,13 @@ export const solutionsContent: SolutionsPageContent = {
   hero: {
     eyebrow: "Product & Solutions · Use cases",
     title: {
-      line1: "The SOP covers the 80%.",
-      line2: "We handle the",
+      line1: "The SOP is 80%.",
+      line2: "The job is the",
       line3: "messy 20%.",
     },
-    // One string per paragraph
-    description: [
-      "Your SOP (Standard Operating Procedure) isn’t how finance really works. It documents the process. It doesn’t document the exceptions, the workarounds, the judgment calls or the vendor quirks that your finance team has learned to navigate over the years.",
-      "That’s the other messy 20%. And it’s probably the most valuable knowledge in your finance operation.",
-      "Plainflow makes financial operations not only automated but understood, documented and repeatable so you can scale. Pick the problem you’re solving.",
-    ],
-    primaryCta: {
-      label: "Book a demo",
-      href: siteConfig.bookDemoHref,
-    },
-    secondaryCta: {
+    description:
+      "Plainflow handles the exceptions and judgment calls behind every close.",
+    cta: {
       label: "See customer stories",
       href: "/case-studies",
     },
@@ -41,175 +34,211 @@ export const solutionsContent: SolutionsPageContent = {
       id: "uc-close",
       number: "01",
       title: "Consolidation & close",
-      shortDesc: "One close across every entity",
-      tag: "01 / 06 Consolidation & close",
+      tag: "Consolidation & close",
       heading: "One close across every entity.",
-      messyPart: {
-        label: "The messy part",
-        text: "Every entity closes at its own pace, in its own ledger and currency. Group numbers arrive weeks after month end, and still need checking.",
-      },
-      handlesTitle: "How Plainflow handles it",
+      description:
+        "Every entity closes at its own pace, and group numbers arrive weeks late.",
       steps: [
-        "Connect every ERP, spreadsheet and entity, without replacing a system.",
-        "Map to one chart of accounts and consolidate in a single flow.",
-        "Close and report from one trusted view.",
+        "Connect every ERP and spreadsheet",
+        "Map to one chart of accounts",
+        "Close and report from one view",
       ],
       outcome: {
-        highlight: "Close in days, not weeks.",
         linkText: "Medical device company · 36 entities, 8 countries",
         linkHref: "/case-studies/medical-device",
       },
       image: "/images/solutions/01-consolidation.jpg",
-      chip: {
-        primary: "36 entities",
-        secondary: "Consolidated",
-      },
+      imageAlt:
+        "ERP, spreadsheet and ledger screens flowing into one consolidated report",
+      imageWidth: 1402,
+      imageHeight: 1122,
     },
     {
       id: "uc-interco",
       number: "02",
       title: "Intercompany & FX",
-      shortDesc: "Intercompany matched, FX translated",
-      tag: "02 / 06 Intercompany & FX",
+      tag: "Intercompany & FX",
       heading: "Intercompany, matched. Currencies, translated.",
-      messyPart: {
-        label: "The messy part",
-        text: "Your intercompany is booked a month apart, in two currencies, and someone reconciles it by hand before every close.",
-      },
-      handlesTitle: "How Plainflow handles it",
+      description:
+        "Two currencies, a month apart, reconciled by hand before every close.",
       steps: [
-        "Match intercompany balances across every entity.",
-        "Run eliminations and currency translation inside the close.",
-        "Flag the real exceptions for a person to judge.",
+        "Match balances across every entity",
+        "Eliminate and translate inside the close",
+        "Flag only the real exceptions",
       ],
       outcome: {
-        highlight: "Eliminations and translation, handled in the flow.",
         linkText: "Medical device company · intercompany and FX across 8 countries",
         linkHref: "/case-studies/medical-device",
       },
       image: "/images/solutions/02-intercompany.jpg",
-      chip: {
-        primary: "Intercompany",
-        secondary: "Matched",
-      },
+      imageAlt:
+        "Entity A and Entity B ledgers in two currencies, matched line by line with one exception flagged",
+      imageWidth: 1200,
+      imageHeight: 960,
     },
     {
       id: "uc-board",
       number: "03",
       title: "Management & board reporting",
-      shortDesc: "Board-ready reporting",
-      tag: "03 / 06 Management & board reporting",
+      tag: "Management & board reporting",
       heading: "Board-ready, without the scramble.",
-      messyPart: {
-        label: "The messy part",
-        text: "Management packs are rebuilt by hand every month, division by division, from numbers nobody fully trusts.",
-      },
-      handlesTitle: "How Plainflow handles it",
+      description:
+        "Management packs are rebuilt by hand every month, division by division.",
       steps: [
-        "Bring every division and country into one source of truth.",
-        "Keep management reporting consistent across the group.",
-        "Build the board pack from the same view.",
+        "One source of truth for every division",
+        "Consistent reporting across the group",
+        "Board pack built from the same view",
       ],
       outcome: {
-        highlight: "Consistent reporting across every division.",
-        linkText: "“Plainflow streamlined management reporting across divisions and countries.”",
+        linkText:
+          "“Plainflow streamlined management reporting across divisions and countries.”",
         linkHref: "/case-studies/medical-device",
       },
       image: "/images/solutions/03-reporting.jpg",
-      chip: {
-        primary: "Board pack",
-        secondary: "Ready",
-      },
+      imageAlt: "All divisions flowing into one board pack",
+      imageWidth: 1200,
+      imageHeight: 960,
     },
     {
       id: "uc-audit",
       number: "04",
       title: "IPO & audit readiness",
-      shortDesc: "Every figure traced to source",
-      tag: "04 / 06 IPO & audit readiness",
+      tag: "IPO & audit readiness",
       heading: "Every figure traced to source.",
-      messyPart: {
-        label: "The messy part",
-        text: "An auditor asks where a number came from, and the answer lives in one person’s spreadsheet.",
-      },
-      handlesTitle: "How Plainflow handles it",
+      description:
+        "An auditor asks where a number came from, and the answer lives in one spreadsheet.",
       steps: [
-        "Compute every figure from the source transaction.",
-        "Document each process so an auditor or a new hire can follow it.",
-        "If it can’t be traced, it isn’t published.",
+        "Every figure computed from its source",
+        "Every process documented",
+        "Nothing published that can’t be traced",
       ],
       outcome: {
-        highlight: "Audit-ready numbers, ahead of an IPO.",
         linkText: "Medical device company · preparing for IPO",
         linkHref: "/case-studies/medical-device",
       },
       image: "/images/solutions/04-audit.jpg",
-      chip: {
-        primary: "Figure traced",
-        secondary: "Source transaction",
-      },
+      imageAlt: "A report line traced to the matching invoice, both showing 4,250",
+      imageWidth: 1200,
+      imageHeight: 960,
     },
     {
       id: "uc-data",
       number: "05",
       title: "Data ingestion & consistency",
-      shortDesc: "Clean, consistent source data",
-      tag: "05 / 06 Data ingestion & consistency",
+      tag: "Data ingestion & consistency",
       heading: "Clarity from messy data.",
-      messyPart: {
-        label: "The messy part",
-        text: "Every source system describes the same transaction a little differently, so finance spends its time reconciling inputs instead of analysing.",
-      },
-      handlesTitle: "How Plainflow handles it",
+      description:
+        "Every system describes the same transaction a little differently.",
       steps: [
-        "Connect the systems feeding your finance data.",
-        "Map every field to one shared definition.",
-        "Feed the ledger clean, consistent data.",
+        "Connect the systems feeding finance",
+        "Map every field to one definition",
+        "Feed the ledger clean data",
       ],
       outcome: {
-        highlight: "The same number means the same thing everywhere.",
         linkText: "Student lending platform",
         linkHref: "/case-studies/student-lending",
       },
       image: "/images/solutions/05-data.jpg",
-      chip: {
-        primary: "Sources",
-        secondary: "Consistent",
-      },
+      imageAlt:
+        "Three source systems with different field names feeding one clean ledger",
+      imageWidth: 1200,
+      imageHeight: 960,
     },
     {
       id: "uc-risk",
       number: "06",
       title: "Real-time risk & fraud",
-      shortDesc: "Risk caught as it happens",
-      tag: "06 / 06 Real-time risk & fraud",
+      tag: "Real-time risk & fraud",
       heading: "Risk, caught as it happens.",
-      messyPart: {
-        label: "The messy part",
-        text: "Fraud spreads faster than periodic reviews can catch it. By the time a pattern shows up in a report, the loss has happened.",
-      },
-      handlesTitle: "How Plainflow handles it",
+      description:
+        "By the time a pattern shows up in a report, the loss has happened.",
       steps: [
-        "Monitor activity continuously, across every market.",
-        "Surface unusual patterns as real-time alerts.",
-        "Give finance and risk the same view, at the same moment.",
+        "Monitor every market continuously",
+        "See unusual patterns as live alerts",
+        "Finance and risk share one view",
       ],
       outcome: {
-        highlight: "Real-time alerts, not after-the-fact reviews.",
         linkText: "International payments company",
         linkHref: "/case-studies/international-payments",
       },
       image: "/images/solutions/06-risk.jpg",
-      chip: {
-        primary: "Alert",
-        secondary: "Raised in real time",
-      },
+      imageAlt:
+        "Market activity chart with a live alert on a sudden spike, shared by finance and risk",
+      imageWidth: 1200,
+      imageHeight: 960,
     },
   ],
+  productShowcase: {
+    eyebrow: "See the product",
+    title: "Your group, on one screen.",
+    caption: "Screens show sample data.",
+    items: [
+      {
+        id: "overview",
+        title: "Overview",
+        description:
+          "The whole group in one view: revenue, EBITDA and net profit.",
+        image: "/images/solutions/product-overview.webp",
+        imageAlt: "Overview screen in Plainflow, sample data",
+      },
+      {
+        id: "close",
+        title: "Close",
+        description: "Every close task on one timeline, agents and people.",
+        image: "/images/solutions/product-close.webp",
+        imageAlt: "Close screen in Plainflow, sample data",
+      },
+      {
+        id: "trace",
+        title: "Trace to source",
+        description: "Follow any figure back to the invoice behind it.",
+        image: "/images/solutions/product-trace.webp",
+        imageAlt: "Trace to source screen in Plainflow, sample data",
+      },
+      {
+        id: "board-pack",
+        title: "Board pack",
+        description: "Statements and commentary, ready as PDF or PowerPoint.",
+        image: "/images/solutions/product-board-pack.webp",
+        imageAlt: "Board pack screen in Plainflow, sample data",
+      },
+      {
+        id: "cash",
+        title: "Cash",
+        description: "Thirteen weeks ahead, across every currency.",
+        image: "/images/solutions/product-cash.webp",
+        imageAlt: "Cash screen in Plainflow, sample data",
+      },
+      {
+        id: "ask",
+        title: "Ask Plainflow",
+        description: "Ask in plain words. Every answer cites its ledger lines.",
+        image: "/images/solutions/product-ask.webp",
+        imageAlt: "Ask Plainflow screen in Plainflow, sample data",
+      },
+    ],
+  },
   pillars: {
-    eyebrow: "How Plainflow Works",
-    title: "How Plainflow Works",
+    eyebrow: "How it works",
+    title: {
+      lead: "How Plainflow ",
+      highlight: "works.",
+    },
     description: "The same three steps sit under every use case.",
+    understandChips: [
+      "SOPs",
+      "ERPs",
+      "Spreadsheets",
+      "Emails",
+      "Exceptions",
+      "Know-how",
+    ],
+    automateRows: ["Connect", "Reconcile", "Resolve"],
+    controlChecks: [
+      "Traced to source",
+      "Approved by your team",
+      "Logged and owned",
+    ],
     items: [
       {
         step: "01",
@@ -237,13 +266,12 @@ export const solutionsContent: SolutionsPageContent = {
   faq: {
     eyebrow: "Frequently asked",
     title: "Straight answers.",
-    subtitle: "If it can’t be traced, it isn’t published. That goes for our answers too.",
+    subtitle:
+      "If it can’t be traced, it isn’t published. That goes for our answers too.",
     card: {
-      title: "Still have a question?",
-      description: "Ask Naveen directly on a 30-minute call.",
-      buttonLabel: "Book a demo",
-      buttonHref: siteConfig.bookDemoHref,
-      allQuestionsLabel: "All questions →",
+      title: "Don’t see yours?",
+      description: "Browse every question we get asked.",
+      allQuestionsLabel: "All questions",
       allQuestionsHref: "/faq",
     },
     items: [
@@ -294,14 +322,11 @@ export const solutionsContent: SolutionsPageContent = {
   cta: {
     eyebrow: "Your use case",
     title: "Bring us your messiest close.",
-    subtitle: "A 30-minute walkthrough on a structure like yours. Messy parts included.",
+    subtitle:
+      "A 30-minute walkthrough on a structure like yours. Messy parts included.",
     primaryCta: {
       label: "Book a demo",
       href: siteConfig.bookDemoHref,
-    },
-    secondaryCta: {
-      label: "Read the FAQ",
-      href: "/faq",
     },
   },
 };

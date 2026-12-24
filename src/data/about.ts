@@ -43,7 +43,7 @@ export const aboutContent: AboutPageContent = {
     founder: {
       name: "Naveen Agnihotri",
       role: "Founder & CEO, Plainflow",
-      avatar: "/images/naveen-agnihotri.webp",
+      avatar: "/images/naveen-agnihotri.jpg",
       profileHref: founderPageHref,
     },
   },
@@ -94,7 +94,7 @@ export const aboutContent: AboutPageContent = {
       {
         name: "Naveen Agnihotri",
         role: "Founder & CEO",
-        avatar: "/images/naveen-agnihotri.webp",
+        avatar: "/images/naveen-agnihotri.jpg",
         profileHref: founderPageHref,
         bio: "AI entrepreneur and investor, building technology companies since 2005. PhD from Columbia University, with research at MIT.",
       },

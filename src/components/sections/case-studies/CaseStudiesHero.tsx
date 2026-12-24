@@ -2,12 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Play } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, Play } from "lucide-react";
 
 import { CountUp } from "@/components/ui/CountUp";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
-import { siteConfig } from "@/config/site";
 import type { CaseStudiesPageContent } from "@/types";
 
 interface CaseStudiesHeroProps {
@@ -27,7 +26,7 @@ interface CaseStudiesHeroProps {
  * arrive via a deep link.
  */
 export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
-  const { eyebrow, title, description, metrics, stage } = hero;
+  const { eyebrow, title, description, storyCta, metrics, stage } = hero;
 
   // The animation stage element — CSS animations are paused while invisible
   const stageRef = useRef<HTMLDivElement>(null);
@@ -90,22 +89,17 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
               {/* Action Buttons */}
               <div className="mt-7 lg:mt-9 flex flex-col gap-3 sm:flex-row sm:items-center lg:gap-3.5">
                 <Link
-                  href="#voices"
+                  href={storyCta.href}
                   className="inline-flex h-[3.25rem] items-center justify-center gap-2.5 rounded-[0.875rem] lg:rounded-full bg-brand px-6 lg:px-[1.625rem] font-sans text-base lg:text-[0.9375rem] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(179,18,30,0.75)] lg:shadow-[0_18px_36px_-14px_rgba(179,18,30,0.75),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
                 >
-                  <span>Watch customer videos</span>
-                  <span aria-hidden="true" className="text-xs">▶</span>
-                </Link>
-                <Link
-                  href={siteConfig.bookDemoHref}
-                  className="inline-flex h-[3.25rem] items-center justify-center rounded-[0.875rem] lg:rounded-full border-0 bg-transparent px-6 lg:px-[1.625rem] font-sans text-base lg:text-[0.9375rem] font-semibold text-white shadow-[inset_0_0_0_1.5px_rgba(255,255,255,0.35)] transition-all hover:bg-white/[0.08] hover:-translate-y-0.5"
-                >
-                  Book a demo
+                  <span>{storyCta.label}</span>
+                  <ArrowDown aria-hidden="true" className="h-3.5 w-3.5" />
                 </Link>
               </div>
 
               {/* 3 Metrics Row */}
-              <div className="mt-9 lg:mt-10 grid grid-cols-[0.6fr_0.7fr_1.5fr] gap-3 border-t border-sky-soft/28 pt-[1.375rem] lg:pt-6 sm:grid-cols-[auto_auto_auto] sm:justify-start sm:gap-x-9 lg:gap-x-8">
+              {metrics.length > 0 && (
+                <div className="mt-9 lg:mt-10 grid grid-cols-[0.6fr_0.7fr_1.5fr] gap-3 border-t border-sky-soft/28 pt-[1.375rem] lg:pt-6 sm:grid-cols-[auto_auto_auto] sm:justify-start sm:gap-x-9 lg:gap-x-8">
                 {metrics.map((metric, idx) => (
                   <div
                     key={metric.label}
@@ -127,7 +121,8 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
                     </p>
                   </div>
                 ))}
-              </div>
+                </div>
+              )}
             </div>
           </Reveal>
 

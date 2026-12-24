@@ -161,13 +161,19 @@ export function CustomerVoices({ voices }: CustomerVoicesProps) {
               >
                 <X className="h-5 w-5" />
               </button>
-              <video
-                src={activeVideo.videoSrc ?? "/videos/founder-message.mp4"}
-                controls
-                autoPlay
-                playsInline
-                className="h-full w-full object-cover"
-              />
+              {activeVideo.videoSrc ? (
+                <video
+                  src={activeVideo.videoSrc}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <p className="flex h-full items-center justify-center px-8 text-center font-display text-2xl text-white">
+                  Customer video coming soon.
+                </p>
+              )}
             </div>
           </div>
         )}

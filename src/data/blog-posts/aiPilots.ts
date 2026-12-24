@@ -2,6 +2,7 @@ import type { BlogArticleDetail } from "@/types";
 
 /** Body of /blog/why-ai-pilots-fail-in-finance. */
 export const aiPilotsDetail: BlogArticleDetail = {
+  heroBannerImage: "/images/blog/hero-ai-pilots.jpg",
   hero: {
     eyebrow: "AI in the mid-market",
     lead: "86% integrated AI.",
