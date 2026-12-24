@@ -248,9 +248,7 @@ export const homeFounderAboutContent: HomeFounderAboutContent = {
   eyebrow: founderProfileContent.eyebrow,
   name: founderProfileContent.name,
   role: founderProfileContent.role,
-  bio: [
-    "Dr. Naveen Agnihotri is the Founder and CEO of Plainflow, which applies AI to enterprise operations and finance workflows that standard tools miss. Its AI agents run inside clients’ systems to automate reconciliations, consolidations and reporting, with every figure traceable to source. An AI entrepreneur and investor, he has been building technology companies since 2005. He holds a PhD from Columbia University and continued his research at MIT...",
-  ],
+  bio: founderProfileContent.bio.slice(0, 1),
   image: {
     src: founderProfileContent.photo.src,
     alt: founderProfileContent.photo.alt,
