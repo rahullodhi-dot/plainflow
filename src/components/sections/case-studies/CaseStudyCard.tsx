@@ -42,7 +42,7 @@ export function CaseStudyCard({
             >
               <Image
                 src={study.image}
-                alt={study.company}
+                alt={study.sector}
                 fill
                 sizes="(min-width: 1024px) 35rem, 100vw"
                 loading="lazy"
@@ -71,7 +71,7 @@ export function CaseStudyCard({
                 {storyLabel} {study.number}
               </p>
               <h2 className="mt-3.5 font-display text-[2.625rem] font-bold leading-[1.05] tracking-[-0.035em] text-brand sm:text-5xl lg:mt-3.5 lg:text-[3.25rem]">
-                {study.company}
+                {study.sector}
               </h2>
               <p className="mt-3.5 font-display text-[1.375rem] font-semibold leading-[1.3] tracking-[-0.015em] text-ink sm:text-[1.5rem]">
                 {study.heading}

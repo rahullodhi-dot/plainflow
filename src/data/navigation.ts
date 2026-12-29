@@ -7,7 +7,50 @@ import type { FooterContent, NavItem } from "@/types";
  */
 export const mainNavigation: NavItem[] = [
   { label: "Product & Solutions", href: "/product-and-solutions" },
-  { label: "Case studies", href: "/case-studies" },
+  {
+    label: "Case studies",
+    href: "/case-studies",
+    // One link per sector. Customers are never named, so labels describe the industry.
+    // Kept as plain links: importing the case study data would send it all to the browser.
+    children: [
+      {
+        label: "All case studies",
+        href: "/case-studies",
+        description: "Every customer story in one place",
+        icon: "book-open",
+      },
+      {
+        label: "Real estate",
+        href: "/case-studies/real-estate-fund-reporting",
+        description: "Quarterly investor reporting",
+        icon: "building",
+      },
+      {
+        label: "Manufacturing",
+        href: "/case-studies/manufacturing-inventory-valuation",
+        description: "Inventory valuation and cash",
+        icon: "factory",
+      },
+      {
+        label: "Media services",
+        href: "/case-studies/media-services-client-profitability",
+        description: "Payroll and client profitability",
+        icon: "megaphone",
+      },
+      {
+        label: "Medical technology",
+        href: "/case-studies/medtech-multi-entity-consolidation",
+        description: "Multi-entity consolidation",
+        icon: "stethoscope",
+      },
+      {
+        label: "SaaS",
+        href: "/case-studies/saas-month-end-close",
+        description: "Month-end close and finance operations",
+        icon: "cloud",
+      },
+    ],
+  },
   {
     label: "Resources",
     href: "/cfo-guides",

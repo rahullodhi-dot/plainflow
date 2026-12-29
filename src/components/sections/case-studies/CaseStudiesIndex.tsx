@@ -63,7 +63,7 @@ export function CaseStudiesIndex({ stories, studies }: CaseStudiesIndexProps) {
 
                 <div className="flex flex-1 flex-col px-5.5 pt-5 pb-5.5 lg:px-7 lg:pt-6.5 lg:pb-7">
                   <p className="font-mono text-xs tracking-[0.08em] text-muted uppercase">
-                    {study.company}
+                    {study.sector}
                   </p>
                   <h3 className="mt-2.5 font-display text-[1.375rem] leading-tight font-semibold tracking-[-0.015em] text-balance text-ink lg:mt-3 lg:text-2xl">
                     {study.heading}

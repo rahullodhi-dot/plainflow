@@ -16,7 +16,7 @@ interface CaseStudyDetailHeroProps {
  * Sourced directly from CaseStudy.dc.html and CaseStudyR.dc.html.
  */
 export function CaseStudyDetailHero({ study }: CaseStudyDetailHeroProps) {
-  const { industry, company, heading, lead, image, badge, metrics } = study;
+  const { industry, sector, heading, lead, image, badge, metrics } = study;
   const glanceMetrics = metrics.filter((m) => m.label !== "Industry");
 
   return (
@@ -68,7 +68,7 @@ export function CaseStudyDetailHero({ study }: CaseStudyDetailHeroProps) {
                     className="text-sky-soft"
                   >
                     <span className="hidden lg:inline">Customer story · </span>
-                    {company}
+                    {sector}
                   </Eyebrow>
 
                   <h1 className="mt-4 lg:mt-5 font-display text-[2.25rem] leading-[1.12] font-semibold tracking-[-0.02em] text-white sm:text-[3.125rem] lg:text-[3.5rem] lg:leading-[1.08] lg:tracking-[-0.025em] text-balance">
@@ -119,7 +119,7 @@ export function CaseStudyDetailHero({ study }: CaseStudyDetailHeroProps) {
               <div className="relative aspect-[4/3.4] sm:aspect-[16/9] lg:aspect-auto lg:h-[35rem] w-full overflow-hidden rounded-[1.375rem] lg:rounded-[1.75rem] shadow-[0_1.875rem_3.75rem_-2.25rem_rgba(0,0,0,0.9)] lg:shadow-[0_3.75rem_6.25rem_-3.125rem_rgba(0,0,0,0.9)]">
                 <Image
                   src={image}
-                  alt={company}
+                  alt={sector}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 35rem"

@@ -16,7 +16,8 @@ import { clamp01, easeInOutCubic } from "@/lib/animation";
 */
 
 /** Design pixels of scrolling that the whole zoom takes. */
-export const ZOOM_DISTANCE = 2000;
+// Was 2000. Shortened after team feedback that the homepage felt slow to get through.
+export const ZOOM_DISTANCE = 1300;
 /** Design width of the page. */
 export const DESIGN_WIDTH = 1440;
 const HEADER_HEIGHT = 72;

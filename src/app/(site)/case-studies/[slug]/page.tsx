@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { CaseStudyArticle } from "@/components/sections/case-study/CaseStudyArticle";
+import { CaseStudyArticle, caseStudySectionIds } from "@/components/sections/case-study/CaseStudyArticle";
 import { CaseStudyDetailHero } from "@/components/sections/case-study/CaseStudyDetailHero";
-import { CaseStudyRail } from "@/components/sections/case-study/CaseStudyRail";
+import { CaseStudyRail, type TocItem } from "@/components/sections/case-study/CaseStudyRail";
 import { CaseStudyRelated } from "@/components/sections/case-study/CaseStudyRelated";
 import { CaseStudyResults } from "@/components/sections/case-study/CaseStudyResults";
 import { CaseStudiesCta } from "@/components/sections/case-studies/CaseStudiesCta";
@@ -38,6 +38,7 @@ export async function generateMetadata({
   }
 
   return {
+    alternates: { canonical: `/case-studies/${study.slug}` },
     title: `${study.heading} | Plainflow Case Study`,
     description: study.lead,
     openGraph: {
@@ -54,14 +55,11 @@ export async function generateMetadata({
  * Sourced directly from CaseStudy.dc.html:
  * 1. Dark atmosphere Hero with breadcrumbs, glance stats, and big badge callout.
  * 2. Results strip: the outcome and three results, each with the old situation below.
- * 3. Sticky TOC Rail with scrollspy and mini demo walkthrough card.
- * 4. Deep-dive story article:
- *    - The challenge ("Where things stood.")
- *    - The approach ("How Plainflow helped." with 3-step vertical timeline)
- *    - The outcome ("What changed." with Before/After comparison & pull quote)
- *    - In their words (Video case study card)
+ * 3. Sticky contents rail with a mini demo card.
+ * 4. The story, following the case study document: impact, challenge and messy parts,
+ *    approach, what the team uncovered, before and after table with the quote, video.
  * 5. More customer stories 2-column grid.
- * 6. Case studies FAQ & Closing CTA banner.
+ * 6. This story's own FAQ, then the closing banner with this story's help line.
  */
 export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
   const { slug } = await params;
@@ -70,6 +68,33 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
   if (!study) {
     notFound();
   }
+
+  const { article, rail } = caseStudiesContent;
+  const tocItems: TocItem[] = [
+    { id: caseStudySectionIds.impact, label: article.impact.eyebrow },
+    { id: caseStudySectionIds.challenge, label: article.challenge.eyebrow },
+    { id: caseStudySectionIds.approach, label: article.approach.eyebrow },
+    { id: caseStudySectionIds.uncovered, label: article.uncovered.eyebrow },
+    { id: caseStudySectionIds.outcome, label: article.outcome.eyebrow },
+    { id: caseStudySectionIds.voices, label: article.voices.eyebrow },
+    { id: "cd-rel", label: rail.relatedLabel },
+  ];
+
+  // Each story has its own questions; the general case study FAQ is only a fallback.
+  const faq = study.detail
+    ? {
+        ...caseStudiesContent.faq,
+        items: study.detail.faq.map((item, index) => ({
+          id: `${study.slug}-q${index + 1}`,
+          number: String(index + 1).padStart(2, "0"),
+          ...item,
+        })),
+      }
+    : caseStudiesContent.faq;
+
+  const cta = study.detail
+    ? { ...caseStudiesContent.cta, eyebrow: caseStudiesContent.detailCtaEyebrow, subtitle: study.detail.helpText }
+    : caseStudiesContent.cta;
 
   return (
     <>
@@ -88,10 +113,10 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
         <div className="mx-auto max-w-[60rem] px-5 sm:px-10 lg:max-w-[90rem] lg:px-20">
           <div className="grid grid-cols-1 items-start lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:gap-30">
             {/* Sticky Navigation Rail */}
-            <CaseStudyRail />
+            <CaseStudyRail items={tocItems} labels={rail} />
 
-            {/* Article Sections (Challenge, Approach, Outcome, Video) */}
-            <CaseStudyArticle study={study} />
+            {/* The story */}
+            <CaseStudyArticle study={study} labels={article} />
           </div>
         </div>
       </div>
@@ -99,11 +124,11 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
       {/* 4. More Customer Stories */}
       <CaseStudyRelated currentSlug={study.slug} studies={caseStudiesContent.studies} />
 
-      {/* 5. Case Studies FAQ */}
-      <CaseStudiesFaq faq={caseStudiesContent.faq} variant="detail" />
+      {/* 5. This story's FAQ */}
+      <CaseStudiesFaq faq={faq} variant="detail" />
 
       {/* 6. Closing CTA */}
-      <CaseStudiesCta cta={caseStudiesContent.cta} variant="detail" />
+      <CaseStudiesCta cta={cta} variant="detail" />
     </>
   );
 }

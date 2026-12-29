@@ -9,6 +9,8 @@ import { AboutTeam } from "@/components/sections/about/AboutTeam";
 import { aboutContent } from "@/data/about";
 
 export const metadata: Metadata = {
+  // Search engines treat this address as the real one, whatever host served the page
+  alternates: { canonical: "/about" },
   title: aboutContent.metadata.title,
   description: aboutContent.metadata.description,
 };

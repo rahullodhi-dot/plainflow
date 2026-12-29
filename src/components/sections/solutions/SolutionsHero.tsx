@@ -54,9 +54,11 @@ export function SolutionsHero({ hero, useCases }: SolutionsHeroProps) {
                 <span className="text-brand-bright lg:block">{hero.title.line3}</span>
               </h1>
 
-              <p className="mt-4 max-w-[35rem] font-sans text-base leading-[1.6] text-white/72 sm:text-[1.0625rem] lg:mt-6 lg:max-w-[32.5rem] lg:text-[1.125rem]">
-                {hero.description}
-              </p>
+              <div className="mt-4 max-w-[35rem] space-y-3 font-sans text-base leading-[1.6] text-white/72 sm:text-[1.0625rem] lg:mt-6 lg:max-w-[32.5rem] lg:text-[1.0625rem]">
+                {hero.description.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
 
               <div className="mt-6 hidden lg:mt-8 lg:flex lg:items-center lg:gap-3.5">
                 <ButtonLink

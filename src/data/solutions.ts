@@ -17,18 +17,22 @@ export const solutionsContent: SolutionsPageContent = {
   hero: {
     eyebrow: "Product & Solutions · Use cases",
     title: {
-      line1: "The SOP is 80%.",
-      line2: "The job is the",
+      line1: "The SOP covers the 80%.",
+      line2: "We handle the",
       line3: "messy 20%.",
     },
-    description:
-      "Plainflow handles the exceptions and judgment calls behind every close.",
+    description: [
+      "Your SOP (Standard Operating Procedure) isn’t how finance really works. It documents the process. It doesn’t document the exceptions, the workarounds, the judgment calls or the vendor quirks that your finance team has learned to navigate over the years.",
+      "That’s the other messy 20%. And it’s probably the most valuable knowledge in your finance operation.",
+      "Plainflow makes financial operations not only automated but understood, documented and repeatable so you can scale. Pick the problem you’re solving.",
+    ],
     cta: {
       label: "See customer stories",
       href: "/case-studies",
     },
     quickSolveHeading: "I need to solve…",
   },
+  relatedLabel: "Related:",
   useCases: [
     {
       id: "uc-close",
@@ -44,9 +48,10 @@ export const solutionsContent: SolutionsPageContent = {
         "Close and report from one view",
       ],
       outcome: {
-        linkText: "Medical device company · 36 entities, 8 countries",
-        linkHref: "/case-studies/medical-device",
+        linkText: "Medical technology group · 35 companies, 10 countries",
+        linkHref: "/case-studies/medtech-multi-entity-consolidation",
       },
+      related: ["uc-board", "uc-interco", "uc-data"],
       image: "/images/solutions/01-consolidation.jpg",
       imageAlt:
         "ERP, spreadsheet and ledger screens flowing into one consolidated report",
@@ -67,9 +72,10 @@ export const solutionsContent: SolutionsPageContent = {
         "Flag only the real exceptions",
       ],
       outcome: {
-        linkText: "Medical device company · intercompany and FX across 8 countries",
-        linkHref: "/case-studies/medical-device",
+        linkText: "Medical technology group · intercompany matched across 48 sets of books",
+        linkHref: "/case-studies/medtech-multi-entity-consolidation",
       },
+      related: ["uc-close", "uc-audit"],
       image: "/images/solutions/02-intercompany.jpg",
       imageAlt:
         "Entity A and Entity B ledgers in two currencies, matched line by line with one exception flagged",
@@ -83,19 +89,19 @@ export const solutionsContent: SolutionsPageContent = {
       tag: "Management & board reporting",
       heading: "Board-ready, without the scramble.",
       description:
-        "Management packs are rebuilt by hand every month, division by division.",
+        "Management reports are rebuilt by hand every month, division by division.",
       steps: [
         "One source of truth for every division",
         "Consistent reporting across the group",
-        "Board pack built from the same view",
+        "Board packet built from the same view",
       ],
       outcome: {
-        linkText:
-          "“Plainflow streamlined management reporting across divisions and countries.”",
-        linkHref: "/case-studies/medical-device",
+        linkText: "Medical technology group · 70% faster reporting across divisions",
+        linkHref: "/case-studies/medtech-multi-entity-consolidation",
       },
+      related: ["uc-close", "uc-data"],
       image: "/images/solutions/03-reporting.jpg",
-      imageAlt: "All divisions flowing into one board pack",
+      imageAlt: "All divisions flowing into one board packet",
       imageWidth: 1200,
       imageHeight: 960,
     },
@@ -113,9 +119,10 @@ export const solutionsContent: SolutionsPageContent = {
         "Nothing published that can’t be traced",
       ],
       outcome: {
-        linkText: "Medical device company · preparing for IPO",
-        linkHref: "/case-studies/medical-device",
+        linkText: "Medical technology group · preparing for IPO",
+        linkHref: "/case-studies/medtech-multi-entity-consolidation",
       },
+      related: ["uc-board", "uc-close"],
       image: "/images/solutions/04-audit.jpg",
       imageAlt: "A report line traced to the matching invoice, both showing 4,250",
       imageWidth: 1200,
@@ -135,9 +142,10 @@ export const solutionsContent: SolutionsPageContent = {
         "Feed the ledger clean data",
       ],
       outcome: {
-        linkText: "Student lending platform",
-        linkHref: "/case-studies/student-lending",
+        linkText: "Media services company · payroll from seven countries in one format",
+        linkHref: "/case-studies/media-services-client-profitability",
       },
+      related: ["uc-close", "uc-risk"],
       image: "/images/solutions/05-data.jpg",
       imageAlt:
         "Three source systems with different field names feeding one clean ledger",
@@ -158,9 +166,10 @@ export const solutionsContent: SolutionsPageContent = {
         "Finance and risk share one view",
       ],
       outcome: {
-        linkText: "International payments company",
-        linkHref: "/case-studies/international-payments",
+        linkText: "Specialty chemicals manufacturer · duplicate payments caught before release",
+        linkHref: "/case-studies/manufacturing-inventory-valuation",
       },
+      related: ["uc-data", "uc-audit"],
       image: "/images/solutions/06-risk.jpg",
       imageAlt:
         "Market activity chart with a live alert on a sudden spike, shared by finance and risk",
@@ -197,10 +206,10 @@ export const solutionsContent: SolutionsPageContent = {
       },
       {
         id: "board-pack",
-        title: "Board pack",
+        title: "Board packet",
         description: "Statements and commentary, ready as PDF or PowerPoint.",
         image: "/images/solutions/product-board-pack.webp",
-        imageAlt: "Board pack screen in Plainflow, sample data",
+        imageAlt: "Board packet screen in Plainflow, sample data",
       },
       {
         id: "cash",
@@ -219,7 +228,7 @@ export const solutionsContent: SolutionsPageContent = {
     ],
   },
   pillars: {
-    eyebrow: "How it works",
+    eyebrow: "How Plainflow works",
     title: {
       lead: "How Plainflow ",
       highlight: "works.",

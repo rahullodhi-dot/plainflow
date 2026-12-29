@@ -51,7 +51,7 @@ export function CaseStudyRelated({ currentSlug, studies }: CaseStudyRelatedProps
                 {/* Background Photo */}
                 <Image
                   src={story.image}
-                  alt={story.company}
+                  alt={story.sector}
                   fill
                   sizes="(max-width: 640px) 100vw, 50vw"
                   className="object-cover transition-[scale] duration-1400 ease-out-expo lg:group-hover:scale-106"
@@ -72,7 +72,7 @@ export function CaseStudyRelated({ currentSlug, studies }: CaseStudyRelatedProps
                 <div className="absolute inset-x-[1.125rem] bottom-[1.125rem] flex items-end justify-between gap-3.5 text-white lg:inset-x-[1.875rem] lg:bottom-7 lg:gap-5">
                   <div>
                     <p className="font-sans text-[0.8125rem] text-white/70 lg:font-mono lg:text-xs lg:uppercase lg:tracking-[0.08em] lg:text-white/75">
-                      {story.company}
+                      {story.sector}
                     </p>
                     <h3 className="mt-1 font-display text-[1.375rem] leading-[1.2] font-semibold text-white lg:mt-2.5 lg:text-[2.375rem] lg:leading-[1.15] lg:tracking-[-0.02em]">
                       {story.heading}

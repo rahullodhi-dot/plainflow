@@ -6,33 +6,32 @@ import { ArrowRight } from "lucide-react";
 
 import { FounderNameText } from "@/components/shared/FounderNameText";
 import { siteConfig } from "@/config/site";
+import type { CaseStudiesPageContent } from "@/types";
 
-interface TocItem {
+export interface TocItem {
   id: string;
   label: string;
 }
 
-const TOC_ITEMS: TocItem[] = [
-  { id: "cd-ch", label: "The challenge" },
-  { id: "cd-ap", label: "The approach" },
-  { id: "cd-out", label: "The outcome" },
-  { id: "cd-vo", label: "In their words" },
-  { id: "cd-rel", label: "More stories" },
-];
+interface CaseStudyRailProps {
+  /** Sections of the story in page order, built by the page from the data labels. */
+  items: TocItem[];
+  labels: CaseStudiesPageContent["rail"];
+}
 
 /**
- * Sticky Table of Contents rail on the case study detail page.
- * Tracks current active section using IntersectionObserver.
+ * Sticky contents rail on the case study detail page (desktop only).
+ * Highlights the section currently in view.
  */
-export function CaseStudyRail() {
-  const [activeId, setActiveId] = useState<string>("cd-ch");
+export function CaseStudyRail({ items, labels }: CaseStudyRailProps) {
+  const [activeId, setActiveId] = useState<string>(items[0]?.id ?? "");
 
   useEffect(() => {
     const updateActive = () => {
       const triggerY = window.innerHeight * 0.4;
-      let current = TOC_ITEMS[0].id;
+      let current = items[0]?.id ?? "";
 
-      for (const item of TOC_ITEMS) {
+      for (const item of items) {
         const el = document.getElementById(item.id);
         if (el && el.getBoundingClientRect().top <= triggerY) {
           current = item.id;
@@ -50,7 +49,7 @@ export function CaseStudyRail() {
       window.removeEventListener("scroll", updateActive);
       window.removeEventListener("resize", updateActive);
     };
-  }, []);
+  }, [items]);
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
@@ -65,11 +64,11 @@ export function CaseStudyRail() {
     <aside className="sticky top-24 hidden lg:block">
       <div>
         <p className="mb-2.5 font-mono text-xs uppercase tracking-[0.08em] text-muted">
-          On this page
+          {labels.title}
         </p>
 
-        <nav aria-label="Table of contents" className="flex flex-col">
-          {TOC_ITEMS.map((item) => {
+        <nav aria-label={labels.title} className="flex flex-col">
+          {items.map((item) => {
             const isActive = activeId === item.id;
             return (
               <a
@@ -98,16 +97,16 @@ export function CaseStudyRail() {
       {/* Mini Demo Walkthrough CTA Card */}
       <div className="mt-8 rounded-[1.25rem] bg-[#F7F7F8] p-6 shadow-[inset_0_0_0_0.0625rem_#EDEDEF]">
         <p className="font-display text-[1.1875rem] font-semibold leading-[1.3] text-ink">
-          See it on your own entities.
+          {labels.cardTitle}
         </p>
         <p className="mt-2 text-sm leading-[1.6] text-muted">
-          <FounderNameText text="A 30-minute walkthrough with Naveen." />
+          <FounderNameText text={labels.cardText} />
         </p>
         <Link
           href={siteConfig.bookDemoHref}
           className="mt-[1.125rem] inline-flex h-[2.875rem] items-center gap-2.5 rounded-full bg-brand px-[1.625rem] font-sans text-sm font-semibold text-white shadow-[0_18px_36px_-14px_rgba(179,18,30,0.75),inset_0_1px_0_rgba(255,255,255,0.3)] transition-transform hover:-translate-y-0.5 hover:bg-brand-hover"
         >
-          <span>Book a demo</span>
+          <span>{labels.cardCta}</span>
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>

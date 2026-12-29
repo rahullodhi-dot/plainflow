@@ -20,8 +20,9 @@ export interface ScrollZoomRefs {
 
 // Below this width the homepage is a normal stacked page with no zoom
 const DESKTOP_MIN_WIDTH = 1024;
-// Fraction of the remaining scroll distance covered each frame, for a smooth trailing feel
-const SMOOTHING = 0.16;
+// Fraction of the remaining scroll distance covered each frame. Higher keeps the zoom closer
+// to the scroll position, so it never feels like it is lagging behind.
+const SMOOTHING = 0.25;
 
 /**
  * Drives the homepage scroll zoom on desktop.

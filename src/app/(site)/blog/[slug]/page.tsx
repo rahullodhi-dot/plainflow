@@ -39,6 +39,7 @@ export async function generateMetadata({
   }
 
   return {
+    alternates: { canonical: `/blog/${article.slug}` },
     title: `${article.title} — Plainflow Blog`,
     description: article.description,
     openGraph: {

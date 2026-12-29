@@ -8,6 +8,9 @@ import type { UseCaseItem } from "@/types";
 interface UseCaseCardProps {
   useCase: UseCaseItem;
   index: number;
+  /** Other use cases that belong with this one, already looked up by the page. */
+  related: Pick<UseCaseItem, "id" | "title">[];
+  relatedLabel: string;
 }
 
 /**
@@ -18,7 +21,7 @@ interface UseCaseCardProps {
  * - Clean illustration frame on warm stone (#F2F0ED) with subtle hover zoom.
  * - Category eyebrow, headline, concise problem sentence, 3 checkmark bullets, and case study link.
  */
-export function UseCaseCard({ useCase, index }: UseCaseCardProps) {
+export function UseCaseCard({ useCase, index, related, relatedLabel }: UseCaseCardProps) {
   const isImageRight = index % 2 !== 0;
 
   const illustrationClasses = `group relative block aspect-[4/3.2] w-full overflow-hidden rounded-[1.25rem] bg-[#F2F0ED] shadow-[0_2.5rem_4.375rem_-3rem_rgba(10,10,14,0.45),inset_0_0_0_0.0625rem_rgba(10,10,14,0.05)] sm:aspect-auto sm:h-full sm:min-h-[26.25rem] sm:rounded-[1.625rem] lg:h-[27.5rem] lg:min-h-0 ${
@@ -103,6 +106,24 @@ export function UseCaseCard({ useCase, index }: UseCaseCardProps) {
                     className="size-4 transition-transform duration-500 ease-out-expo group-hover:translate-x-1.25"
                   />
                 </Link>
+              )}
+
+              {/* Links to related use cases further up or down the page */}
+              {related.length > 0 && (
+                <p className="mt-4 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted">
+                  <span>{relatedLabel}</span>
+                  {related.map((item, itemIndex) => (
+                    <span key={item.id}>
+                      <a
+                        href={`#${item.id}`}
+                        className="font-medium text-sky-deep underline decoration-sky-soft underline-offset-3 transition-colors hover:text-ink"
+                      >
+                        {item.title}
+                      </a>
+                      {itemIndex < related.length - 1 && <span aria-hidden="true"> · </span>}
+                    </span>
+                  ))}
+                </p>
               )}
             </div>
           </div>

@@ -13,7 +13,15 @@ export interface NavLink {
 }
 
 /** Icons available to dropdown links. Mapped to Lucide icons in components/layout/navIcons.ts. */
-export type NavIconKey = "book-open" | "video" | "help-circle";
+export type NavIconKey =
+  | "book-open"
+  | "video"
+  | "help-circle"
+  | "building"
+  | "factory"
+  | "megaphone"
+  | "stethoscope"
+  | "cloud";
 
 /**
  * A top-level navigation item. When `children` is present the item
@@ -239,18 +247,6 @@ export interface FounderVideoContent {
   };
 }
 
-/** Homepage introduction to Naveen, shown after the founder video. */
-export interface HomeFounderAboutContent {
-  eyebrow: string;
-  name: { lead: string; highlight: string };
-  role: string;
-  bio: string[];
-  image: { src: string; alt: string; width: number; height: number };
-  credentials: string[];
-  readMoreLabel: string;
-  href: string;
-}
-
 /** "Plain first. Then flow." band on the About page that explains the name. */
 export interface NameBandContent {
   eyebrow: string;
@@ -309,12 +305,14 @@ export interface WhyPlainflowContent {
   description: string;
   /** Keep 4: desktop shows them as one row of four columns. */
   cards: WhyPlainflowCard[];
-  /** Dark band under the cards aimed at advisory firms. */
-  partner: {
-    title: string;
-    description: string;
-    ctaLabel: string;
-  };
+}
+
+/** Dark band for advisory firms, just above the closing call to action on the homepage. */
+export interface AdvisoryBandContent {
+  eyebrow: string;
+  title: string;
+  description: string;
+  ctaLabel: string;
 }
 
 /** Content for the case studies preview section on the homepage. */
@@ -509,6 +507,8 @@ export interface UseCaseItem {
     linkText: string;
     linkHref: string;
   };
+  /** Ids of other use cases on the page that belong with this one. Shown as links (good for SEO). */
+  related: string[];
   image: string;
   imageAlt: string;
   imageWidth: number;
@@ -545,13 +545,16 @@ export interface SolutionsPageContent {
       line2: string;
       line3: string;
     };
-    description: string;
+    /** One entry per paragraph under the headline. */
+    description: string[];
     cta: {
       label: string;
       href: string;
     };
     quickSolveHeading: string;
   };
+  /** Label in front of the related use case links under each use case. */
+  relatedLabel: string;
   useCases: UseCaseItem[];
   productShowcase: ProductShowcaseContent;
   /** "How Plainflow works.": three steps drawn as an animated workflow. Keep exactly 3. */
@@ -998,9 +1001,28 @@ export interface CaseStudyStep {
   description: string;
 }
 
+/** One row of the before and after table on a case study page. */
+export interface CaseStudyComparisonRow {
+  area: string;
+  before: string;
+  after: string;
+}
+
 export interface CaseStudyDetail {
+  /** "The impact" paragraphs, the first section of the story. */
+  impact: string[];
   challengeParagraphs: string[];
+  /** The messy parts that made the work hard, shown as a list under the challenge. */
+  messyParts: string[];
   steps: CaseStudyStep[];
+  /** "What the team uncovered" paragraphs, shown after the approach. */
+  uncovered: string[];
+  /** Before and after, one row per area of the finance operation. */
+  comparison: CaseStudyComparisonRow[];
+  /** Closing banner line: how Plainflow can help a reader with the same problem. */
+  helpText: string;
+  /** Questions about this story. Shown in place of the general case study FAQ. */
+  faq: { question: string; answer: string }[];
   outcomeStatement: string;
   /** Keep exactly 3 in each list, in matching order: the results strip pairs them up. */
   before: string[];
@@ -1018,7 +1040,8 @@ export interface CaseStudyItem {
   number: string;
   slug: string;
   industry: string;
-  company: string;
+  /** Shown in place of the customer's name. Customers are never named on the site. */
+  sector: string;
   heading: string;
   lead: string;
   challenge: string;
@@ -1112,6 +1135,25 @@ export interface CaseStudiesPageContent {
     eyebrow: string;
     beforeLabel: string;
   };
+  /** Section labels for the story on a single case study page, in reading order. */
+  article: {
+    impact: { eyebrow: string; title: string };
+    challenge: { eyebrow: string; title: string; messyPartsLabel: string };
+    approach: { eyebrow: string; title: string };
+    uncovered: { eyebrow: string; title: string };
+    outcome: { eyebrow: string; title: string; areaLabel: string; beforeLabel: string; afterLabel: string };
+    voices: { eyebrow: string; chipLabel: string; playLabel: string };
+  };
+  /** Sticky side rail on a single case study page. */
+  rail: {
+    title: string;
+    relatedLabel: string;
+    cardTitle: string;
+    cardText: string;
+    cardCta: string;
+  };
+  /** Eyebrow on the closing banner of a single case study page. Its line comes from the study. */
+  detailCtaEyebrow: string;
   /** Labels used by the full customer story features. */
   stories: {
     eyebrow: string;

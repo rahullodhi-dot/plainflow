@@ -57,7 +57,7 @@
   --animate-faq-drift: faq-drift 30s linear infinite;
 
   /* Section content rising into view the first time it scrolls on screen */
-  --animate-reveal: reveal 0.8s var(--ease-out-expo) both;
+  --animate-reveal: reveal 0.5s var(--ease-out-expo) both;
   --animate-page-enter: pageEnter 0.35s var(--ease-out-expo) both;
 
   /*
@@ -671,21 +671,11 @@
   }
 
   /*
-    Body paragraphs are justified across the site. Hyphens keep the word gaps even on
-    narrow phone columns. A text-center or text-left class on a paragraph still wins,
-    because utilities sit above this base layer.
-    Inside a centered block (text-center, sm:text-center and so on) a paragraph follows
-    its parent instead, so the hero and the Book a demo banners stay centered.
+    Body text is left aligned (ragged right) with no automatic hyphens, as the team asked.
+    Paragraphs inherit their alignment, so centered blocks stay centered.
   */
   p {
-    text-align: justify;
-    hyphens: auto;
-  }
-
-  /* Headline-style paragraphs (display font) and mono labels are short, so they stay unjustified */
-  :where([class*="text-center"]) p,
-  p:where(.font-display, .font-mono) {
-    text-align: inherit;
+    hyphens: manual;
   }
 
   /* One consistent keyboard focus ring across the whole site */

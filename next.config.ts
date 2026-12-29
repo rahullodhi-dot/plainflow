@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
+import { siteConfig } from "./src/config/site";
+
 const isDev = process.env.NODE_ENV === "development";
+
+// Matches only the production hostnames, for example "(?:plainflow\.ai|www\.plainflow\.ai)"
+const indexedHostPattern = `(?:${siteConfig.indexedHosts.map((host) => host.replace(/\./g, "\\.")).join("|")})`;
 
 /*
   Content Security Policy: tells the browser which sources it may load code and assets from.
@@ -69,10 +74,35 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      /*
+        Keep every host except the production domain out of search results: Vercel preview
+        and deployment URLs, and localhost. Search engines still read robots.txt there, see
+        this header and drop the page. Nothing needs changing when the domain goes live.
+      */
+      {
+        source: "/(.*)",
+        missing: [{ type: "host", value: indexedHostPattern }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
   },
   async redirects() {
     return [
+      // Case studies used to sit at the customer's name. Customers are no longer named,
+      // so the old addresses forward to the new sector-based ones.
+      ...[
+        ["indospace", "real-estate-fund-reporting"],
+        ["calibre", "manufacturing-inventory-valuation"],
+        ["mediamint", "media-services-client-profitability"],
+        ["integris", "medtech-multi-entity-consolidation"],
+        ["wingify", "saas-month-end-close"],
+      ].map(([oldSlug, newSlug]) => ({
+        source: `/case-studies/${oldSlug}`,
+        destination: `/case-studies/${newSlug}`,
+        permanent: true,
+      })),
       {
         source: "/youtube",
         destination: "https://youtube.com/@PlainflowAI",

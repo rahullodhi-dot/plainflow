@@ -9,6 +9,8 @@ import { blogContent } from "@/data/blog";
 import { gridArticles, gridCategories } from "@/lib/blog";
 
 export const metadata: Metadata = {
+  // Search engines treat this address as the real one, whatever host served the page
+  alternates: { canonical: "/blog" },
   title: blogContent.metadata.title,
   description: blogContent.metadata.description,
 };

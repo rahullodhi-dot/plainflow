@@ -4,6 +4,8 @@ import { CfoGuidesView } from "@/components/sections/cfo-guides/CfoGuidesView";
 import { cfoGuidesContent } from "@/data/cfoGuides";
 
 export const metadata: Metadata = {
+  // Search engines treat this address as the real one, whatever host served the page
+  alternates: { canonical: "/cfo-guides" },
   title: cfoGuidesContent.metadata.title,
   description: cfoGuidesContent.metadata.description,
   openGraph: {

@@ -1,17 +1,15 @@
 import Image from "next/image";
-import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
-import { siteConfig } from "@/config/site";
 import { whyPlainflowContent } from "@/data/home";
 import type { WhyPlainflowCard } from "@/types";
 
 /**
  * "Why Plainflow" section on the homepage (Why.dc.html on desktop, HomeR.dc.html on mobile).
- * Heading and intro, four numbered reason cards, then a dark band for advisory firms.
+ * Heading and intro, then four numbered reason cards beside a photo.
  */
 export function WhyPlainflow() {
-  const { eyebrow, title, description, cards, partner } = whyPlainflowContent;
+  const { eyebrow, title, description, cards } = whyPlainflowContent;
 
   return (
     <section
@@ -63,8 +61,6 @@ export function WhyPlainflow() {
           </div>
           <Reveal delay={240} className="h-full lg:col-span-5">
             <div className="relative aspect-[4/3] h-full overflow-hidden rounded-[1.25rem] bg-ink lg:aspect-auto lg:min-h-full">
-              {/* Phones and tablets: darker bottom so the partner band can overlap the photo */}
-              <div aria-hidden="true" className="absolute inset-0 z-1 bg-linear-to-t from-ink via-ink/20 to-transparent lg:hidden" />
               <Image
                 src="/images/man-data-M-cropped.jpg"
                 alt="Finance executive standing inside glowing data architecture walls"
@@ -75,10 +71,6 @@ export function WhyPlainflow() {
             </div>
           </Reveal>
         </div>
-
-        <Reveal delay={200}>
-          <PartnerBand {...partner} />
-        </Reveal>
       </div>
     </section>
   );
@@ -117,37 +109,5 @@ function WhyCard({ card, number }: WhyCardProps) {
       </h3>
       <p className="mt-2 text-[0.9375rem] leading-[1.6] text-body lg:mt-2.5">{card.description}</p>
     </article>
-  );
-}
-
-interface PartnerBandProps {
-  title: string;
-  description: string;
-  ctaLabel: string;
-}
-
-/** Dark band for advisory firms with a partnership call to action. */
-function PartnerBand({ title, description, ctaLabel }: PartnerBandProps) {
-  return (
-    <div
-      className={
-        "mt-4 rounded-[1.125rem] bg-ink p-5.5 text-white " +
-        // Phones and tablets: the band overlaps the bottom of the photo above
-        "max-lg:relative max-lg:z-1 max-lg:mx-3 max-lg:-mt-28 max-lg:shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_1.5rem_3rem_-1.5rem_rgba(10,10,14,0.8)] " +
-        "lg:mt-5.5 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:rounded-[1.375rem] lg:px-9 lg:py-6"
-      }
-    >
-      <div>
-        <h3 className="font-display text-[1.3125rem] leading-[1.25] font-semibold lg:text-2xl lg:leading-[1.2]">
-          {title}
-        </h3>
-        <p className="mt-2.5 mb-4 max-w-200 text-[0.9375rem] leading-[1.6] text-white/75 lg:mt-2 lg:mb-0">
-          {description}
-        </p>
-      </div>
-      <ButtonLink href={siteConfig.bookDemoHref} withArrow shape="pill" className="flex-none">
-        {ctaLabel}
-      </ButtonLink>
-    </div>
   );
 }

@@ -127,9 +127,9 @@ export function SolutionsPillars({ pillars }: SolutionsPillarsProps) {
                       <b
                         className={`absolute top-0 -left-[0.21875rem] size-2 rounded-full bg-white opacity-0 shadow-[0_0_0_0.25rem_rgba(221,43,76,0.35),0_0_1.375rem_0.375rem_rgba(221,43,76,0.7)] sm:-top-[0.21875rem] sm:left-0 motion-safe:animate-[hpCy_12s_var(--ease-in-out-cubic)_infinite_both] sm:motion-safe:animate-[hpC_12s_var(--ease-in-out-cubic)_infinite_both] ${stepDelay}`}
                       />
-                      {/* Arrowhead on tablet & desktop */}
-                      <span className="hidden sm:block sm:absolute sm:-top-[0.5rem] sm:-right-0.5 sm:bg-ink sm:pl-2 sm:text-brand-bright">
-                        <ArrowRight className="size-4" />
+                      {/* Arrowhead on tablet & desktop, sitting in the middle of the line */}
+                      <span className="hidden sm:absolute sm:top-1/2 sm:left-1/2 sm:flex sm:h-4 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:items-center sm:bg-ink sm:px-2 sm:text-brand-bright">
+                        <ArrowRight className="block size-4" />
                       </span>
                     </span>
                   )}

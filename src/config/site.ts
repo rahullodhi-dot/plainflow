@@ -1,7 +1,7 @@
 /**
  * Site-wide settings used by metadata, the header and structured data.
- * The production URL is read from the environment so preview deployments
- * can point to their own domain.
+ * `url` is always the production domain, even on Vercel previews, so canonical links,
+ * the sitemap and structured data never point search engines at a temporary address.
  */
 const calendlyUrl = "https://calendly.com/plainflow-intro/30min";
 
@@ -10,7 +10,9 @@ export const siteConfig = {
   tagline: "Complexity untangled.",
   description:
     "Plainflow brings your ERPs, spreadsheets and entities into one trusted financial view in days, without replacing a single system.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: "https://plainflow.ai",
+  /** Hostnames that may be indexed. Every other host (Vercel previews, localhost) is sent noindex. */
+  indexedHosts: ["plainflow.ai", "www.plainflow.ai"],
   logo: {
     src: "/logos/plainflow-logo.svg",
     // Intrinsic size of the SVG file, used to keep the aspect ratio and avoid layout shift

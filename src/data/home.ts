@@ -1,6 +1,7 @@
 import { siteConfig } from "@/config/site";
-import { founderPageHref, founderProfileContent } from "@/data/founder";
+import { founderPageHref } from "@/data/founder";
 import type {
+  AdvisoryBandContent,
   ClosingCtaContent,
   FounderVideoContent,
   HeroDashboardContent,
@@ -8,7 +9,6 @@ import type {
   HeroProofContent,
   HomeCaseStudiesContent,
   HomeFaqContent,
-  HomeFounderAboutContent,
   HowItWorksContent,
   WhyPlainflowContent,
 } from "@/types";
@@ -125,7 +125,7 @@ export const howItWorksContent: HowItWorksContent = {
       number: "03",
       title: "Report",
       description:
-        "Statements, disclosures and management packs come from the same traced data. Click any group number and drill down to the entity transaction behind it.",
+        "Statements, disclosures and management reports come from the same traced data. Click any group number and drill down to the entity transaction behind it.",
       caption: "One clean set of numbers for management and the board.",
     },
   ],
@@ -173,7 +173,7 @@ export const howItWorksContent: HowItWorksContent = {
   },
 };
 
-/** "Why Plainflow" section: four reasons, then a band for advisory firms. */
+/** "Why Plainflow" section: heading, intro and four reasons. */
 export const whyPlainflowContent: WhyPlainflowContent = {
   eyebrow: "Why Plainflow",
   title: {
@@ -205,12 +205,15 @@ export const whyPlainflowContent: WhyPlainflowContent = {
         "The agents run inside your environment and are read-only by default. Anything written back goes through an approval gate and leaves an audit trail. SOC 2 Type II compliant.",
     },
   ],
-  partner: {
-    title: "Advisory firms: we build what you recommend.",
-    description:
-      "You advise on how finance should run. Plainflow builds the automation that makes it run that way every month, inside the client’s own systems, documented and auditable.",
-    ctaLabel: "Talk partnership",
-  },
+};
+
+/** Band for advisory firms, placed just above the closing call to action. */
+export const advisoryBandContent: AdvisoryBandContent = {
+  eyebrow: "For advisory firms",
+  title: "We build what you recommend.",
+  description:
+    "You advise on how finance should run. Plainflow builds the automation that makes it run that way every month, inside the client’s own systems, documented and auditable.",
+  ctaLabel: "Talk partnership",
 };
 
 /**
@@ -241,23 +244,6 @@ export const founderVideoContent: FounderVideoContent = {
     watchAction: "Watch the talk",
     bookLabel: "Book 30 minutes with Naveen",
   },
-};
-
-/** Short founder introduction shown on the homepage after the founder video. */
-export const homeFounderAboutContent: HomeFounderAboutContent = {
-  eyebrow: founderProfileContent.eyebrow,
-  name: founderProfileContent.name,
-  role: founderProfileContent.role,
-  bio: founderProfileContent.bio.slice(0, 1),
-  image: {
-    src: founderProfileContent.photo.src,
-    alt: founderProfileContent.photo.alt,
-    width: founderProfileContent.photo.width,
-    height: founderProfileContent.photo.height,
-  },
-  credentials: founderProfileContent.credentials,
-  readMoreLabel: "Read more",
-  href: founderPageHref,
 };
 
 /**

@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 
 import { FounderProfile } from "@/components/sections/founder/FounderProfile";
 import { FounderVideo } from "@/components/shared/FounderVideo";
-import { founderProfileContent } from "@/data/founder";
+import { founderPageHref, founderProfileContent } from "@/data/founder";
 
 export const metadata: Metadata = {
+  // Search engines treat this address as the real one, whatever host served the page
+  alternates: { canonical: founderPageHref },
   title: founderProfileContent.metadata.title,
   description: founderProfileContent.metadata.description,
   openGraph: {

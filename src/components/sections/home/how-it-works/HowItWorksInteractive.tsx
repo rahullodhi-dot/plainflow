@@ -27,17 +27,17 @@ interface HowItWorksInteractiveProps {
  */
 const STEP_DURATION = 8;
 /**
- * How much faster than scene time the steps actually play. 1.35 makes each step about
- * 5.9 real seconds. The JS clock and every CSS animation inside the panel use the same
+ * How much faster than scene time the steps actually play. 2 makes each step about
+ * 4 real seconds (all three in about 12). The JS clock and every CSS animation inside the panel use the same
  * rate, so the scenes keep their timing relative to each other.
  */
-const PLAYBACK_SPEED = 1.35;
+const PLAYBACK_SPEED = 2;
 // Live values (lines, numbers) update 30 times a second
 const TICK_INTERVAL_MS = 32;
 
 /**
  * The interactive part of How it works: step selection, auto play, the animated panel and
- * the pointer parallax. Steps advance about every 6 seconds while the section is on screen.
+ * the pointer parallax. Steps advance about every 4 seconds while the section is on screen.
  *
  * How the animation is split, for performance:
  * - Fades, bars, progress bars and the ring are CSS animations. Pausing sets

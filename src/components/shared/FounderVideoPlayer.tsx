@@ -115,13 +115,13 @@ export function FounderVideoPlayer({ video, founder, bookHref, linkFounder = tru
             className="animate-spin-slow absolute top-1/2 left-1/2 -mt-[50rem] -ml-[50rem] h-[100rem] w-[100rem] will-change-transform"
             style={{
               background:
-                "conic-gradient(from 0deg, #8B000D 0deg, rgba(179,18,30,0) 70deg, rgba(47,79,208,0) 180deg, #A9CBEA 250deg, rgba(78,159,216,0) 320deg, #8B000D 360deg)",
+                "conic-gradient(from 0deg, var(--color-brand) 0deg, transparent 70deg, transparent 180deg, var(--color-brand-bright) 250deg, transparent 320deg, var(--color-brand) 360deg)",
             }}
           />
         </div>
 
-        {/* Video inner container */}
-        <div className="relative z-10 overflow-hidden rounded-[1.125rem] bg-white/95 p-1.5 backdrop-blur-md sm:rounded-[1.625rem] sm:p-2">
+        {/* Video inner container: a dark frame so the card matches the red and black theme */}
+        <div className="relative z-10 overflow-hidden rounded-[1.125rem] bg-ink p-1.5 ring-1 ring-brand/40 sm:rounded-[1.625rem] sm:p-2">
           <div className="relative aspect-video w-full overflow-hidden rounded-[0.875rem] bg-ink sm:rounded-[1.25rem]">
             <video
               ref={videoRef}
@@ -188,7 +188,7 @@ export function FounderVideoPlayer({ video, founder, bookHref, linkFounder = tru
         <div className="mt-4 flex flex-col gap-4 border-t border-line pt-4 text-left sm:flex-row sm:items-center sm:justify-between sm:gap-6 lg:mt-3.5 lg:border-t-0 lg:pt-0">
           {/* The name and photo lead to the founder's page, except on that page */}
           <FounderIdentity href={linkFounder ? founder.profileHref : undefined}>
-            <div className="relative h-11 w-11 flex-none overflow-hidden rounded-full ring-2 ring-white shadow-sm ring-offset-2 ring-offset-brand">
+            <div className="relative h-11 w-11 flex-none overflow-hidden rounded-full ring-2 ring-brand shadow-sm ring-offset-2 ring-offset-white">
               <Image
                 src={founder.avatar}
                 alt={founder.name}

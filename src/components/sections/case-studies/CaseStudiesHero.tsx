@@ -243,7 +243,7 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
                   <span>{stage.chips[1]}</span>
                 </span>
 
-                {/* Chip 3: Board pack ready */}
+                {/* Chip 3: Board packet ready */}
                 <span
                   className="animate-ck-a absolute left-[16.875rem] top-[24.5rem] z-20 inline-flex h-10 items-center gap-2.5 whitespace-nowrap rounded-full border border-white/15 bg-[#0E0E12]/85 px-4 pl-2 text-sm font-medium text-white shadow-[0_1.25rem_2.5rem_-1.25rem_rgba(0,0,0,0.9),inset_0_0_0_1px_rgba(255,255,255,0.16)] backdrop-blur-md"
                   style={{ animationDelay: "1.2s" }}

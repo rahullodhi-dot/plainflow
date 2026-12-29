@@ -9,6 +9,8 @@ import { UseCaseCard } from "@/components/sections/solutions/UseCaseCard";
 import { solutionsContent } from "@/data/solutions";
 
 export const metadata: Metadata = {
+  // Search engines treat this address as the real one, whatever host served the page
+  alternates: { canonical: "/product-and-solutions" },
   title: solutionsContent.metadata.title,
   description: solutionsContent.metadata.description,
   openGraph: {
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
  * 6. Closing CTA banner card.
  */
 export default function ProductAndSolutionsPage() {
-  const { hero, useCases, productShowcase, pillars, faq, cta } = solutionsContent;
+  const { hero, useCases, relatedLabel, productShowcase, pillars, faq, cta } = solutionsContent;
 
   return (
     <>
@@ -39,7 +41,13 @@ export default function ProductAndSolutionsPage() {
       {/* 6 Use Case Deep-Dive Cards */}
       <div>
         {useCases.map((useCase, index) => (
-          <UseCaseCard key={useCase.id} useCase={useCase} index={index} />
+          <UseCaseCard
+            key={useCase.id}
+            useCase={useCase}
+            index={index}
+            related={useCase.related.flatMap((id) => useCases.filter((other) => other.id === id))}
+            relatedLabel={relatedLabel}
+          />
         ))}
       </div>
 

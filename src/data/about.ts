@@ -51,7 +51,7 @@ export const aboutContent: AboutPageContent = {
     eyebrow: "Our name",
     titleLines: ["Plain first.", "Then flow."],
     description:
-      "Plain is understanding how the work really gets done: the exceptions, the workarounds and the judgement calls nobody wrote down. Flow is what happens once that is understood. The agents take the matching, chasing and re-keying, and your people keep the judgement.",
+      "Plain is understanding how the work really gets done: the exceptions, the workarounds and the judgment calls nobody wrote down. Flow is what happens once that is understood. The agents take the matching, chasing and re-keying, and your people keep the judgment.",
   },
   principles: {
     eyebrow: "Our core principles",

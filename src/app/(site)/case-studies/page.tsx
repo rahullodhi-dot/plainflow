@@ -9,6 +9,8 @@ import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { caseStudiesContent } from "@/data/caseStudies";
 
 export const metadata: Metadata = {
+  // Search engines treat this address as the real one, whatever host served the page
+  alternates: { canonical: "/case-studies" },
   title: caseStudiesContent.metadata.title,
   description: caseStudiesContent.metadata.description,
   openGraph: {
