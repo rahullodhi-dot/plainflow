@@ -43,7 +43,7 @@ export function AboutCta({ cta }: AboutCtaProps) {
                 <Link
                   href={siteConfig.bookDemoHref}
                   {...newTabProps(siteConfig.bookDemoHref)}
-                  className="inline-flex h-12 items-center gap-2.5 rounded-full bg-brand px-8 font-sans text-sm font-semibold text-white shadow-[0_1rem_2rem_-0.75rem_rgba(139,0,13,0.8)] transition-all hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-[0_1.5rem_2.5rem_-0.75rem_rgba(139,0,13,0.9)]"
+                  className="inline-flex h-12 items-center gap-2.5 rounded-full bg-brand px-8 font-sans text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
                 >
                   <span>{buttonLabel}</span>
                   <ArrowRight className="h-4 w-4" />

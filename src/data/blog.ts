@@ -45,36 +45,23 @@ export const blogContent: BlogPageContent = {
   },
   // The big banner on /blog. Its chart comes from the article's own hero.
   featured: {
-    slug: "open-vs-closed-ai",
+    slug: "new-cfo-first-100-days",
     badge: "Featured",
-    category: "AI in finance",
-    date: "Nov 14, 2026",
-    isoDate: "2026-11-14",
-    readTime: "7 min read",
-    title: "The AI bill came in at 2.5x plan. Here’s the question CFOs should have asked first.",
+    title: "What should a new CFO do in the first 100 days?",
     description:
-      "Open models now do most of the work on some platforms, yet most enterprise AI dollars still go to closed APIs by default. For a CFO, the question that matters is where the data goes and who controls the meter.",
-    image: "/images/blog/hero-open-vs-closed.jpg",
+      "A first-100-days plan for new CFOs at mid-market companies: diagnose the month-end close first, with benchmarks and a six-question checklist.",
+    category: "Close",
+    date: "Dec 15, 2026",
+    isoDate: "2026-12-15",
+    readTime: "3 min read",
+    image: "/images/blog/new-cfo-100-days.jpg",
     author: blogAuthors.naveen,
-    detail: openVsClosedAiDetail,
+    detail: newCfoDetail,
   },
   // Articles without a `detail` are not written yet. They stay hidden until one is added.
   // The published ones follow the reading order the content team set, after the featured
   // article above (see publishedArticles in src/lib/blog.ts).
   articles: [
-    {
-      slug: "new-cfo-first-100-days",
-      title: "What should a new CFO do in the first 100 days?",
-      description:
-        "A first-100-days plan for new CFOs at mid-market companies: diagnose the month-end close first, with benchmarks and a six-question checklist.",
-      category: "Close",
-      date: "Dec 15, 2026",
-      isoDate: "2026-12-15",
-      readTime: "3 min read",
-      image: "/images/blog/new-cfo-100-days.jpg",
-      author: blogAuthors.naveen,
-      detail: newCfoDetail,
-    },
     {
       slug: "cost-of-slow-month-end-close",
       title: "What does a slow month-end close cost a mid-market company?",
@@ -113,6 +100,19 @@ export const blogContent: BlogPageContent = {
       image: "/images/blog/trust-ai-numbers.jpg",
       author: blogAuthors.naveen,
       detail: aiTrustDetail,
+    },
+    {
+      slug: "open-vs-closed-ai",
+      category: "AI in finance",
+      date: "Nov 14, 2026",
+      isoDate: "2026-11-14",
+      readTime: "7 min read",
+      title: "The AI bill came in at 2.5x plan. Here’s the question CFOs should have asked first.",
+      description:
+        "Open models now do most of the work on some platforms, yet most enterprise AI dollars still go to closed APIs by default. For a CFO, the question that matters is where the data goes and who controls the meter.",
+      image: "/images/blog/hero-open-vs-closed.jpg",
+      author: blogAuthors.naveen,
+      detail: openVsClosedAiDetail,
     },
     {
       slug: "close-12-days-to-4",

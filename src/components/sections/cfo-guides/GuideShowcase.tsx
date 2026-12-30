@@ -77,7 +77,7 @@ export function GuideShowcase({ guide, labels, tone, onDownload }: GuideShowcase
             <button
               type="button"
               onClick={onDownload}
-              className="inline-flex h-13 cursor-pointer items-center gap-2.5 rounded-full bg-brand px-6.5 font-semibold text-white transition-colors duration-300 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+              className="inline-flex h-13 cursor-pointer items-center gap-2.5 rounded-full bg-brand px-6.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
             >
               <Download aria-hidden="true" className="size-4" />
               {labels.downloadLabel}

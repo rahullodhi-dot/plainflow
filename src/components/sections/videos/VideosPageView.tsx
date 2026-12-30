@@ -95,7 +95,7 @@ export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
               <button
                 type="button"
                 onClick={() => setActiveVideo(featuredVideo)}
-                className="group inline-flex h-13 items-center gap-2.5 rounded-full bg-brand px-6 font-sans text-base font-semibold text-white shadow-[0_0.875rem_1.875rem_-0.875rem_rgba(139,0,13,0.9)] transition-[transform,background-color] duration-300 ease-out-expo hover:-translate-y-0.5 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-sky"
+                className="group inline-flex h-13 items-center gap-2.5 rounded-full bg-brand px-6 font-sans text-base font-semibold text-white transition-[transform,background-color] duration-300 ease-out-expo hover:-translate-y-0.5 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-sky"
               >
                 {content.hero.watchLabel}
                 <ArrowRight

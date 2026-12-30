@@ -93,7 +93,7 @@ export const solutionsContent: SolutionsPageContent = {
         linkHref: "/case-studies/media-services-client-profitability",
       },
       related: ["uc-close", "uc-audit"],
-      image: "/images/solutions/03-reporting-status.jpg",
+      image: "/images/solutions/03-reporting-packet.jpg",
       imageAlt: "All divisions flowing into one board packet",
       imageWidth: 1200,
       imageHeight: 960,
@@ -197,7 +197,7 @@ export const solutionsContent: SolutionsPageContent = {
         id: "board-pack",
         title: "Board packet",
         description: "Statements and commentary, ready as PDF or PowerPoint.",
-        image: "/images/solutions/product-board-pack-status.webp",
+        image: "/images/solutions/product-board-packet.webp",
         imageAlt: "Board packet screen in Plainflow, sample data",
       },
       {

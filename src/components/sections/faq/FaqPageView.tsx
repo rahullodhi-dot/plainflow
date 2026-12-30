@@ -37,7 +37,12 @@ function FaqQuestion({
   const answerId = `faq-answer-${item.id}`;
 
   return (
-    <div className={`border-t border-sky-soft/70 ${isLast ? "border-b" : ""}`}>
+    <div
+      className={`border-t border-sky-soft/70 ${isLast ? "border-b" : ""}`}
+      itemProp="mainEntity"
+      itemScope
+      itemType="https://schema.org/Question"
+    >
       <button
         type="button"
         onClick={onToggle}
@@ -48,7 +53,7 @@ function FaqQuestion({
         <span className="font-mono text-label font-medium text-sky-deep sm:text-sm">
           {item.number}
         </span>
-        <span className="font-display text-[1.0625rem] leading-snug font-semibold tracking-[-0.01em] text-ink transition-colors group-hover:text-brand sm:text-xl">
+        <span itemProp="name" className="font-display text-[1.0625rem] leading-snug font-semibold tracking-[-0.01em] text-ink transition-colors group-hover:text-brand sm:text-xl">
           {item.question}
         </span>
         <span
@@ -74,6 +79,9 @@ function FaqQuestion({
 
       <div
         id={answerId}
+        itemProp="acceptedAnswer"
+        itemScope
+        itemType="https://schema.org/Answer"
         aria-hidden={!isOpen}
         // Keeps the founder link in a closed answer out of the keyboard order
         inert={!isOpen}
@@ -83,7 +91,7 @@ function FaqQuestion({
       >
         <div className="overflow-hidden">
           <div className="pt-1 pr-0 pb-5 pl-[2.625rem] sm:pr-8 sm:pb-6.5 sm:pl-[3.75rem]">
-            <p className="max-w-[40rem] font-sans text-note leading-relaxed text-body sm:text-base">
+            <p itemProp="text" className="max-w-[40rem] font-sans text-note leading-relaxed text-body sm:text-base">
               <FounderNameText text={item.answer} />
             </p>
           </div>
@@ -280,7 +288,8 @@ export function FaqPageView({ content }: FaqPageViewProps) {
                   {content.emptyState}
                 </p>
               ) : (
-                <div className="space-y-14 sm:space-y-16 lg:space-y-[4.5rem]">
+                // FAQPage microdata lets search engines and AI tools read the questions and answers
+                <div className="space-y-14 sm:space-y-16 lg:space-y-[4.5rem]" itemScope itemType="https://schema.org/FAQPage">
                   {visibleCategories.map((category) => (
                     <section
                       key={category.id}

@@ -27,8 +27,9 @@ const baseClasses =
   "before:absolute before:inset-0 before:-z-10 before:-translate-x-[102%] before:transition-transform before:duration-700 before:ease-out-expo hover:before:translate-x-0";
 
 const variantClasses: Record<ButtonVariant, string> = {
+  // Flat red, no glow: the team wants buttons to look calm
   primary:
-    "bg-brand text-white shadow-[0_0.375rem_1.125rem_rgba(139,0,13,0.22)] hover:shadow-[0_0.75rem_1.625rem_rgba(139,0,13,0.28)] before:bg-brand-hover",
+    "bg-brand text-white before:bg-brand-hover",
   secondary:
     "bg-transparent text-ink shadow-[inset_0_0_0_0.09375rem_var(--color-line-strong)] hover:shadow-[inset_0_0_0_0.09375rem_var(--color-ink)] before:bg-surface-strong",
 };

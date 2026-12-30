@@ -173,7 +173,7 @@ function GuideDownloadForm({ guide, content }: GuidePanelProps) {
           href={guide.pdfUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-8 inline-flex h-13 items-center gap-2 rounded-xl bg-brand px-6 text-sm font-semibold text-white shadow-md transition-colors hover:bg-brand-hover"
+          className="mt-8 inline-flex h-13 items-center gap-2 rounded-xl bg-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
         >
           <Download aria-hidden="true" className="size-4" />
           {content.success.openLabel}
@@ -301,7 +301,7 @@ function GuideDownloadForm({ guide, content }: GuidePanelProps) {
 
         <button
           type="submit"
-          className="group mt-1 flex h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-brand font-sans text-base font-semibold text-white shadow-[0_0.875rem_1.875rem_-0.875rem_rgba(139,0,13,0.9)] transition-[transform,background-color] duration-300 ease-out-expo hover:-translate-y-0.5 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-sky"
+          className="group mt-1 flex h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-brand font-sans text-base font-semibold text-white transition-[transform,background-color] duration-300 ease-out-expo hover:-translate-y-0.5 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-sky"
         >
           {content.submitLabel}
           <ArrowRight

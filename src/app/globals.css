@@ -443,16 +443,10 @@
       border-color: rgba(169, 203, 234, 0.4);
     }
     3%,
-    32% {
+    100% {
       background: var(--color-brand);
       color: #ffffff;
       border-color: var(--color-brand);
-    }
-    37%,
-    100% {
-      background: var(--color-ink);
-      color: var(--color-sky-soft);
-      border-color: rgba(169, 203, 234, 0.4);
     }
   }
 
@@ -479,14 +473,10 @@
       transform: scaleX(0);
       opacity: 1;
     }
-    33% {
-      transform: scaleX(1);
-      opacity: 1;
-    }
-    44%,
+    33%,
     100% {
       transform: scaleX(1);
-      opacity: 0;
+      opacity: 1;
     }
   }
 
@@ -516,14 +506,10 @@
       transform: scaleY(0);
       opacity: 1;
     }
-    33% {
-      transform: scaleY(1);
-      opacity: 1;
-    }
-    44%,
+    33%,
     100% {
       transform: scaleY(1);
-      opacity: 0;
+      opacity: 1;
     }
   }
 
@@ -559,11 +545,12 @@
   @keyframes hpS {
     0%,
     2% {
-      transform: translateX(-101%);
+      transform: translateX(0);
     }
     26%,
     100% {
-      transform: translateX(300%);
+      /* The bar starts one width to the left, so this takes it fully past the right edge */
+      transform: translateX(402%);
     }
   }
 
@@ -572,12 +559,8 @@
       transform: scaleX(0.06);
     }
     12%,
-    60% {
-      transform: scaleX(1);
-    }
-    66%,
     100% {
-      transform: scaleX(0.06);
+      transform: scaleX(1);
     }
   }
 
@@ -587,14 +570,9 @@
       background: rgba(255, 255, 255, 0.1);
     }
     4%,
-    60% {
-      transform: none;
-      background: var(--color-brand);
-    }
-    64%,
     100% {
-      transform: scale(0.6);
-      background: rgba(255, 255, 255, 0.1);
+      transform: none;
+      background: var(--color-success);
     }
   }
 
@@ -603,12 +581,8 @@
       stroke-dashoffset: 1;
     }
     4%,
-    60% {
-      stroke-dashoffset: 0;
-    }
-    63%,
     100% {
-      stroke-dashoffset: 1;
+      stroke-dashoffset: 0;
     }
   }
 
@@ -678,6 +652,13 @@
     hyphens: manual;
     /* Avoids a single short word on the last line */
     text-wrap: pretty;
+  }
+
+  /* Headings break into even lines, so no single word is left on its own line */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
   /* One consistent keyboard focus ring across the whole site */

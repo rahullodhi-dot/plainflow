@@ -30,12 +30,25 @@ const STEP_DURATION = 8;
  * rate, so the scenes keep their timing relative to each other.
  */
 const PLAYBACK_SPEED = 2;
+/** Share of a step after which the scene starts to fade out (see step-scene in globals.css). */
+const SCENE_FADE_OUT_AT = 0.95;
+/**
+ * Where some animations rest, in scene seconds, when a step is shown finished. The rest go to
+ * the end. The scene stays visible, and the Consolidate rows stay unfolded above their total.
+ */
+const SETTLED_AT: Record<string, number> = {
+  "step-scene": STEP_DURATION * SCENE_FADE_OUT_AT,
+  collapse: 0,
+  "fade-out": 0,
+};
 // Live values (lines, numbers) update 30 times a second
 const TICK_INTERVAL_MS = 32;
 
 /**
  * The interactive part of How it works: step selection, auto play, the animated panel and
- * the pointer parallax. Steps advance about every 4 seconds while the section is on screen.
+ * the pointer parallax. The steps play through once, about 4 seconds each, while the
+ * section is on screen, and stay on the finished last step. Picking a step stops the animation
+ * and shows that step finished. The play button starts again from the first step.
  *
  * How the animation is split, for performance:
  * - Fades, bars, progress bars and the ring are CSS animations. Pausing sets
@@ -47,6 +60,8 @@ const TICK_INTERVAL_MS = 32;
 export function HowItWorksInteractive({ content, intro }: HowItWorksInteractiveProps) {
   const [step, setStep] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
+  // True when the current step is shown finished and nothing moves
+  const [isSettled, setIsSettled] = useState(false);
   const [isInView, setIsInView] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const clock = useMemo(() => createStepClock(), []);
@@ -60,40 +75,37 @@ export function HowItWorksInteractive({ content, intro }: HowItWorksInteractiveP
   const isRunning = isPlaying && isInView && !reducedMotion;
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setReducedMotion(prefersReducedMotion);
+    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
     const root = rootRef.current;
     if (!root) return;
     const observer = new IntersectionObserver(([entry]) => {
       setIsInView(entry.isIntersecting);
-      // Leaving the screen rewinds to the first step, so each visit starts from Connect
-      if (!entry.isIntersecting) {
-        setStep(0);
-        setIsPlaying(true);
-        clock.set(prefersReducedMotion ? STEP_DURATION : 0);
-      }
     });
     observer.observe(root);
     return () => observer.disconnect();
-  }, [clock]);
+  }, []);
 
-  // A new step starts from zero; with reduced motion it is shown finished straight away
+  // A step starts from zero, or is shown finished when settled or with reduced motion.
+  // Its CSS animations move to the same moment and play at the same speed as the clock.
   useEffect(() => {
-    clock.set(reducedMotion ? STEP_DURATION : 0);
-  }, [clock, step, reducedMotion]);
+    clock.set(isSettled || reducedMotion ? STEP_DURATION : 0);
 
-  // The new step's CSS animations play at the same speed as the clock
-  useEffect(() => {
     rootRef.current?.getAnimations({ subtree: true }).forEach((animation) => {
+      if (!(animation instanceof CSSAnimation)) return;
       animation.playbackRate = PLAYBACK_SPEED;
+      if (reducedMotion) return;
+      const settledAt = SETTLED_AT[animation.animationName] ?? STEP_DURATION;
+      animation.currentTime = isSettled ? settledAt * 1000 : 0;
     });
-  }, [step]);
+  }, [clock, step, isSettled, reducedMotion]);
 
   // The clock loop. It runs only while playing and on screen, and resumes where it stopped.
   useEffect(() => {
     if (!isRunning) return;
 
+    const isLastStep = step === content.steps.length - 1;
+    const stepEnd = isLastStep ? STEP_DURATION * SCENE_FADE_OUT_AT : STEP_DURATION;
     let elapsed = clock.getElapsed();
     let lastFrameAt = performance.now();
     let lastTickAt = 0;
@@ -103,8 +115,13 @@ export function HowItWorksInteractive({ content, intro }: HowItWorksInteractiveP
       elapsed += Math.min(0.1, Math.max(0, (now - lastFrameAt) / 1000)) * PLAYBACK_SPEED;
       lastFrameAt = now;
 
-      if (elapsed >= STEP_DURATION) {
-        setStep((current) => (current + 1) % content.steps.length);
+      if (elapsed >= stepEnd) {
+        if (isLastStep) {
+          setIsPlaying(false);
+          setIsSettled(true);
+        } else {
+          setStep(step + 1);
+        }
         return;
       }
       if (now - lastTickAt >= TICK_INTERVAL_MS) {
@@ -134,8 +151,16 @@ export function HowItWorksInteractive({ content, intro }: HowItWorksInteractiveP
 
   const selectStep = (index: number) => {
     setStep(index);
-    // Picking the same step again restarts it
-    clock.set(reducedMotion ? STEP_DURATION : 0);
+    setIsPlaying(false);
+    setIsSettled(true);
+  };
+
+  const togglePlay = () => {
+    if (isSettled) {
+      setStep(0);
+      setIsSettled(false);
+    }
+    setIsPlaying(!isPlaying);
   };
 
   const scenes = [
@@ -173,7 +198,7 @@ export function HowItWorksInteractive({ content, intro }: HowItWorksInteractiveP
 
           <div className="hidden justify-self-end lg:block">
             <div ref={panelRef} className="-mt-1.5 will-change-transform">
-              <StagePanel content={content} step={step} isPlaying={isPlaying} onTogglePlay={() => setIsPlaying((playing) => !playing)}>
+              <StagePanel content={content} step={step} isPlaying={isPlaying} onTogglePlay={togglePlay}>
                 {scenes[step]}
               </StagePanel>
             </div>

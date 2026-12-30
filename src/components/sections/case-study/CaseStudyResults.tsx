@@ -12,7 +12,7 @@ const longestLargeValue = 9;
 
 /**
  * Key results on a single case study page, between the hero and the story.
- * Three or four ruled columns on desktop, stacked rows on phones.
+ * Three or four ruled, centered columns on desktop, stacked rows on phones.
  */
 export function CaseStudyResults({ label, results }: CaseStudyResultsProps) {
   const hasLongValue = results.some((result) => result.value.length > longestLargeValue);
@@ -39,7 +39,7 @@ export function CaseStudyResults({ label, results }: CaseStudyResultsProps) {
           {results.map((result) => (
             <div
               key={result.label}
-              className="border-b border-line py-5 last:border-b-0 sm:pr-6 lg:border-b-0 lg:border-l lg:px-6 lg:pt-7 lg:pb-1 lg:first:border-l-0 lg:first:pl-0"
+              className="border-b border-line px-4 py-5 text-center last:border-b-0 lg:border-b-0 lg:border-l lg:px-6 lg:pt-7 lg:pb-1 lg:first:border-l-0"
             >
               <p
                 className={cn(

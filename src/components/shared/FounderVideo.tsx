@@ -3,7 +3,6 @@ import { Reveal } from "@/components/ui/Reveal";
 import { founderVideoContent } from "@/data/home";
 
 import { FounderVideoPlayer } from "./FounderVideoPlayer";
-import { FounderNameText } from "@/components/shared/FounderNameText";
 
 /**
  * Founder video section ("From the founder").
@@ -59,8 +58,8 @@ export function FounderVideo() {
               {title.end}
             </h2>
 
-            <p className="mt-4 max-w-160 font-sans text-base text-body sm:mt-5 sm:text-lg sm:leading-relaxed">
-              <FounderNameText text={description} />
+            <p className="mt-4 max-w-180 font-sans text-base text-body lg:whitespace-pre-line sm:mt-5 sm:text-lg sm:leading-relaxed">
+              {description}
             </p>
           </div>
         </Reveal>

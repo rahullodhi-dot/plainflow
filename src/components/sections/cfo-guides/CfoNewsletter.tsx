@@ -69,7 +69,7 @@ export function CfoNewsletter({ newsletter }: CfoNewsletterProps) {
                       />
                       <button
                         type="submit"
-                        className="flex h-13 cursor-pointer items-center justify-center rounded-full bg-brand px-7 font-sans text-sm font-semibold text-white shadow-md transition-all hover:bg-brand-bright"
+                        className="flex h-13 cursor-pointer items-center justify-center rounded-full bg-brand px-7 font-sans text-sm font-semibold text-white transition-all hover:bg-brand-bright"
                       >
                         {buttonLabel}
                       </button>

@@ -151,7 +151,8 @@ export const footerContent: FooterContent = {
       { label: "Case studies", href: "/case-studies" },
       { label: "FAQs", href: "/faq" },
       { label: "About", href: "/about" },
-      { label: "Contact", href: "/#contact" },
+      // Opens a new email to the same address as contact.email below
+      { label: "Contact", href: "mailto:info@plainflow.ai" },
     ],
   },
   contact: {

@@ -68,7 +68,7 @@ export function BlogGuideBand({ guideBand }: BlogGuideBandProps) {
                 <Link
                   href={primaryCta.href}
                   {...newTabProps(primaryCta.href)}
-                  className="inline-flex h-[3.25rem] items-center justify-center gap-2.5 rounded-[0.875rem] lg:rounded-full bg-brand px-6 lg:px-[1.625rem] font-sans text-base lg:text-note font-semibold text-white shadow-[0_14px_28px_-14px_rgba(179,18,30,0.75)] lg:shadow-[0_18px_36px_-14px_rgba(179,18,30,0.75)] transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
+                  className="inline-flex h-[3.25rem] items-center justify-center gap-2.5 rounded-[0.875rem] lg:rounded-full bg-brand px-6 lg:px-[1.625rem] font-sans text-base lg:text-note font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
                 >
                   <span>{primaryCta.label}</span>
                   <ArrowRight className="h-4 w-4" />

@@ -234,8 +234,9 @@ export const founderVideoContent: FounderVideoContent = {
     highlight: "built it",
     end: ".",
   },
+  // The line break shows on desktop only
   description:
-    "Naveen Agnihotri, Founder & CEO of Plainflow, talks about AI, finance teams and the real work of the close. Short talks, in plain words.",
+    "Naveen Agnihotri, Founder & CEO of Plainflow, talks about AI, finance\nteams and the real work of the close. Short talks, in plain words.",
   video: {
     src: "/videos/founder-not-just-your-sop.mp4",
     poster: "/images/founder-video-poster.jpg",
@@ -301,7 +302,8 @@ export const homeQuoteContent: HomeQuoteContent = {
 export const homeFaqContent: HomeFaqContent = {
   eyebrow: "FAQs",
   title: "Questions we hear in the first meeting.",
-  subtitle: "Short answers here. Longer ones on a call.",
+  subtitle:
+    "“Does it make up numbers?” “Where does our data go?” The questions every CFO asks first, answered.",
   moreLink: { label: "See all questions", href: "/faq" },
   items: pickFaq(["what", "diff", "erp", "data", "time"]),
 };

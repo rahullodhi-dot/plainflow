@@ -116,7 +116,7 @@ export function ClosingCta() {
               shape="pill"
               size="md"
               withArrow
-              className="min-h-14 px-7.5 text-base shadow-[0_1.125rem_2.25rem_-0.75rem_rgba(179,18,30,0.7)]"
+              className="min-h-14 px-7.5 text-base"
             >
               {primaryCta.label}
             </ButtonLink>

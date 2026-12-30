@@ -188,7 +188,7 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
               <div className="mt-7 lg:mt-9 flex flex-col gap-3 sm:flex-row sm:items-center lg:gap-3.5">
                 <Link
                   href={storyCta.href}
-                  className="inline-flex h-[3.25rem] items-center justify-center gap-2.5 rounded-[0.875rem] lg:rounded-full bg-brand px-6 lg:px-[1.625rem] font-sans text-base lg:text-note font-semibold text-white shadow-[0_14px_28px_-14px_rgba(179,18,30,0.75)] lg:shadow-[0_18px_36px_-14px_rgba(179,18,30,0.75),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
+                  className="inline-flex h-[3.25rem] items-center justify-center gap-2.5 rounded-[0.875rem] lg:rounded-full bg-brand px-6 lg:px-[1.625rem] font-sans text-base lg:text-note font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
                 >
                   <span>{storyCta.label}</span>
                   <ArrowDown aria-hidden="true" className="h-3.5 w-3.5" />
