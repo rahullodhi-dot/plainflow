@@ -36,7 +36,7 @@ export function CaseStudyRelated({ currentSlug, studies, labels }: CaseStudyRela
             </div>
             <Link
               href="/case-studies"
-              className="hidden lg:inline-flex h-[3.25rem] items-center rounded-full px-[1.625rem] font-sans text-[0.9375rem] font-semibold text-ink shadow-[inset_0_0_0_0.09375rem_#DCDCE0] transition-transform duration-400 ease-out-expo hover:-translate-y-0.5 hover:bg-surface/60"
+              className="hidden lg:inline-flex h-[3.25rem] items-center rounded-full px-[1.625rem] font-sans text-note font-semibold text-ink shadow-[inset_0_0_0_0.09375rem_#DCDCE0] transition-transform duration-400 ease-out-expo hover:-translate-y-0.5 hover:bg-surface/60"
             >
               {labels.allLabel}
             </Link>

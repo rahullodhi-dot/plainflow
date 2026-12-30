@@ -42,6 +42,8 @@ export function WhyPlainflow() {
             take one screen instead of four. Tablet and desktop keep the two column grid.
           */}
           <div
+            // Lets keyboard users scroll the row on phones
+            tabIndex={0}
             className={
               "-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " +
               "sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-3.5 sm:overflow-visible sm:px-0 sm:pb-0 lg:col-span-7 lg:gap-5"
@@ -94,7 +96,7 @@ function WhyCard({ card, number }: WhyCardProps) {
       >
         {String(number).padStart(2, "0")}
       </span>
-      <span className="relative font-mono text-xs font-medium text-sky-deep lg:text-[0.8125rem]">
+      <span className="relative font-mono text-xs font-medium text-sky-deep lg:text-label">
         {String(number).padStart(2, "0")}
       </span>
       <span aria-hidden="true" className="mt-2.5 mb-3.5 block h-0.5 w-6.5 bg-brand lg:mt-3.5 lg:mb-4 lg:w-7" />

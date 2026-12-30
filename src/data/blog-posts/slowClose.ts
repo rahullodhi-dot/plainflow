@@ -65,7 +65,7 @@ export const slowCloseDetail: BlogArticleDetail = {
             ["Numbers corrected after the close", "Lost trust from lenders, owners and the board"],
           ],
         },
-        "That last row is common. In Vena’s October 2026 survey of more than 600 US finance and accounting professionals (Vena sells finance software), 78% said their team had to restate or correct numbers in the past year after the close was marked complete.",
+        "That last row is common. In Vena’s October 2026 survey of more than 600 U.S. finance and accounting professionals (Vena sells finance software), 78% said their team had to restate or correct numbers in the past year after the close was marked complete.",
       ],
     },
     {

@@ -125,7 +125,7 @@ export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
                   type="button"
                   onClick={() => setFilter(option.id)}
                   aria-pressed={filter === option.id}
-                  className={`inline-flex h-11 items-center rounded-full px-4.5 text-[0.9375rem] font-medium shadow-[inset_0_0_0_1px_var(--color-sky-soft)] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-brand ${
+                  className={`inline-flex h-11 items-center rounded-full px-4.5 text-note font-medium shadow-[inset_0_0_0_1px_var(--color-sky-soft)] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-brand ${
                     filter === option.id
                       ? "bg-brand text-white shadow-none"
                       : "bg-[#F3F7FC] text-ink hover:bg-surface"
@@ -147,7 +147,7 @@ export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
           <div className="mt-9 space-y-12 sm:mt-11 sm:space-y-14">
             {showLong && (
               <div>
-                <div className="mb-5 flex items-center gap-3.5 font-mono text-[0.8125rem] font-medium tracking-[0.1em] text-sky-deep uppercase sm:mb-6">
+                <div className="mb-5 flex items-center gap-3.5 font-mono text-label font-medium tracking-[0.1em] text-sky-deep uppercase sm:mb-6">
                   <h3 className="heading-card text-ink">
                     {content.library.longSectionTitle}
                   </h3>
@@ -173,7 +173,7 @@ export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
 
             {showShort && (
               <div>
-                <div className="mb-5 flex items-center gap-3.5 font-mono text-[0.8125rem] font-medium tracking-[0.1em] text-sky-deep uppercase sm:mb-6">
+                <div className="mb-5 flex items-center gap-3.5 font-mono text-label font-medium tracking-[0.1em] text-sky-deep uppercase sm:mb-6">
                   <h3 className="heading-card text-ink">
                     {content.library.shortSectionTitle}
                   </h3>

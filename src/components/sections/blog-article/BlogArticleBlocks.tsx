@@ -165,7 +165,7 @@ function BarChartBlock({ block }: { block: BlockOf<"barChart"> }) {
             {bar.label}
           </span>
         ))}
-        {block.note && <span className="ml-auto font-mono text-[0.6875rem]">{block.note}</span>}
+        {block.note && <span className="ml-auto font-mono text-xs">{block.note}</span>}
       </div>
     </div>
   );
@@ -185,7 +185,7 @@ function CardsBlock({ block }: { block: BlockOf<"cards"> }) {
         >
           <span
             className={cn(
-              "inline-block rounded-full px-2.5 py-0.5 font-mono text-[0.6875rem] font-semibold uppercase",
+              "inline-block rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold uppercase",
               card.highlight ? "bg-brand text-white" : "bg-brand/10 text-brand",
             )}
           >

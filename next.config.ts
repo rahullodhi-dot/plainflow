@@ -105,7 +105,7 @@ const nextConfig: NextConfig = {
       })),
       {
         source: "/youtube",
-        destination: "https://youtube.com/@PlainflowAI",
+        destination: "https://youtube.com/@Plainflow_AI",
         permanent: true,
       },
       {

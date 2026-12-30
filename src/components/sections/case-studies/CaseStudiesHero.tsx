@@ -99,7 +99,7 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
                         } as React.CSSProperties
                       }
                     >
-                      <b className="font-sans text-[0.8125rem] font-semibold leading-tight text-white">
+                      <b className="font-sans text-label font-semibold leading-tight text-white">
                         {sys.name}
                       </b>
                       <i className="font-mono text-xs not-italic tracking-[0.08em] text-white/60">
@@ -113,7 +113,7 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
                 <div className="animate-pl-a motion-reduce:animate-none absolute left-1/2 top-[6.5rem] -ml-[12.1875rem] z-10 w-[24.375rem] rounded-[1.25rem] bg-white p-5 sm:p-5.5 text-ink shadow-[0_2.5rem_5rem_-1.875rem_rgba(0,0,0,0.9)] will-change-transform">
                   <div className="flex items-center justify-between border-b border-sky-soft/60 pb-3 font-mono text-xs uppercase tracking-[0.06em] text-muted">
                     <span>{stage.plCard.title}</span>
-                    <i className="rounded-full bg-mist px-2 py-1 font-mono text-[0.6875rem] font-medium not-italic text-sky-deep">
+                    <i className="rounded-full bg-mist px-2 py-1 font-mono text-xs font-medium not-italic text-sky-deep">
                       {stage.plCard.entitiesLabel}
                     </i>
                   </div>
@@ -121,8 +121,8 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
                   <div className="mt-2.5 space-y-2.5 text-sm">
                     {stage.plCard.rows.map((row) => (
                       <div key={row.label} className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1.5 pt-1">
-                        <span className="text-body text-[0.8125rem] sm:text-sm">{row.label}</span>
-                        <b className="font-mono text-[0.8125rem] sm:text-sm font-medium text-ink">
+                        <span className="text-body text-label sm:text-sm">{row.label}</span>
+                        <b className="font-mono text-label sm:text-sm font-medium text-ink">
                           {row.value}
                         </b>
                         <div className="col-span-2 h-[0.3125rem] overflow-hidden rounded-full bg-[#F1F1F3]">
@@ -188,7 +188,7 @@ export function CaseStudiesHero({ hero }: CaseStudiesHeroProps) {
               <div className="mt-7 lg:mt-9 flex flex-col gap-3 sm:flex-row sm:items-center lg:gap-3.5">
                 <Link
                   href={storyCta.href}
-                  className="inline-flex h-[3.25rem] items-center justify-center gap-2.5 rounded-[0.875rem] lg:rounded-full bg-brand px-6 lg:px-[1.625rem] font-sans text-base lg:text-[0.9375rem] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(179,18,30,0.75)] lg:shadow-[0_18px_36px_-14px_rgba(179,18,30,0.75),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
+                  className="inline-flex h-[3.25rem] items-center justify-center gap-2.5 rounded-[0.875rem] lg:rounded-full bg-brand px-6 lg:px-[1.625rem] font-sans text-base lg:text-note font-semibold text-white shadow-[0_14px_28px_-14px_rgba(179,18,30,0.75)] lg:shadow-[0_18px_36px_-14px_rgba(179,18,30,0.75),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
                 >
                   <span>{storyCta.label}</span>
                   <ArrowDown aria-hidden="true" className="h-3.5 w-3.5" />

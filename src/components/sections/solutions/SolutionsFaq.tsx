@@ -13,7 +13,7 @@ interface SolutionsFaqProps {
  *
  * 2-column layout on tablet and desktop:
  * - Left column: sticky title, description and a link to /faq.
- * - Right column: interactive accordion with 6 solutions questions.
+ * - Right column: interactive accordion with three product questions.
  */
 export function SolutionsFaq({ faq }: SolutionsFaqProps) {
   return (

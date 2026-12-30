@@ -32,7 +32,7 @@ export function BlogArticleHeroBand({ hero }: { hero: BlogArticleHero }) {
                 key={bar.label}
                 className="grid grid-cols-[6.5rem_minmax(0,1fr)_4rem] items-center gap-3 sm:grid-cols-[7.375rem_minmax(0,1fr)_4rem] sm:gap-4"
               >
-                <span className="font-mono text-xs text-white/82 sm:text-[0.8125rem]">{bar.label}</span>
+                <span className="font-mono text-xs text-white/82 sm:text-label">{bar.label}</span>
                 <div className="h-6 overflow-hidden rounded-lg bg-white/[0.07] sm:h-7">
                   <span
                     className={cn("block h-full rounded-lg", bar.highlight ? "bg-brand-bright" : "bg-sky-soft")}

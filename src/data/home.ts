@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config/site";
 import { founderPageHref } from "@/data/founder";
+import { pickFaq } from "@/data/faq";
 import type {
   AdvisoryBandContent,
   ClosingCtaContent,
@@ -71,7 +72,7 @@ export const heroDashboard: HeroDashboardContent = {
   ],
   entities: {
     title: "Entity performance",
-    total: 36,
+    total: 35,
     unit: "entities",
   },
   sources: {
@@ -234,9 +235,9 @@ export const founderVideoContent: FounderVideoContent = {
     end: ".",
   },
   description:
-    "Naveen Agnihotri, Founder and CEO of Plainflow, talks about AI, finance teams and the real work of the close. Short talks, in plain words.",
+    "Naveen Agnihotri, Founder & CEO of Plainflow, talks about AI, finance teams and the real work of the close. Short talks, in plain words.",
   video: {
-    src: "/videos/founder-message.mp4",
+    src: "/videos/founder-not-just-your-sop.mp4",
     poster: "/images/founder-video-poster.jpg",
     posterAlt: "Not just your SOP: how your finance actually works, a talk by Naveen Agnihotri",
     ariaLabel: "Play the talk by Naveen Agnihotri",
@@ -298,47 +299,11 @@ export const homeQuoteContent: HomeQuoteContent = {
  * list lives on /faq (src/data/faq.ts).
  */
 export const homeFaqContent: HomeFaqContent = {
-  eyebrow: "FAQ",
+  eyebrow: "FAQs",
   title: "Questions we hear in the first meeting.",
   subtitle: "Short answers here. Longer ones on a call.",
   moreLink: { label: "See all questions", href: "/faq" },
-  items: [
-    {
-      id: "what",
-      number: "01",
-      question: "What does Plainflow do?",
-      answer:
-        "Plainflow builds AI agents that consolidate, reconcile and report across the ERPs, spreadsheets and entities of a multi-entity group. They run inside your cloud and handle the exceptions your written procedure never mentions. An accountant on our team owns every figure.",
-    },
-    {
-      id: "diff",
-      number: "02",
-      question: "How is Plainflow different from other finance automation tools?",
-      answer:
-        "Most tools automate the written procedure. Finance also runs on the exceptions nobody wrote down, so we capture those first and then automate them. And close-management tools manage the close; we do the accounting inside it: the workings, the statements, the disclosures. If you already use one, the two can sit side by side.",
-    },
-    {
-      id: "erp",
-      number: "03",
-      question: "Do we have to replace our ERP?",
-      answer:
-        "No. We work with the ERPs you have. There are pre-built connectors for SAP, NetSuite, Dynamics, Tally and others, and where there is no connector your ERP’s own export is enough to start.",
-    },
-    {
-      id: "data",
-      number: "04",
-      question: "Where does our data live?",
-      answer:
-        "In your environment. The agents run inside your cloud and are read-only by default. Anything written back goes through an approval gate, with a full audit trail.",
-    },
-    {
-      id: "time",
-      number: "05",
-      question: "How long until we see results?",
-      answer:
-        "It depends on how many entities and systems you run. We map that with you on the first call.",
-    },
-  ],
+  items: pickFaq(["what", "diff", "erp", "data", "time"]),
 };
 
 /**
@@ -357,6 +322,7 @@ export const closingCtaContent: ClosingCtaContent = {
     label: "Book a demo",
     href: siteConfig.bookDemoHref,
   },
+  secondaryCta: { label: "Explore the CFO guides", href: "/cfo-guides" },
 };
 
 

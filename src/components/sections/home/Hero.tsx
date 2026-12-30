@@ -43,7 +43,7 @@ export function Hero() {
         <Eyebrow
           dashes="both"
           dashClassName="hidden lg:block"
-          className="animate-fade-up leading-[1.6] max-[389px]:text-[0.6875rem] max-[389px]:tracking-[0.05em] sm:justify-center"
+          className="animate-fade-up leading-[1.6] max-[389px]:text-xs max-[389px]:tracking-[0.05em] sm:justify-center"
         >
           {/* Phones only: one short dash before the label, like the other section eyebrows */}
           <span aria-hidden="true" className="mr-2.5 inline-block h-[0.09375rem] w-4 bg-sky align-middle min-[390px]:mr-3 min-[390px]:w-6 sm:hidden" />
@@ -67,7 +67,7 @@ export function Hero() {
 
         <p
           className={
-            "mt-5 max-w-140 animate-fade-up text-[0.9375rem] leading-[1.65] text-body [animation-delay:220ms] sm:mx-auto sm:mt-4 sm:text-lg sm:leading-[1.6] " +
+            "mt-5 max-w-140 animate-fade-up text-note leading-[1.65] text-body [animation-delay:220ms] sm:mx-auto sm:mt-4 sm:text-lg sm:leading-[1.6] " +
             "lg:mt-3.5 text-balance lg:max-w-275 lg:animate-fade-up lg:text-[1.0625rem] lg:leading-[1.55] lg:[animation-delay:900ms]"
           }
         >

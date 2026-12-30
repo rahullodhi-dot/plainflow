@@ -34,13 +34,13 @@ export async function generateMetadata({
 
   if (!article) {
     return {
-      title: "Article Not Found | Plainflow Blog",
+      title: "Article Not Found",
     };
   }
 
   return {
     alternates: { canonical: `/blog/${article.slug}` },
-    title: `${article.title} — Plainflow Blog`,
+    title: article.title,
     description: article.description,
     openGraph: {
       title: article.title,

@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { pickFaq } from "@/data/faq";
 import type { CaseStudiesPageContent } from "@/types";
 
 /**
@@ -9,7 +10,7 @@ import type { CaseStudiesPageContent } from "@/types";
  */
 export const caseStudiesContent: CaseStudiesPageContent = {
   metadata: {
-    title: "Case Studies | Plainflow",
+    title: "Case Studies",
     description:
       "What happens when enterprise finance teams run Plainflow in production: faster closes, automated exceptions, full auditability.",
   },
@@ -98,7 +99,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       role: "Founder & CEO",
       href: "/about/naveen-agnihotri",
       image: "/images/naveen-agnihotri.webp",
-      ariaLabel: "Naveen Agnihotri, Founder and CEO. Read his bio",
+      ariaLabel: "Naveen Agnihotri, Founder & CEO. Read his bio",
     },
   },
   related: {
@@ -115,7 +116,6 @@ export const caseStudiesContent: CaseStudiesPageContent = {
     eyebrow: "Customer stories",
     title: "How finance teams got there.",
     linkLabel: "Read the full story",
-    numberLabel: "Story",
   },
   // Customers are never named on the site. `sector` stands in for the name everywhere.
   // Story copy follows the "Plainflow | Customer case studies" document.
@@ -129,7 +129,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       shortSector: "Real estate",
       shortTitle: "Quarterly investor reports, traceable to source.",
       heading: "Automate quarterly investor reporting with source-level traceability.",
-      lead: "A multi-billion dollar Singapore-based real estate fund manager reduced manual work across three quarterly co-investor reports by 95%. Plainflow now turns source documents into review-ready reports, with every figure traceable to its origin.",
+      lead: "A multibillion-dollar, Singapore-based real estate fund manager reduced manual work across three quarterly co-investor reports by 95%. Plainflow now turns source documents into review-ready reports, with every figure traceable to its origin.",
       challenge: "Information from seven teams, spread across PDFs and spreadsheets, arrived weeks after quarter-end. Analysts rebuilt a master workbook by hand to meet a 15-day deadline.",
       whatPlainflowDid: "AI reads leases and supporting documents; fixed, auditable rules do the calculations. Every extracted value links back to its source sheet and cell, and the team reviews only what is flagged.",
       quote: {
@@ -728,80 +728,13 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       },
     ],
   },
-  testimonials: {
-    eyebrow: "In their words",
-    title: "What finance leaders say.",
-    quotes: [
-      {
-        quote: "The reports are now structured and consistent, and our team can focus on reviewing the results rather than rebuilding them.",
-        role: "Fund management · Real estate fund manager",
-        tag: "RE",
-      },
-      {
-        quote: "The Plainflow team helped us automate financial and management reporting, reduce dependence on manual processes and strengthen our reporting controls.",
-        role: "CEO’s Office, Specialty chemicals manufacturer",
-        tag: "MF",
-      },
-      {
-        quote: "The real value Plainflow has brought is the consistency and visibility to finance processes across our global offices, from country to country and client to client.",
-        role: "Chief Financial Officer · Media services company",
-        tag: "MS",
-      },
-      {
-        quote: "This work with the Plainflow team gave us a stronger foundation for both speed and accuracy, aligning KPIs and providing timely visibility across divisions and countries for our IPO readiness.",
-        role: "Group CEO · Medical technology group",
-        tag: "MT",
-      },
-      {
-        quote: "My intention was to ensure that we are building a solution that genuinely reduces manual effort for AP while strengthening vendor verification and controls, rather than simply shifting the existing activities from Excel to another platform.",
-        role: "Assistant Director – Accounting · SaaS company",
-        tag: "SA",
-      },
-    ],
-  },
   faq: {
     eyebrow: "Frequently asked",
     title: "Straight answers.",
     subtitle:
       "If it can’t be traced, it isn’t published. That goes for our answers too.",
     moreLink: { label: "See all questions", href: "/faq" },
-    items: [
-      {
-        id: "results",
-        number: "01",
-        question: "What results have customers seen?",
-        answer:
-          "A real estate fund manager cut quarterly investor reporting work by 95%. A chemicals manufacturer made inventory valuation 75% faster. A media services company cut client margin reporting from days to about 30 minutes. A medical technology group reduced reporting time by 70% across 48 sets of books, and a SaaS company turned month-end close into a controlled workflow.",
-      },
-      {
-        id: "time",
-        number: "02",
-        question: "How long until we see results?",
-        answer:
-          "Customers reached their first automated workflow in five to eight weeks. How fast you get there depends on how many entities and systems you run; we map that with you on the first call.",
-      },
-      {
-        id: "industries",
-        number: "03",
-        question: "Which industries does Plainflow work with?",
-        answer:
-          "Our published stories come from real estate, manufacturing, media services, medical technology and SaaS. The common thread isn’t the industry; it’s complexity: many entities, systems and exceptions.",
-      },
-      {
-        id: "ref",
-        number: "04",
-        question: "Can we speak to a Plainflow customer?",
-        answer:
-          "Ask on your demo call. Where we can, we’ll connect you with a customer whose structure is close to yours.",
-      },
-      {
-        id: "diff",
-        number: "05",
-        question: "How is Plainflow different from other finance automation tools?",
-        answer:
-          "Most tools automate the documented SOP. The SOP is 80% of the work. The job is the messy 20%: the exceptions, workarounds and judgment calls your team carries in their heads. Plainflow captures those first, then automates.",
-      },
-    ],
+    items: pickFaq(["results", "time", "industries", "ref", "diff"]),
   },
   cta: {
     eyebrow: "Your story is next",
@@ -812,5 +745,6 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       label: "Book a demo",
       href: siteConfig.bookDemoHref,
     },
+    secondaryCta: { label: "Explore the CFO guides", href: "/cfo-guides" },
   },
 };

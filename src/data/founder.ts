@@ -12,15 +12,15 @@ export const founderNames = ["Naveen Agnihotri", "Naveen"];
 /** Founder page copy (/about/naveen-agnihotri). The bio and photo are the approved versions. */
 export const founderProfileContent: FounderProfileContent = {
   metadata: {
-    title: "Dr. Naveen Agnihotri, Founder and CEO",
+    title: "Dr. Naveen Agnihotri, Founder & CEO",
     description:
-      "Dr. Naveen Agnihotri is the Founder and CEO of Plainflow. An AI entrepreneur and investor with a PhD from Columbia University and research at MIT, he has been building technology companies since 2005.",
+      "Dr. Naveen Agnihotri is the Founder & CEO of Plainflow. An AI entrepreneur and investor with a PhD from Columbia University and research at MIT, he has been building technology companies since 2005.",
   },
   homeLink: { label: "Home", href: "/" },
   eyebrow: "About the founder",
   name: { lead: "Dr. Naveen", highlight: "Agnihotri" },
-  role: "Founder and CEO, Plainflow",
-  intro: "Dr. Naveen Agnihotri is the Founder and CEO of Plainflow, which applies artificial intelligence to enterprise operations, including finance workflows and the undocumented exceptions that standard tools miss. Its AI agents run inside clients’ own systems to automate reconciliations, consolidations and reporting, with every figure traceable to source. An AI entrepreneur and investor, he has been building technology companies since 2005, with experience spanning financial services, healthcare, security and blockchain.",
+  role: "Founder & CEO, Plainflow",
+  intro: "Dr. Naveen Agnihotri is the Founder & CEO of Plainflow, which applies artificial intelligence to enterprise operations, including finance workflows and the undocumented exceptions that standard tools miss. Its AI agents run inside clients’ own systems to automate reconciliations, consolidations and reporting, with every figure traceable to source. An AI entrepreneur and investor, he has been building technology companies since 2005, with experience spanning financial services, healthcare, security and blockchain.",
   storyTitle: "The full story",
   story: [
     {
@@ -44,7 +44,7 @@ export const founderProfileContent: FounderProfileContent = {
   ],
   photo: {
     src: "/images/naveen-agnihotri-portrait.jpg",
-    alt: "Dr. Naveen Agnihotri, Founder and CEO of Plainflow",
+    alt: "Dr. Naveen Agnihotri, Founder & CEO of Plainflow",
     width: 1200,
     height: 1200,
   },

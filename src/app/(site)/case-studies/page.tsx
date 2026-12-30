@@ -4,7 +4,6 @@ import { CaseStudiesCta } from "@/components/sections/case-studies/CaseStudiesCt
 import { CaseStudiesFaq } from "@/components/sections/case-studies/CaseStudiesFaq";
 import { CaseStudiesHero } from "@/components/sections/case-studies/CaseStudiesHero";
 import { CaseStudiesList } from "@/components/sections/case-studies/CaseStudiesList";
-import { CaseStudiesQuotes } from "@/components/sections/case-studies/CaseStudiesQuotes";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { caseStudiesContent } from "@/data/caseStudies";
 
@@ -24,12 +23,11 @@ export const metadata: Metadata = {
  *
  * Sourced directly from CaseStudies.dc.html:
  * 1. Dark hero with the consolidation staging visual and a link into the stories.
- * 2. Five alternating customer story features.
- * 3. Finance leader quote slider.
- * 4. Case studies FAQ and closing CTA banner.
+ * 2. Five alternating customer stories, each with its own quote.
+ * 3. Case studies FAQ and closing CTA banner.
  */
 export default function CaseStudiesPage() {
-  const { hero, stories, studies, testimonials, faq, cta } =
+  const { hero, stories, studies, faq, cta } =
     caseStudiesContent;
 
   return (
@@ -42,17 +40,13 @@ export default function CaseStudiesPage() {
       {/* 2. Full customer stories */}
       <CaseStudiesList
         studies={studies}
-        storyLabel={stories.numberLabel}
         readStoryLabel={stories.linkLabel}
       />
 
-      {/* 3. Customer quote testimonials */}
-      <CaseStudiesQuotes testimonials={testimonials} />
-
-      {/* 4. Case studies FAQ */}
+      {/* 3. Case studies FAQ */}
       <CaseStudiesFaq faq={faq} />
 
-      {/* 5. Closing CTA */}
+      {/* 4. Closing CTA */}
       <CaseStudiesCta cta={cta} />
     </>
   );

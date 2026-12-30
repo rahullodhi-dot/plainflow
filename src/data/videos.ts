@@ -21,7 +21,7 @@ export const videosPageContent: VideosPageContent = {
     videoCountLabel: "{count} talks · {long} explainers · {short} quick takes",
     thumbnail: {
       src: "/images/videos-featured-naveen-agnihotri.webp",
-      alt: "Featured talk: What every finance person should know, with Naveen Agnihotri, Founder and CEO of Plainflow",
+      alt: "Featured talk: What every finance person should know, with Naveen Agnihotri, Founder & CEO of Plainflow",
       width: 1672,
       height: 941,
     },

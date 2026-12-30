@@ -46,7 +46,7 @@ export function BlogNewsletter({ newsletter }: BlogNewsletterProps) {
                   {title}
                 </h2>
 
-                <p className="mt-2.5 lg:mt-3.5 max-w-[30rem] font-sans text-[0.9375rem] lg:text-base leading-[1.6] text-body">
+                <p className="mt-2.5 lg:mt-3.5 max-w-[30rem] font-sans text-note lg:text-base leading-[1.6] text-body">
                   {description}
                 </p>
               </div>
@@ -73,16 +73,16 @@ export function BlogNewsletter({ newsletter }: BlogNewsletterProps) {
                         placeholder="Work email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="h-[3.25rem] flex-1 rounded-full border-0 bg-white px-5 font-sans text-base lg:text-[0.9375rem] text-ink shadow-[inset_0_0_0_1px_#D4D4D8] lg:shadow-[inset_0_0_0_1px_#DCDCE0] placeholder:text-[#8E8E96] focus:outline-none focus:shadow-[inset_0_0_0_1.5px_#8B000D,0_0_0_5px_rgba(139,0,13,0.10)]"
+                        className="h-[3.25rem] flex-1 rounded-full border-0 bg-white px-5 font-sans text-base lg:text-note text-ink shadow-[inset_0_0_0_1px_#D4D4D8] lg:shadow-[inset_0_0_0_1px_#DCDCE0] placeholder:text-muted focus:outline-none focus:shadow-[inset_0_0_0_1.5px_#8B000D,0_0_0_5px_rgba(139,0,13,0.10)]"
                       />
                       <button
                         type="submit"
-                        className="inline-flex h-[3.25rem] shrink-0 items-center justify-center rounded-[0.875rem] lg:rounded-full bg-brand px-6 lg:px-[1.625rem] font-sans text-base lg:text-[0.9375rem] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(179,18,30,0.75)] lg:shadow-[0_18px_36px_-14px_rgba(179,18,30,0.75)] transition-all hover:bg-brand-hover hover:-translate-y-0.5"
+                        className="inline-flex h-[3.25rem] shrink-0 items-center justify-center rounded-[0.875rem] lg:rounded-full bg-brand px-6 lg:px-[1.625rem] font-sans text-base lg:text-note font-semibold text-white shadow-[0_14px_28px_-14px_rgba(179,18,30,0.75)] lg:shadow-[0_18px_36px_-14px_rgba(179,18,30,0.75)] transition-all hover:bg-brand-hover hover:-translate-y-0.5"
                       >
                         {buttonLabel}
                       </button>
                     </div>
-                    <p className="hidden lg:block mt-3 pl-[1.375rem] font-sans text-[0.8125rem] text-muted">{privacyNote}</p>
+                    <p className="hidden lg:block mt-3 pl-[1.375rem] font-sans text-label text-muted">{privacyNote}</p>
                   </form>
                 )}
               </div>

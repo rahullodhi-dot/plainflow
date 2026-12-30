@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import type { UseCaseItem } from "@/types";
 
@@ -10,6 +11,7 @@ interface UseCaseCardProps {
   index: number;
   /** Other use cases that belong with this one, already looked up by the page. */
   related: Pick<UseCaseItem, "id" | "title">[];
+  messyPartLabel: string;
   relatedLabel: string;
 }
 
@@ -21,7 +23,7 @@ interface UseCaseCardProps {
  * - Clean illustration frame on warm stone (#F2F0ED) with subtle hover zoom.
  * - Category eyebrow, headline, concise problem sentence, 3 checkmark bullets, and case study link.
  */
-export function UseCaseCard({ useCase, index, related, relatedLabel }: UseCaseCardProps) {
+export function UseCaseCard({ useCase, index, related, messyPartLabel, relatedLabel }: UseCaseCardProps) {
   const isImageRight = index % 2 !== 0;
 
   const illustrationClasses = `group relative block aspect-[4/3.2] w-full overflow-hidden rounded-[1.25rem] bg-[#F2F0ED] shadow-[0_2.5rem_4.375rem_-3rem_rgba(10,10,14,0.45),inset_0_0_0_0.0625rem_rgba(10,10,14,0.05)] sm:aspect-auto sm:h-full sm:min-h-[26.25rem] sm:rounded-[1.625rem] lg:h-[27.5rem] lg:min-h-0 ${
@@ -68,15 +70,14 @@ export function UseCaseCard({ useCase, index, related, relatedLabel }: UseCaseCa
 
             {/* Structured Copy */}
             <div className={isImageRight ? "sm:order-1" : "sm:order-2"}>
-              <p className="font-mono text-xs font-medium tracking-[0.08em] text-sky-deep uppercase">
-                {useCase.tag}
-              </p>
+              <Eyebrow dashes="start">{useCase.tag}</Eyebrow>
 
               <h2 className="heading-section mt-4 text-ink [text-wrap:balance]">
                 {useCase.heading}
               </h2>
 
-              <p className="mt-3.5 max-w-[32.5rem] font-sans text-base leading-[1.6] text-body lg:mt-4.5 lg:text-[1.125rem]">
+              <p className="mt-4.5 text-sm font-semibold text-ink lg:mt-5.5">{messyPartLabel}</p>
+              <p className="mt-1 max-w-[32.5rem] font-sans text-base leading-[1.6] text-body lg:text-[1.125rem]">
                 {useCase.description}
               </p>
 

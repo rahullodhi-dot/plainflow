@@ -17,8 +17,6 @@ interface HowItWorksInteractiveProps {
   content: HowItWorksContent;
   /** Eyebrow and heading, rendered on the server and passed in. */
   intro: ReactNode;
-  /** Call to action under the steps, rendered on the server and passed in. */
-  cta: ReactNode;
 }
 
 /**
@@ -46,7 +44,7 @@ const TICK_INTERVAL_MS = 32;
  *   themselves. React only renders when the step or play state changes.
  * - Nothing runs while the section is off screen.
  */
-export function HowItWorksInteractive({ content, intro, cta }: HowItWorksInteractiveProps) {
+export function HowItWorksInteractive({ content, intro }: HowItWorksInteractiveProps) {
   const [step, setStep] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isInView, setIsInView] = useState(false);
@@ -169,8 +167,8 @@ export function HowItWorksInteractive({ content, intro, cta }: HowItWorksInterac
               <MobileSteps content={content} active={step} onSelect={selectStep} />
             </div>
 
-            {/* Phones and tablets: the button follows the steps */}
-            <div className="lg:hidden">{cta}</div>
+            {/* Phones and tablets; desktop shows this line under the panel */}
+            <p className="mt-5 text-sm leading-[1.55] text-white/72 lg:hidden">{content.assurance}</p>
           </div>
 
           <div className="hidden justify-self-end lg:block">
@@ -179,12 +177,7 @@ export function HowItWorksInteractive({ content, intro, cta }: HowItWorksInterac
                 {scenes[step]}
               </StagePanel>
             </div>
-            {/*
-              Desktop: the reassurance line and button sit under the panel. The section height is
-              fixed for the scroll zoom, and the left column has no room left once the subhead is in.
-            */}
             <p className="mt-6 max-w-140 text-sm leading-[1.5] text-white/72">{content.assurance}</p>
-            {cta}
           </div>
         </div>
       </div>

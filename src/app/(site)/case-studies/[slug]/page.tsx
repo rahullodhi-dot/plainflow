@@ -33,13 +33,13 @@ export async function generateMetadata({
 
   if (!study) {
     return {
-      title: "Case Study Not Found | Plainflow",
+      title: "Case Study Not Found",
     };
   }
 
   return {
     alternates: { canonical: `/case-studies/${study.slug}` },
-    title: `${study.heading} | Plainflow Case Study`,
+    title: `${study.heading.replace(/\.$/, "")} | Case Study`,
     description: study.lead,
     openGraph: {
       title: `${study.heading} | Plainflow Case Study`,
@@ -54,7 +54,7 @@ export async function generateMetadata({
  *
  * 1. Dark hero: the customer's sector, the headline and a photo.
  * 2. Key results in three or four columns.
- * 3. Sticky contents rail beside the story: impact, quote, challenge, approach and
+ * 3. Sticky contents rail beside the story: quote, impact, challenge, approach and
  *    what the team uncovered, then the before and after table.
  * 4. The next two customer stories, with links to a related article and the solutions page.
  * 5. This story's own FAQ, then the closing banner written for this story.
@@ -69,8 +69,8 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
 
   const { article, rail, related } = caseStudiesContent;
   const tocItems: TocItem[] = [
-    { id: caseStudySectionIds.impact, label: article.impact.railLabel },
     { id: caseStudySectionIds.quote, label: article.quote.railLabel },
+    { id: caseStudySectionIds.impact, label: article.impact.railLabel },
     { id: caseStudySectionIds.challenge, label: article.challenge.railLabel },
     { id: caseStudySectionIds.approach, label: article.approach.railLabel },
     { id: caseStudySectionIds.outcome, label: article.outcome.railLabel },

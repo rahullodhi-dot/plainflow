@@ -45,7 +45,7 @@ function FaqQuestion({
         aria-controls={answerId}
         className="group grid w-full cursor-pointer grid-cols-[1.875rem_minmax(0,1fr)_2.125rem] items-center gap-3 py-4.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-ink sm:grid-cols-[2.75rem_minmax(0,1fr)_2.5rem] sm:gap-4 sm:py-6"
       >
-        <span className="font-mono text-[0.8125rem] font-medium text-sky-deep sm:text-sm">
+        <span className="font-mono text-label font-medium text-sky-deep sm:text-sm">
           {item.number}
         </span>
         <span className="font-display text-[1.0625rem] leading-snug font-semibold tracking-[-0.01em] text-ink transition-colors group-hover:text-brand sm:text-xl">
@@ -83,7 +83,7 @@ function FaqQuestion({
       >
         <div className="overflow-hidden">
           <div className="pt-1 pr-0 pb-5 pl-[2.625rem] sm:pr-8 sm:pb-6.5 sm:pl-[3.75rem]">
-            <p className="max-w-[40rem] font-sans text-[0.9375rem] leading-relaxed text-body sm:text-base">
+            <p className="max-w-[40rem] font-sans text-note leading-relaxed text-body sm:text-base">
               <FounderNameText text={item.answer} />
             </p>
           </div>
@@ -177,7 +177,7 @@ export function FaqPageView({ content }: FaqPageViewProps) {
           type="button"
           onClick={() => scrollToCategory(category.id)}
           aria-pressed={activeCategoryId === category.id}
-          className={`group flex w-full items-center justify-between gap-3 py-2.75 text-left text-[0.9375rem] transition-colors duration-300 ${
+          className={`group flex w-full items-center justify-between gap-3 py-2.75 text-left text-note transition-colors duration-300 ${
             activeCategoryId === category.id
               ? "font-semibold text-ink"
               : "text-muted hover:text-ink"

@@ -77,7 +77,7 @@ export function SolutionsCta({ cta }: SolutionsCtaProps) {
                     variant="secondary"
                     shape="pill"
                     size="md"
-                    className="border-white/35 text-white hover:bg-white/10 hover:text-white"
+                    className="text-white shadow-[inset_0_0_0_0.09375rem_rgba(255,255,255,0.4)] hover:text-ink hover:shadow-none"
                   >
                     {cta.secondaryCta.label}
                   </ButtonLink>

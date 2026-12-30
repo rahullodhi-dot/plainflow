@@ -111,7 +111,7 @@ export function BlogArticleHeader({
                 </div>
               )}
               <div>
-                <p className="font-sans text-[0.9375rem] sm:text-base font-semibold text-ink">
+                <p className="font-sans text-note sm:text-base font-semibold text-ink">
                   {/* Authors with their own page get a link to it */}
                   {author.profileHref ? (
                     <Link href={author.profileHref} className="transition-colors hover:text-brand">

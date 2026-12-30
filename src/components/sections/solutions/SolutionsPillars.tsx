@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from "lucide-react";
+import { Check, ChevronRight } from "lucide-react";
 
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -103,7 +103,7 @@ export function SolutionsPillars({ pillars }: SolutionsPillarsProps) {
                 {/* Step node and animated connector line */}
                 <div className="relative h-auto sm:h-14">
                   <span
-                    className={`relative z-10 flex size-11 items-center justify-center rounded-full border border-sky-soft/40 bg-ink font-mono text-[0.8125rem] font-medium text-sky-soft after:pointer-events-none after:absolute after:-inset-px after:rounded-full after:border-[0.09375rem] after:border-brand-bright after:opacity-0 sm:size-14 sm:text-sm motion-safe:animate-[hpN_12s_linear_infinite_both] motion-safe:after:animate-[hpR_12s_var(--ease-out-expo)_infinite_both] ${stepDelay} ${
+                    className={`relative z-10 flex size-11 items-center justify-center rounded-full border border-sky-soft/40 bg-ink font-mono text-label font-medium text-sky-soft after:pointer-events-none after:absolute after:-inset-px after:rounded-full after:border-[0.09375rem] after:border-brand-bright after:opacity-0 sm:size-14 sm:text-sm motion-safe:animate-[hpN_12s_linear_infinite_both] motion-safe:after:animate-[hpR_12s_var(--ease-out-expo)_infinite_both] ${stepDelay} ${
                       index === 1
                         ? "motion-safe:after:[animation-delay:4s]"
                         : index === 2
@@ -127,18 +127,16 @@ export function SolutionsPillars({ pillars }: SolutionsPillarsProps) {
                       <b
                         className={`absolute top-0 -left-[0.21875rem] size-2 rounded-full bg-white opacity-0 shadow-[0_0_0_0.25rem_rgba(221,43,76,0.35),0_0_1.375rem_0.375rem_rgba(221,43,76,0.7)] sm:-top-[0.21875rem] sm:left-0 motion-safe:animate-[hpCy_12s_var(--ease-in-out-cubic)_infinite_both] sm:motion-safe:animate-[hpC_12s_var(--ease-in-out-cubic)_infinite_both] ${stepDelay}`}
                       />
-                      {/* Arrowhead on tablet & desktop, sitting in the middle of the line */}
-                      <span className="hidden sm:absolute sm:top-1/2 sm:left-1/2 sm:flex sm:h-4 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:items-center sm:bg-ink sm:px-2 sm:text-brand-bright">
-                        <ArrowRight className="block size-4" />
+                      {/* Arrowhead on tablet & desktop, at the end of the line */}
+                      <span className="hidden sm:absolute sm:top-1/2 sm:-right-1 sm:block sm:-translate-y-1/2 sm:text-brand-bright">
+                        <ChevronRight className="block size-4" />
                       </span>
                     </span>
                   )}
                 </div>
 
                 {/* Animated visual card + text */}
-                <div
-                  className={`motion-safe:animate-[hpB_12s_ease_infinite_both] ${stepDelay}`}
-                >
+                <div>
                   {/* Miniature visual stage */}
                   <div
                     aria-hidden="true"
@@ -150,7 +148,7 @@ export function SolutionsPillars({ pillars }: SolutionsPillarsProps) {
                         {pillars.understandChips.map((chip, chipIdx) => (
                           <span
                             key={chip}
-                            className={`absolute rounded-full bg-white/[0.06] px-2.5 py-1.5 text-xs font-medium leading-[1.3] text-white/85 shadow-[inset_0_0_0_0.0625rem_rgba(169,203,234,0.24)] sm:px-2.5 sm:py-1.25 lg:px-3.25 lg:py-1.75 lg:text-[0.8125rem] motion-safe:animate-[hpD_ease-in-out_infinite_alternate] ${CHIP_POSITIONS[chipIdx] ?? ""} ${CHIP_DELAYS[chipIdx] ?? ""}`}
+                            className={`absolute rounded-full bg-white/[0.06] px-2.5 py-1.5 text-xs font-medium leading-[1.3] text-white/85 shadow-[inset_0_0_0_0.0625rem_rgba(169,203,234,0.24)] sm:px-2.5 sm:py-1.25 lg:px-3.25 lg:py-1.75 lg:text-label motion-safe:animate-[hpD_ease-in-out_infinite_alternate] ${CHIP_POSITIONS[chipIdx] ?? ""} ${CHIP_DELAYS[chipIdx] ?? ""}`}
                           >
                             {chip}
                           </span>
@@ -165,7 +163,7 @@ export function SolutionsPillars({ pillars }: SolutionsPillarsProps) {
                             key={rowLabel}
                             className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-2.5 lg:grid-cols-[5.25rem_minmax(0,1fr)] lg:gap-3.5"
                           >
-                            <span className="text-[0.8125rem] font-medium text-white/85 lg:text-sm">
+                            <span className="text-label font-medium text-white/85 lg:text-sm">
                               {rowLabel}
                             </span>
                             <span className="block h-2 overflow-hidden rounded-full bg-white/[0.08]">
@@ -183,7 +181,7 @@ export function SolutionsPillars({ pillars }: SolutionsPillarsProps) {
                         {pillars.controlChecks.map((checkLabel, checkIdx) => (
                           <div
                             key={checkLabel}
-                            className="flex items-center gap-2.5 text-[0.8125rem] font-medium text-white/85 lg:gap-3 lg:text-sm"
+                            className="flex items-center gap-2.5 text-label font-medium text-white/85 lg:gap-3 lg:text-sm"
                           >
                             <span
                               className={`flex size-6.5 flex-none items-center justify-center rounded-full bg-success text-white motion-safe:animate-[hpK_12s_cubic-bezier(0.34,1.56,0.64,1)_infinite_both] ${CONTROL_BADGE_DELAYS[checkIdx] ?? ""}`}

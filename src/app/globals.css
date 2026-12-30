@@ -17,7 +17,7 @@
   /* Blue family, used for eyebrows, dividers and soft backgrounds */
   --color-sky-soft: #a9cbea;
   --color-sky: #4e9fd8;
-  --color-sky-deep: #2b6ca3;
+  --color-sky-deep: #28669b;
 
   /* Neutrals, from darkest to lightest */
   --color-ink: #0a0a0b;
@@ -42,6 +42,17 @@
   --font-sans: var(--font-poppins), system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), var(--font-poppins), sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /*
+    Smallest text sizes. rem shrinks with the screen width on desktop (see html below), so on
+    a small laptop these would drop under a readable size. The px floor keeps labels at 12px
+    or more and body text at 16px or more, as the accessibility review asked.
+  */
+  --text-xs: max(0.75rem, 12px);
+  --text-label: max(0.8125rem, 12px);
+  --text-sm: max(0.875rem, 14px);
+  --text-note: max(0.9375rem, 14px);
+  --text-base: max(1rem, 16px);
 
   /* The prototype uses this one easing curve for almost every transition */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -462,20 +473,6 @@
     }
   }
 
-  @keyframes hpB {
-    0% {
-      opacity: 0.6;
-    }
-    4%,
-    32% {
-      opacity: 1;
-    }
-    38%,
-    100% {
-      opacity: 0.6;
-    }
-  }
-
   @keyframes hpF {
     0%,
     18% {
@@ -679,6 +676,8 @@
   */
   p {
     hyphens: manual;
+    /* Avoids a single short word on the last line */
+    text-wrap: pretty;
   }
 
   /* One consistent keyboard focus ring across the whole site */
@@ -725,13 +724,13 @@
 }
 
 @utility heading-page {
-  @apply font-display text-[2.25rem] leading-[1.12] font-semibold tracking-[-0.025em] sm:text-[2.75rem];
+  @apply font-display text-[2.25rem] leading-[1.12] font-semibold tracking-[-0.025em] text-balance sm:text-[2.75rem];
 }
 
 @utility heading-section {
-  @apply font-display text-[1.75rem] leading-[1.18] font-semibold tracking-[-0.02em] sm:text-[2.25rem];
+  @apply font-display text-[1.75rem] leading-[1.18] font-semibold tracking-[-0.02em] text-balance sm:text-[2.25rem];
 }
 
 @utility heading-card {
-  @apply font-display text-[1.375rem] leading-[1.25] font-semibold tracking-[-0.015em] sm:text-2xl;
+  @apply font-display text-[1.375rem] leading-[1.25] font-semibold tracking-[-0.015em] text-balance sm:text-2xl;
 }

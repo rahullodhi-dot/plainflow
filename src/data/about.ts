@@ -4,7 +4,7 @@ import type { AboutPageContent } from "@/types";
 
 export const aboutContent: AboutPageContent = {
   metadata: {
-    title: "About Us — Untangling Financial Complexity | Plainflow",
+    title: "About Us — Untangling Financial Complexity",
     description:
       "Plainflow brings your ERPs, spreadsheets, and multi-entity financials into one trusted, audited real-time view in days without replacing existing software.",
   },

@@ -1,3 +1,4 @@
+import { pickFaq } from "@/data/faq";
 import type { CfoGuidesPageContent } from "@/types";
 
 /**
@@ -8,9 +9,9 @@ import type { CfoGuidesPageContent } from "@/types";
  */
 export const cfoGuidesContent: CfoGuidesPageContent = {
   metadata: {
-    title: "CFO Guides & Playbooks | Plainflow",
+    title: "CFO Guides & Playbooks",
     description:
-      "Practical guides for finance leaders bringing AI into a multi-entity close. Choose the right stack, question every partner, and keep a close you can defend.",
+      "Practical guides for finance leaders bringing AI into multi-entity finance teams. Choose the right stack, question every partner, and keep a\u00a0close you can defend.",
   },
   hero: {
     eyebrow: "Resources · CFO Guides",
@@ -19,7 +20,7 @@ export const cfoGuidesContent: CfoGuidesPageContent = {
       highlight: "finance.",
     },
     description:
-      "Practical guides for finance leaders bringing AI into a multi-entity close. Choose the right stack, question every partner, and keep a close you can defend.",
+      "Practical guides for finance leaders bringing AI into multi-entity finance teams. Choose the right stack, question every partner, and keep a\u00a0close you can defend.",
   },
   guides: [
     {
@@ -27,7 +28,7 @@ export const cfoGuidesContent: CfoGuidesPageContent = {
       purpose: "For choosing your AI stack",
       title: "A CFO’s guide to designing the new AI finance stack",
       description:
-        "Open versus closed. Vendor-hosted versus private. A practical way to decide which workloads need speed, which need control, and how to keep a close you can defend.",
+        "Open versus closed AI models. Vendor-hosted versus private. A\u00a0practical way to decide which workloads need speed, which need control, and how to keep a\u00a0close you can defend.",
       format: "Guide",
       pages: 13,
       image: "/images/cfo-guides/ai-finance-stack.webp",
@@ -164,40 +165,6 @@ export const cfoGuidesContent: CfoGuidesPageContent = {
     subtitle:
       "If it can’t be traced, it isn’t published. That goes for our answers too.",
     moreLink: { label: "See all questions", href: "/faq" },
-    items: [
-      {
-        id: "free",
-        number: "01",
-        question: "Are the CFO Guides free?",
-        answer: "Yes. Every CFO Guide is free to read.",
-      },
-      {
-        id: "writer",
-        number: "02",
-        question: "Who writes the guides and blog?",
-        answer:
-          "Plainflow’s finance team, drawing on what we see working alongside multi-entity finance teams.",
-      },
-      {
-        id: "share",
-        number: "03",
-        question: "Can I share a guide with my team?",
-        answer: "Yes. Download the PDF and pass it on.",
-      },
-      {
-        id: "what",
-        number: "04",
-        question: "What does Plainflow do?",
-        answer:
-          "Plainflow brings your ERPs, spreadsheets and entities into one trusted financial view, then automates the close and reporting around how your finance team actually works, including the exceptions.",
-      },
-      {
-        id: "start",
-        number: "05",
-        question: "How does an engagement start?",
-        answer:
-          "With a conversation about how your finance team really works: your entities, systems, exceptions and workarounds. Book a 30-minute call with Naveen to begin.",
-      },
-    ],
+    items: pickFaq(["free", "writer", "share"]),
   },
 };

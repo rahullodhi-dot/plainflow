@@ -7,7 +7,7 @@
 - Name: Plainflow Solutions Pte. Ltd.
 - Website: https://plainflow.ai/
 - Location: Singapore
-- Founder and CEO: Dr. Naveen Agnihotri
+- Founder & CEO: Dr. Naveen Agnihotri
 - Contact: info@plainflow.ai
 - Category: Enterprise AI, finance automation and financial technology
 

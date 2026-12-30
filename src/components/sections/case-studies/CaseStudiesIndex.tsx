@@ -74,7 +74,7 @@ export function CaseStudiesIndex({ stories, studies }: CaseStudiesIndexProps) {
                     <dl className="grid grid-cols-3 gap-3 border-t border-line pt-4.5">
                       {study.metrics.map((metric, metricIndex) => (
                         <div key={metric.label}>
-                          <dt className="font-mono text-[0.6875rem] tracking-[0.06em] text-muted uppercase">
+                          <dt className="font-mono text-xs tracking-[0.06em] text-muted uppercase">
                             {metric.label}
                           </dt>
                           <dd
@@ -90,7 +90,7 @@ export function CaseStudiesIndex({ stories, studies }: CaseStudiesIndexProps) {
                     </dl>
                   </div>
 
-                  <p className="mt-auto pt-3.5 text-[0.9375rem] font-semibold text-brand lg:mt-0 lg:pt-5.5">
+                  <p className="mt-auto pt-3.5 text-note font-semibold text-brand lg:mt-0 lg:pt-5.5">
                     <span className="flex items-center gap-2.5 border-t border-line pt-3.5 lg:border-0 lg:pt-0">
                       {linkLabel}
                       <span

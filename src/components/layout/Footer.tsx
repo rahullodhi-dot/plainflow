@@ -2,13 +2,14 @@ import Link from "next/link";
 import { Mail, MapPin } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { CookieSettingsButton } from "@/components/layout/CookieSettingsButton";
 import { Logo } from "@/components/layout/Logo";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { footerContent } from "@/data/navigation";
 import type { FooterColumn } from "@/types";
 
 const columnTitleClasses =
-  "mb-1.5 font-mono text-xs font-medium tracking-[0.08em] text-muted uppercase lg:mb-4.5";
+  "mb-1.5 font-display text-lg font-semibold text-ink lg:mb-4";
 
 /** Round white tile that holds a small red icon in the "Get in touch" column. */
 function IconTile({ children }: { children: ReactNode }) {
@@ -29,7 +30,7 @@ function LinkColumn({ column }: { column: FooterColumn }) {
           <li key={link.label}>
             <Link
               href={link.href}
-              className="block py-1.75 text-base text-ink transition-colors hover:text-brand lg:mt-3 lg:py-0"
+              className="block py-1.75 text-base text-body transition-colors hover:text-brand lg:mt-3 lg:py-0"
             >
               {link.label}
             </Link>
@@ -54,7 +55,7 @@ export function Footer() {
           <div>
             <Logo className="w-33 lg:w-37.5" />
             <p className="mt-4 max-w-75 text-base leading-normal font-semibold text-ink lg:mt-5.5">{tagline}</p>
-            <p className="mt-3 max-w-80 text-sm leading-[1.6] text-muted">{description}</p>
+            <p className="mt-3 max-w-80 text-base leading-[1.6] text-body">{description}</p>
           </div>
 
           <LinkColumn column={services} />
@@ -65,15 +66,16 @@ export function Footer() {
             <div className="mt-3 flex flex-col gap-3.5 lg:mt-0">
               <a
                 href={`mailto:${contact.email}`}
-                className="flex items-center gap-3 text-base text-ink transition-colors hover:text-brand"
+                title={contact.email}
+                className="flex items-center gap-3 text-base text-body transition-colors hover:text-brand"
               >
                 <IconTile>
                   <Mail aria-hidden="true" className="size-4" />
                 </IconTile>
-                {contact.email}
+                {contact.emailLabel}
               </a>
 
-              <address className="flex items-center gap-3 text-sm leading-normal text-muted not-italic">
+              <address className="flex items-center gap-3 text-base leading-normal text-body not-italic">
                 <IconTile>
                   <MapPin aria-hidden="true" className="size-4" />
                 </IconTile>
@@ -95,7 +97,7 @@ export function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Plainflow on ${profile.label} (opens in a new tab)`}
-                      className="inline-flex min-h-9 items-center gap-2.5 text-sm font-medium text-ink transition-colors hover:text-brand"
+                      className="inline-flex min-h-9 items-center gap-2.5 text-base text-body transition-colors hover:text-brand"
                     >
                       <IconTile>
                         <SocialIcon icon={profile.icon} className="size-4" />
@@ -112,6 +114,7 @@ export function Footer() {
         {/* Bottom bar with copyright and compliance */}
         <div className="mt-9 flex flex-wrap items-center justify-between gap-2 border-t border-sky-soft pt-5 text-sm text-muted lg:mt-12 lg:pt-6">
           <span>{copyright}</span>
+          <CookieSettingsButton />
           <span>
             <span className="font-mono font-medium">{compliance.code}</span> {compliance.text}
           </span>

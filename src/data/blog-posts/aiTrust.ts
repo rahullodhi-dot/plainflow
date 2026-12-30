@@ -35,7 +35,7 @@ export const aiTrustDetail: BlogArticleDetail = {
       tocLabel: "Can AI make up numbers",
       blocks: [
         "Yes. Large language models can produce confident output that is wrong. In 2025, Deloitte Australia agreed to partially refund the Australian government for a roughly A$440,000 report that contained fabricated citations, references to research that didn’t exist, and a made-up quote from a federal court judgment. The firm later disclosed that a generative AI model had been used in preparing it.",
-        "The current process isn’t error-free either. In Vena’s October 2026 survey of more than 600 US finance and accounting professionals (Vena sells finance software), 78% said their team had to restate or correct numbers in the past year after the close was marked complete. The bar for AI isn’t perfection. It’s being easier to check than the process it replaces.",
+        "The current process isn’t error-free either. In Vena’s October 2026 survey of more than 600 U.S. finance and accounting professionals (Vena sells finance software), 78% said their team had to restate or correct numbers in the past year after the close was marked complete. The bar for AI isn’t perfection. It’s being easier to check than the process it replaces.",
       ],
     },
     {

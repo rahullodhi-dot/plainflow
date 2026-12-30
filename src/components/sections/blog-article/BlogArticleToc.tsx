@@ -67,8 +67,8 @@ export function BlogArticleToc({ items }: BlogArticleTocProps) {
                 }`}
               >
                 <span
-                  className={`flex-none font-mono text-[0.8125rem] transition-colors ${
-                    isActive ? "text-brand" : "text-[#8A8A93] group-hover:text-ink"
+                  className={`flex-none font-mono text-label transition-colors ${
+                    isActive ? "text-brand" : "text-muted group-hover:text-ink"
                   }`}
                 >
                   {item.num}

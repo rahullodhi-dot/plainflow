@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { pickFaq } from "@/data/faq";
 import type { SolutionsPageContent } from "@/types";
 
 /**
@@ -10,7 +11,7 @@ import type { SolutionsPageContent } from "@/types";
  */
 export const solutionsContent: SolutionsPageContent = {
   metadata: {
-    title: "Product & Solutions | Plainflow",
+    title: "Product & Solutions",
     description:
       "Plainflow handles the exceptions, workarounds and judgment calls behind every close. Connect your ERPs, spreadsheets and entities into one trusted flow.",
   },
@@ -25,9 +26,9 @@ export const solutionsContent: SolutionsPageContent = {
       "That’s the other messy 20%. And it’s probably the most valuable knowledge in your finance operation.",
       "Plainflow makes financial operations not only automated but understood, documented and repeatable so you can scale.",
     ],
-    prompt: "Pick the problem you’re solving.",
-    quickSolveHeading: "I need to solve…",
+    quickSolveHeading: "Pick the problem you’re solving",
   },
+  messyPartLabel: "The messy part",
   relatedLabel: "Related:",
   useCases: [
     {
@@ -44,7 +45,7 @@ export const solutionsContent: SolutionsPageContent = {
         "Close and report from one view",
       ],
       outcome: {
-        linkText: "Read the medical technology story",
+        linkText: "See how a medical technology group did it",
         linkHref: "/case-studies/medtech-multi-entity-consolidation",
       },
       related: ["uc-interco", "uc-board"],
@@ -88,7 +89,7 @@ export const solutionsContent: SolutionsPageContent = {
         "Board packet built from the same view",
       ],
       outcome: {
-        linkText: "Read the media services story",
+        linkText: "See how a media services company did it",
         linkHref: "/case-studies/media-services-client-profitability",
       },
       related: ["uc-close", "uc-audit"],
@@ -111,7 +112,7 @@ export const solutionsContent: SolutionsPageContent = {
         "Nothing published that can’t be traced",
       ],
       outcome: {
-        linkText: "Read the real estate story",
+        linkText: "See how a real estate fund manager did it",
         linkHref: "/case-studies/real-estate-fund-reporting",
       },
       related: ["uc-board", "uc-data"],
@@ -134,7 +135,7 @@ export const solutionsContent: SolutionsPageContent = {
         "Feed the ledger clean data",
       ],
       outcome: {
-        linkText: "Read the manufacturing story",
+        linkText: "See how a chemicals manufacturer did it",
         linkHref: "/case-studies/manufacturing-inventory-valuation",
       },
       related: ["uc-close", "uc-risk"],
@@ -216,7 +217,7 @@ export const solutionsContent: SolutionsPageContent = {
     ],
   },
   pillars: {
-    eyebrow: "How it works",
+    eyebrow: "The process",
     title: {
       lead: "How Plainflow ",
       highlight: "works.",
@@ -266,50 +267,7 @@ export const solutionsContent: SolutionsPageContent = {
     subtitle:
       "If it can’t be traced, it isn’t published. That goes for our answers too.",
     moreLink: { label: "See all questions", href: "/faq" },
-    items: [
-      {
-        id: "what",
-        number: "01",
-        question: "What does Plainflow do?",
-        answer:
-          "Plainflow brings your ERPs, spreadsheets and entities into one trusted financial view, then automates the close and reporting around how your finance team actually works, including the exceptions.",
-      },
-      {
-        id: "erp",
-        number: "02",
-        question: "Do we have to replace our ERP or existing systems?",
-        answer:
-          "No. Plainflow connects to the ERPs, spreadsheets and legacy systems you already run and works alongside them. Nothing gets ripped out.",
-      },
-      {
-        id: "systems",
-        number: "03",
-        question: "Which systems can Plainflow connect to?",
-        answer:
-          "ERP systems, spreadsheets and legacy systems, across multiple entities. If you rely on a specific system, ask on your call and we’ll confirm how it connects.",
-      },
-      {
-        id: "agents",
-        number: "04",
-        question: "What does “AI agents” mean at Plainflow?",
-        answer:
-          "Once Plainflow understands how your finance processes really run, it turns that understanding into tailored automations and AI agents. They run in your environment, on your data, and every output is traced to its source.",
-      },
-      {
-        id: "data",
-        number: "05",
-        question: "Where does our data live?",
-        answer:
-          "In your own environment. Plainflow’s automations run on your data, inside your infrastructure, with full auditability and control. Your data. Your environment. Yours to keep.",
-      },
-      {
-        id: "time",
-        number: "06",
-        question: "How long until we see results?",
-        answer:
-          "Customers have moved their close from weeks to days. How fast you get there depends on how many entities and systems you run; we map that with you on the first call.",
-      },
-    ],
+    items: pickFaq(["erp", "systems", "agents"]),
   },
   cta: {
     eyebrow: "Your use case",
@@ -320,5 +278,6 @@ export const solutionsContent: SolutionsPageContent = {
       label: "Book a demo",
       href: siteConfig.bookDemoHref,
     },
+    secondaryCta: { label: "Explore the CFO guides", href: "/cfo-guides" },
   },
 };

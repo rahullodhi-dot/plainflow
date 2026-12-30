@@ -1,7 +1,5 @@
-import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
-import { siteConfig } from "@/config/site";
 import { howItWorksContent } from "@/data/home";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +10,7 @@ import { HowItWorksInteractive } from "./HowItWorksInteractive";
  *
  * Desktop follows HowItWorks.dc.html: steps on the left, an animated product panel on the
  * right. Phones and tablets follow HomeR.dc.html: tabs with a simple panel underneath.
- * The heading and button render on the server; only the step player is a client component.
+ * The heading renders on the server; only the step player is a client component.
  * All text and numbers come from howItWorksContent in src/data/home.ts.
  *
  * `bare` drops the dark background and fixes the height on desktop, for use inside the scroll zoom,
@@ -41,21 +39,11 @@ export function HowItWorks({ bare = false }: { bare?: boolean }) {
         </h2>
       </Reveal>
       <Reveal delay={200}>
-        <p className="mt-4 text-[0.9375rem] leading-[1.6] text-white/72 lg:mt-3.5 lg:text-sm lg:leading-[1.55]">
+        <p className="mt-4 text-note leading-[1.6] text-white/72 lg:mt-3.5 lg:text-sm lg:leading-[1.55]">
           {content.subtitle}
         </p>
       </Reveal>
     </>
-  );
-
-  const cta = (
-    <Reveal delay={400} className="mt-5 lg:mt-4">
-      {/* Phones and tablets only; desktop shows this line under the panel */}
-      <p className="text-sm leading-[1.55] text-white/72 lg:hidden">{content.assurance}</p>
-      <ButtonLink href={siteConfig.bookDemoHref} shape="pill" size="md" withArrow className="mt-6.5 h-12.5 lg:mt-3.5">
-        Book a demo
-      </ButtonLink>
-    </Reveal>
   );
 
   return (
@@ -70,7 +58,7 @@ export function HowItWorks({ bare = false }: { bare?: boolean }) {
       )}
     >
       <div className="mx-auto max-w-240 lg:max-w-none">
-        <HowItWorksInteractive content={content} intro={intro} cta={cta} />
+        <HowItWorksInteractive content={content} intro={intro} />
       </div>
     </section>
   );

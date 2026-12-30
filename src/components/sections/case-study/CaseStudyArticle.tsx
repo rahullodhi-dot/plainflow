@@ -76,7 +76,7 @@ function StorySection({
 
 /**
  * The story on a single case study page (/case-studies/[slug]), next to the side rail.
- * Order: impact, customer quote, challenge, approach with what the team uncovered,
+ * Order: customer quote, impact, challenge, approach with what the team uncovered,
  * then the before and after table.
  */
 export function CaseStudyArticle({ study, detail, labels }: CaseStudyArticleProps) {
@@ -84,13 +84,9 @@ export function CaseStudyArticle({ study, detail, labels }: CaseStudyArticleProp
 
   return (
     <article className="max-w-[47.5rem]">
-      <StorySection id={caseStudySectionIds.impact} eyebrow={impact.eyebrow} title={impact.title}>
-        <StoryText paragraphs={detail.impact} />
-      </StorySection>
-
       <figure
         id={caseStudySectionIds.quote}
-        className="mt-8 mb-14 scroll-mt-28 rounded-[1.375rem] bg-ink bg-[radial-gradient(40%_70%_at_100%_0%,rgba(139,0,13,0.45),rgba(139,0,13,0)_70%)] px-6 py-8 text-white sm:px-9 lg:mb-22 lg:rounded-[1.75rem] lg:px-11 lg:py-10"
+        className="mb-12 scroll-mt-28 rounded-[1.375rem] bg-ink bg-[radial-gradient(40%_70%_at_100%_0%,rgba(139,0,13,0.45),rgba(139,0,13,0)_70%)] px-6 py-8 text-white sm:px-9 lg:mb-16 lg:rounded-[1.75rem] lg:px-11 lg:py-10"
       >
         <blockquote className="font-display text-xl leading-[1.45] font-medium tracking-[-0.01em] sm:text-2xl sm:leading-[1.45]">
           “{study.quote.fullText}”
@@ -108,6 +104,10 @@ export function CaseStudyArticle({ study, detail, labels }: CaseStudyArticleProp
           </div>
         </figcaption>
       </figure>
+
+      <StorySection id={caseStudySectionIds.impact} eyebrow={impact.eyebrow} title={impact.title}>
+        <StoryText paragraphs={detail.impact} />
+      </StorySection>
 
       <StorySection id={caseStudySectionIds.challenge} eyebrow={challenge.eyebrow} title={challenge.title}>
         <StoryText paragraphs={detail.challengeParagraphs} />
@@ -175,7 +175,7 @@ export function CaseStudyArticle({ study, detail, labels }: CaseStudyArticleProp
                 </span>
                 {row.before}
               </span>
-              <span role="cell" className="font-semibold text-brand">
+              <span role="cell" className="font-semibold text-ink">
                 <span className="mb-0.5 block font-mono text-xs font-normal tracking-[0.08em] text-muted uppercase sm:hidden">
                   {outcome.afterLabel}
                 </span>

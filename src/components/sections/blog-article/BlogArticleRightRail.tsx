@@ -21,10 +21,10 @@ export function BlogArticleRightRail({ keyTakeaways, ctaTitle }: BlogArticleRigh
         <div className="mt-3.5 space-y-3.5">
           {keyTakeaways.map((takeaway, idx) => (
             <div key={takeaway} className="flex items-start gap-3">
-              <span className="flex-none font-mono text-[0.8125rem] text-brand">
+              <span className="flex-none font-mono text-label text-brand">
                 0{idx + 1}
               </span>
-              <p className="font-sans text-[0.84375rem] leading-[1.5] text-body">{takeaway}</p>
+              <p className="font-sans text-label leading-[1.5] text-body">{takeaway}</p>
             </div>
           ))}
         </div>

@@ -50,7 +50,7 @@ export function BlogArticleAuthor({ article }: { article: PublishedArticle }) {
         </div>
       </div>
 
-      <p className="mt-5 font-sans text-[0.8125rem] text-muted">
+      <p className="mt-5 font-sans text-label text-muted">
         Published {date} · Updated {updatedDate ?? date}
       </p>
     </>

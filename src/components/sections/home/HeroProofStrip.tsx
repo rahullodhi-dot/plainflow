@@ -32,10 +32,10 @@ export function HeroProofStrip({ content, className }: HeroProofStripProps) {
               key={claim.text}
               className={cn(
                 // Phones: a small white card with the icon on top
-                "flex flex-col items-start gap-2.5 rounded-2xl bg-white/85 p-3.5 text-[0.8125rem] leading-[1.3] font-semibold",
+                "flex flex-col items-start gap-2.5 rounded-2xl bg-white/85 p-3.5 text-label leading-[1.3] font-semibold",
                 "shadow-[0_0_0_1px_#E7E7EA,0_0.75rem_1.5rem_-1.25rem_rgba(10,10,11,0.35)]",
                 "sm:flex-row sm:items-center sm:justify-center sm:gap-3 sm:rounded-none sm:bg-transparent sm:px-2.5 sm:py-5 sm:text-sm sm:shadow-none",
-                "lg:justify-start lg:px-6 lg:py-0 lg:text-[0.9375rem]",
+                "lg:justify-start lg:px-6 lg:py-0 lg:text-note",
                 index > 0 ? claimDivider : "lg:pl-0",
               )}
             >

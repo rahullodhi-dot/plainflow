@@ -85,7 +85,8 @@ other items. Limits that exist because of the design:
 ### How it works section (`howItWorksContent` in `src/data/home.ts`)
 - `steps`: exactly 3 (Connect, Consolidate, Report). Each has a title, description and caption.
 - `connect.sources`: keep exactly 4 short labels. The animation draws one line per source.
-- `assurance`: one short line shown between the steps and the Book a demo button.
+- `assurance`: one short line shown under the steps. The section has no button: the header and the
+  closing call to action already have Book a demo.
 - `consolidate.entities`: keep 6. The table is sized for six rows. The consolidated total is
   the sum of the balances, so it updates by itself.
 - `consolidate.statuses`: exactly 4, in order; the last one is the finished state.
@@ -106,6 +107,15 @@ desktop. On short screens the bottom strip may drop below the fold, so the headl
 The `--hero-fit` CSS variable in `globals.css` scales the hero down on short screens, using
 pure CSS. Do not add new elements inside the desktop hero, and do not remove the
 `--hero-fit` classes in `Hero.tsx` or `HeroWaves.tsx`.
+
+### Frequently asked questions
+`src/data/faq.ts` is the master copy. Other pages pick questions by id with `pickFaq([...])`, so the
+same question always has the same answer. Limits set by the team: homepage 5, Product & Solutions 3,
+CFO Guides 3, About none. Case study pages have their own questions about that story.
+
+### Cookies and analytics
+Google Tag Manager loads only after the visitor accepts the cookie notice
+(`components/layout/CookieConsent.tsx`, copy in `src/data/cookies.ts`). Add any new tracking there too.
 
 ### Add a new icon
 1. Add the key to the `HeroIconKey` type in `src/types/index.ts`.
@@ -154,6 +164,8 @@ Edit `src/config/site.ts`.
 - Use the design tokens: `text-ink`, `text-body`, `text-muted`, `bg-brand`, `text-sky-deep`,
   `bg-surface`, `bg-panel`, `text-success`, `font-display`, `font-mono`, `ease-out-expo`.
   Do not paste raw hex colours when a token exists.
+- Small text uses `text-xs`, `text-label`, `text-sm`, `text-note` or `text-base`. These tokens have a
+  floor (12px labels, 16px body) so text stays readable on small laptops.
 - Sizes in rem, never px. On desktop the root font size scales with the screen width
   (the design is drawn at 1440px), so px values would break the scaling. Tailwind spacing
   numbers are px divided by 4: `w-59` is 236px, `top-7.5` is 30px. For odd values use rem,

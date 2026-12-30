@@ -101,7 +101,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
             >
               <div className="overflow-hidden">
                 <div className="pt-0 pb-5 lg:pt-1 lg:pr-8 lg:pb-6.5 lg:pl-[3.75rem]">
-                  <p className="max-w-[40rem] font-sans text-[0.9375rem] leading-relaxed text-body lg:text-base">
+                  <p className="max-w-[40rem] font-sans text-note leading-relaxed text-body lg:text-base">
                     <FounderNameText text={item.answer} />
                   </p>
                 </div>

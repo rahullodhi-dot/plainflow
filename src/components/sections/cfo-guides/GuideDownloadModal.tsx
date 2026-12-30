@@ -16,7 +16,7 @@ interface GuideDownloadModalProps {
 }
 
 const inputClass =
-  "mt-1.5 h-12 w-full rounded-xl border border-ink/15 bg-white px-4 text-[0.9375rem] text-ink placeholder:text-muted transition-colors focus:border-brand focus:outline-none";
+  "mt-1.5 h-12 w-full rounded-xl border border-ink/15 bg-white px-4 text-note text-ink placeholder:text-muted transition-colors focus:border-brand focus:outline-none";
 
 /**
  * Guide download modal on the CFO Guides page.
@@ -190,7 +190,7 @@ function GuideDownloadForm({ guide, content }: GuidePanelProps) {
       <h3 className="pr-10 font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]">
         {content.title.lead} <span className="text-brand">{content.title.highlight}</span>
       </h3>
-      <p className="mt-2 text-[0.9375rem] leading-relaxed text-body sm:text-base">
+      <p className="mt-2 text-note leading-relaxed text-body sm:text-base">
         {content.description}
       </p>
 
@@ -328,7 +328,7 @@ interface FormFieldProps {
 function FormField({ label, htmlFor, required, optionalLabel, children }: FormFieldProps) {
   return (
     <div>
-      <label htmlFor={htmlFor} className="block text-[0.9375rem] font-semibold text-ink">
+      <label htmlFor={htmlFor} className="block text-note font-semibold text-ink">
         {label}
         {required && <span className="text-brand"> *</span>}
         {optionalLabel && <span className="font-normal text-muted"> {optionalLabel}</span>}

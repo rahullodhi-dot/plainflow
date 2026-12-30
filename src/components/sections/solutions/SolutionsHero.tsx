@@ -48,7 +48,6 @@ export function SolutionsHero({ hero, useCases }: SolutionsHeroProps) {
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
-      <p className="mt-5 text-base font-semibold text-ink">{hero.prompt}</p>
     </PageHero>
   );
 }

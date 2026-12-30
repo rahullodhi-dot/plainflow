@@ -1,11 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
+import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import type { CaseStudiesPageContent } from "@/types";
-import { newTabProps } from "@/lib/utils";
 
 interface CaseStudiesCtaProps {
   cta: CaseStudiesPageContent["cta"];
@@ -20,7 +18,7 @@ interface CaseStudiesCtaProps {
  * and CaseStudy.dc.html / CaseStudyR.dc.html (variant="detail").
  */
 export function CaseStudiesCta({ cta, variant = "index" }: CaseStudiesCtaProps) {
-  const { eyebrow, title, subtitle, primaryCta } = cta;
+  const { eyebrow, title, subtitle, primaryCta, secondaryCta } = cta;
   const isDetail = variant === "detail";
 
   if (isDetail) {
@@ -59,19 +57,22 @@ export function CaseStudiesCta({ cta, variant = "index" }: CaseStudiesCtaProps) 
                   {title}
                 </h2>
 
-                <p className="mx-auto mt-3.5 max-w-[37.5rem] font-sans text-[0.9375rem] leading-[1.6] text-white/85 lg:mt-5 lg:text-lg">
+                <p className="mx-auto mt-3.5 max-w-[37.5rem] font-sans text-note leading-[1.6] text-white/85 lg:mt-5 lg:text-lg">
                   {subtitle}
                 </p>
 
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center lg:mt-9 lg:gap-3.5">
-                  <Link
-                    href={primaryCta.href}
-                    {...newTabProps(primaryCta.href)}
-                    className="inline-flex h-[2.875rem] items-center justify-center gap-2.5 rounded-full bg-brand px-5 font-sans text-sm font-semibold text-white shadow-[0_14px_28px_-14px_rgba(139,0,13,0.8)] transition-all hover:-translate-y-0.5 hover:bg-brand-hover lg:h-[3.25rem] lg:px-[1.625rem] lg:text-[0.9375rem] lg:shadow-[0_18px_36px_-14px_rgba(179,18,30,0.75),inset_0_1px_0_rgba(255,255,255,0.3)]"
+                  <ButtonLink href={primaryCta.href} shape="pill" withArrow>
+                    {primaryCta.label}
+                  </ButtonLink>
+                  <ButtonLink
+                    href={secondaryCta.href}
+                    variant="secondary"
+                    shape="pill"
+                    className="text-white shadow-[inset_0_0_0_0.09375rem_rgba(255,255,255,0.4)] hover:text-ink hover:shadow-none"
                   >
-                    <span>{primaryCta.label}</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
+                    {secondaryCta.label}
+                  </ButtonLink>
                 </div>
               </div>
             </div>
@@ -125,14 +126,17 @@ export function CaseStudiesCta({ cta, variant = "index" }: CaseStudiesCtaProps) 
               </p>
 
               <div className="mt-7 lg:mt-9 flex flex-col gap-3 sm:flex-row sm:justify-center lg:gap-3.5">
-                <Link
-                  href={primaryCta.href}
-                  {...newTabProps(primaryCta.href)}
-                  className="inline-flex h-[3.25rem] items-center justify-center gap-2.5 rounded-[0.875rem] lg:rounded-full bg-brand px-6 lg:px-[1.625rem] font-sans text-base lg:text-[0.9375rem] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(179,18,30,0.75)] lg:shadow-[0_18px_36px_-14px_rgba(179,18,30,0.75),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
+                <ButtonLink href={primaryCta.href} shape="pill" withArrow>
+                  {primaryCta.label}
+                </ButtonLink>
+                <ButtonLink
+                  href={secondaryCta.href}
+                  variant="secondary"
+                  shape="pill"
+                  className="text-white shadow-[inset_0_0_0_0.09375rem_rgba(255,255,255,0.4)] hover:text-ink hover:shadow-none"
                 >
-                  <span>{primaryCta.label}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                  {secondaryCta.label}
+                </ButtonLink>
               </div>
             </div>
           </div>

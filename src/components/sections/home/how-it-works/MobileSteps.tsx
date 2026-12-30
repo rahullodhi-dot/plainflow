@@ -42,7 +42,7 @@ export function MobileSteps({ content, active, onSelect }: MobileStepsProps) {
             >
               <span
                 className={cn(
-                  "relative flex size-10 items-center justify-center rounded-full font-mono text-[0.8125rem] font-medium transition-[background-color,box-shadow,color] duration-500",
+                  "relative flex size-10 items-center justify-center rounded-full font-mono text-label font-medium transition-[background-color,box-shadow,color] duration-500",
                   isActive && "bg-brand text-white shadow-[0_0_0_0.3125rem_rgba(139,0,13,0.25),0_0.75rem_1.75rem_-0.5rem_rgba(221,43,76,0.7)]",
                   isDone && "bg-white text-brand",
                   !isActive && !isDone && "bg-[#15151B] text-white/55 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)]",
@@ -50,7 +50,7 @@ export function MobileSteps({ content, active, onSelect }: MobileStepsProps) {
               >
                 {isDone ? <Check aria-hidden="true" strokeWidth={3} className="size-4" /> : step.number}
               </span>
-              <span className={cn("mt-2.5 block text-xs font-semibold transition-colors min-[360px]:text-[0.8125rem] min-[390px]:text-sm", isActive ? "text-white" : "text-white/55")}>
+              <span className={cn("mt-2.5 block text-xs font-semibold transition-colors min-[360px]:text-label min-[390px]:text-sm", isActive ? "text-white" : "text-white/55")}>
                 {step.title}
               </span>
               <span className="mt-2 block h-0.5 w-12 overflow-hidden rounded-full bg-white/12">
@@ -69,7 +69,7 @@ export function MobileSteps({ content, active, onSelect }: MobileStepsProps) {
         <span aria-hidden="true" className="pointer-events-none absolute -top-4 right-3 font-mono text-[5.5rem] leading-none font-medium text-white/6">
           {activeStep.number}
         </span>
-        <p className="relative text-[0.9375rem] leading-[1.65] text-white/82">{activeStep.description}</p>
+        <p className="relative text-note leading-[1.65] text-white/82">{activeStep.description}</p>
         <p className="relative mt-4 inline-flex items-center gap-2 rounded-full bg-brand/25 px-3 py-1.5 text-xs font-medium text-white shadow-[inset_0_0_0_1px_rgba(221,43,76,0.45)]">
           <span aria-hidden="true" className="size-1.5 flex-none rounded-full bg-brand-bright" />
           {activeStep.caption}
@@ -91,7 +91,7 @@ export function MobileSteps({ content, active, onSelect }: MobileStepsProps) {
             <span className="min-w-0 flex-1 truncate font-mono text-xs text-white/60">
               {activeStep.number} · {activeStep.title}
             </span>
-            <span className="rounded-full bg-white/10 px-2.5 py-1 text-[0.6875rem] font-medium text-white/75">{content.panelBadge}</span>
+            <span className="rounded-full bg-white/10 px-2.5 py-1 text-xs font-medium text-white/75">{content.panelBadge}</span>
           </div>
 
           <div key={`panel-${active}`} className="mx-1.5 mb-1.5 animate-fade-in rounded-[0.9375rem] bg-white p-4 text-ink">
@@ -121,14 +121,14 @@ function ConnectPanel({ content }: { content: HowItWorksContent["connect"] }) {
         {content.sources.map((source) => (
           <li key={source} className={rowClasses}>
             {source}
-            <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-success">
+            <span className="inline-flex items-center gap-1.5 text-label font-semibold text-success">
               <SuccessTick />
               {content.connectedLabel}
             </span>
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-[0.8125rem] font-semibold text-success">
+      <p className="mt-3 text-label font-semibold text-success">
         {fillTemplate(content.progress, { done: total, total })}
       </p>
     </div>
@@ -156,7 +156,7 @@ function ConsolidatePanel({ content }: { content: HowItWorksContent["consolidate
         ))}
       </ul>
       <div className="mt-2.5 flex items-center justify-between rounded-xl bg-panel p-3">
-        <span className="text-[0.8125rem] font-semibold">{content.total.label}</span>
+        <span className="text-label font-semibold">{content.total.label}</span>
         <b className="font-mono text-lg font-medium tracking-[-0.03em]">${total.toFixed(1)}M</b>
       </div>
     </div>
@@ -175,7 +175,7 @@ function ReportPanel({ content }: { content: HowItWorksContent["report"] }) {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <b className="text-[0.9375rem] font-semibold">{content.title}</b>
+        <b className="text-note font-semibold">{content.title}</b>
         <span className="text-xs text-muted">{content.period}</span>
       </div>
 

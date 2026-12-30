@@ -34,7 +34,7 @@ export function StepAccordion({ steps, active, onSelect }: StepAccordionProps) {
             >
               <span
                 className={cn(
-                  "flex-none text-[0.8125rem] font-semibold tracking-[0.08em] transition-colors duration-600 ease-out-expo",
+                  "flex-none text-label font-semibold tracking-[0.08em] transition-colors duration-600 ease-out-expo",
                   isActive ? "text-brand" : "text-white/45",
                 )}
               >

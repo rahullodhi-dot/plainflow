@@ -11,7 +11,7 @@ export const openVsClosedAiDetail: BlogArticleDetail = {
       { label: "Planned", value: "1.9x", percent: 40.4 },
       { label: "Actual", value: "4.7x", percent: 100, highlight: true },
     ],
-    source: "Average enterprise AI spend growth, 2026 · Menlo Ventures, 3 Nov 2026",
+    source: "Average enterprise AI spend growth, 2026 · Menlo Ventures, Nov 3, 2026",
   },
   shortAnswer: {
     question: "Should finance teams use open or closed AI models?",
@@ -161,7 +161,7 @@ export const openVsClosedAiDetail: BlogArticleDetail = {
     {
       question: "Why did enterprise AI spending run over budget in 2026?",
       answer:
-        "Menlo Ventures’ survey of roughly 400 enterprise AI buyers, published on 3 November 2026, found the average company planned to grow AI spend about 1.9x and actually grew it 4.7x. Most of the overshoot came from agents running on metered APIs without anyone approving each call.",
+        "Menlo Ventures’ survey of roughly 400 enterprise AI buyers, published on November 3, 2026, found the average company planned to grow AI spend about 1.9x and actually grew it 4.7x. Most of the overshoot came from agents running on metered APIs without anyone approving each call.",
     },
     {
       question: "Is it cheaper to run AI models privately?",
@@ -177,11 +177,11 @@ export const openVsClosedAiDetail: BlogArticleDetail = {
   sources: [
     {
       source: "Menlo Ventures, Annual survey of ~400 enterprise AI buyers",
-      date: "3 Nov 2026",
+      date: "Nov 3, 2026",
     },
     {
       source: "Moonshot AI, Kimi K3.1 Pro open-weight release",
-      date: "4 Nov 2026",
+      date: "Nov 4, 2026",
     },
     {
       source: "Artificial Analysis, Change to model testing methodology",
@@ -196,7 +196,7 @@ export const openVsClosedAiDetail: BlogArticleDetail = {
       date: "Sep 2026",
     },
   ],
-  sourcesCheckedDate: "14 Nov 2026",
+  sourcesCheckedDate: "Nov 14, 2026",
   tags: [
     "AI strategy",
     "Open vs. closed models",

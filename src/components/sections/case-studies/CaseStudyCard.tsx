@@ -2,13 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import type { CaseStudyItem } from "@/types";
 
 interface CaseStudyCardProps {
   study: CaseStudyItem;
   index: number;
-  storyLabel: string;
   readStoryLabel: string;
 }
 
@@ -16,7 +16,6 @@ interface CaseStudyCardProps {
 export function CaseStudyCard({
   study,
   index,
-  storyLabel,
   readStoryLabel,
 }: CaseStudyCardProps) {
   const isImageRight = index % 2 !== 0;
@@ -66,17 +65,11 @@ export function CaseStudyCard({
             </div>
 
             <div className={isImageRight ? "lg:order-1" : "lg:order-2"}>
-              <p className="flex items-center gap-3.5 font-mono text-xs font-medium tracking-[0.08em] text-sky-deep uppercase">
-                <span aria-hidden="true" className="h-[1.5px] w-7 bg-sky" />
-                {storyLabel} {study.number}
-              </p>
+              <Eyebrow dashes="start">{study.sector}</Eyebrow>
               <h2 className="heading-section mt-3.5 text-brand">
-                {study.sector}
-              </h2>
-              <p className="mt-3.5 font-display text-[1.375rem] font-semibold leading-[1.3] tracking-[-0.015em] text-ink sm:text-[1.5rem]">
                 {study.shortTitle}
-              </p>
-              <blockquote className="mt-6 border-l-2 border-brand pl-5 lg:mt-7 lg:pl-6">
+              </h2>
+              <blockquote className="mt-5 lg:mt-6">
                 <p className="font-display text-[1.125rem] font-medium leading-[1.5] tracking-[-0.005em] text-body">
                   “{study.quote.text}”
                 </p>

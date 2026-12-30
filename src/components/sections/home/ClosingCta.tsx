@@ -10,12 +10,12 @@ import { closingCtaContent } from "@/data/home";
  *
  * Sits directly above the footer.
  * Dark background with soft brand red light, a headline with one word in a red box,
- * a short description and one call to action.
+ * a short description, Book a demo and a quieter link to the CFO guides.
  *
  * All text and links come from src/data/home.ts (closingCtaContent).
  */
 export function ClosingCta() {
-  const { eyebrow, title, description, primaryCta } = closingCtaContent;
+  const { eyebrow, title, description, primaryCta, secondaryCta } = closingCtaContent;
 
   return (
     <section
@@ -119,6 +119,14 @@ export function ClosingCta() {
               className="min-h-14 px-7.5 text-base shadow-[0_1.125rem_2.25rem_-0.75rem_rgba(179,18,30,0.7)]"
             >
               {primaryCta.label}
+            </ButtonLink>
+            <ButtonLink
+              href={secondaryCta.href}
+              variant="secondary"
+              shape="pill"
+              className="min-h-14 px-7.5 text-white shadow-[inset_0_0_0_0.09375rem_rgba(255,255,255,0.4)] hover:text-ink hover:shadow-none"
+            >
+              {secondaryCta.label}
             </ButtonLink>
           </div>
         </Reveal>

@@ -8,19 +8,11 @@ export interface NavLink {
   href: string;
   /** Short line under the label in a desktop dropdown, e.g. "Watch walkthroughs and explainers". */
   description?: string;
-  /** Icon shown beside the label in a desktop dropdown. */
-  icon?: NavIconKey;
   /** Small label above the link in the Blog menu, e.g. "Month-end close". */
   category?: string;
   /** Background photo used on the featured card in the desktop Blog mega-menu. */
   image?: string;
 }
-
-/** Icons available to dropdown links. Mapped to Lucide icons in components/layout/navIcons.ts. */
-export type NavIconKey =
-  | "book-open"
-  | "video"
-  | "help-circle";
 
 /**
  * A top-level navigation item. When `children` is present the item
@@ -29,12 +21,10 @@ export type NavIconKey =
 export interface NavItem extends NavLink {
   children?: NavLink[];
   /**
-   * "list" (default): a small panel under the item.
-   * "featured": a wide panel across the header. The first child is shown as a large
-   * featured card and the rest as a two column grid. Used by Case studies and Blog.
+   * Every dropdown is a wide panel across the header, so all menus look the same. The
+   * first child is shown as a large featured card and the rest as a two column grid.
    */
-  menuStyle?: "list" | "featured";
-  /** Headings for the "featured" panel. */
+  /** Headings for the panel. */
   menuLabels?: {
     featured: string;
     featuredCta: string;
@@ -58,6 +48,8 @@ export interface FooterContent {
   company: FooterColumn;
   contact: {
     title: string;
+    /** Visible text of the email link, e.g. "Contact us". */
+    emailLabel: string;
     email: string;
     /** Postal address, one entry per line. */
     address: string[];
@@ -489,6 +481,11 @@ export interface ClosingCtaContent {
     label: string;
     href: string;
   };
+  /** Quieter link for visitors who are not ready for a demo. */
+  secondaryCta: {
+    label: string;
+    href: string;
+  };
 }
 
 /** A single use case on the Solutions page. */
@@ -543,10 +540,10 @@ export interface SolutionsPageContent {
     };
     /** One entry per paragraph under the headline. */
     description: string[];
-    /** Bold line that points to the list of use cases. */
-    prompt: string;
     quickSolveHeading: string;
   };
+  /** Small label above the problem each use case solves. */
+  messyPartLabel: string;
   /** Label in front of the related use case links under each use case. */
   relatedLabel: string;
   useCases: UseCaseItem[];
@@ -1060,13 +1057,6 @@ export interface CustomerVideoItem {
   videoSrc?: string;
 }
 
-/** A customer quote item in the testimonials section. */
-export interface CustomerQuoteItem {
-  quote: string;
-  role: string;
-  tag: string;
-}
-
 /** Content for the Case Studies directory page. */
 export interface CaseStudiesPageContent {
   metadata: {
@@ -1160,7 +1150,6 @@ export interface CaseStudiesPageContent {
     eyebrow: string;
     title: string;
     linkLabel: string;
-    numberLabel: string;
   };
   studies: CaseStudyItem[];
   voices: {
@@ -1169,11 +1158,6 @@ export interface CaseStudiesPageContent {
     subtitle: string;
     featured: CustomerVideoItem;
     videos: CustomerVideoItem[];
-  };
-  testimonials: {
-    eyebrow: string;
-    title: string;
-    quotes: CustomerQuoteItem[];
   };
   faq: {
     eyebrow: string;
@@ -1190,5 +1174,19 @@ export interface CaseStudiesPageContent {
       label: string;
       href: string;
     };
+    secondaryCta: {
+      label: string;
+      href: string;
+    };
   };
+}
+
+/** Cookie notice shown until the visitor accepts or declines analytics cookies. */
+export interface CookieNoticeContent {
+  label: string;
+  text: string;
+  acceptLabel: string;
+  declineLabel: string;
+  /** Footer button that opens the notice again. */
+  settingsLabel: string;
 }

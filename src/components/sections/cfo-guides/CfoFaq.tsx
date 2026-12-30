@@ -13,7 +13,7 @@ interface CfoFaqProps {
  *
  * 2-column layout:
  * - Left column: sticky title, description and a link to every question.
- * - Right column: interactive accordion with 5 CFO guide questions.
+ * - Right column: interactive accordion with three questions about the guides.
  */
 export function CfoFaq({ faq }: CfoFaqProps) {
   const { eyebrow, title, subtitle, moreLink, items } = faq;

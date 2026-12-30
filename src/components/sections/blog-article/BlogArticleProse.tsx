@@ -112,7 +112,7 @@ export function BlogArticleProse({
       {/* Sources */}
       <div className="mt-14 rounded-[1.375rem] border border-[#D6E6F4] bg-mist p-6 sm:px-8 sm:py-7">
         <p className="font-sans text-sm font-bold text-ink">Sources</p>
-        <ol className="mt-2.5 list-inside list-decimal space-y-2 font-sans text-[0.9375rem] leading-[1.6] text-ink">
+        <ol className="mt-2.5 list-inside list-decimal space-y-2 font-sans text-note leading-[1.6] text-ink">
           {sources.map(({ source, date, href }) => (
             <li key={source}>
               {href ? (
@@ -154,7 +154,7 @@ export function BlogArticleProse({
         {tags.map((tag) => (
           <li
             key={tag}
-            className="rounded-full bg-[#F3F3F4] px-3.5 py-1.5 font-sans text-[0.8125rem] text-ink-soft"
+            className="rounded-full bg-[#F3F3F4] px-3.5 py-1.5 font-sans text-label text-ink-soft"
           >
             {tag}
           </li>

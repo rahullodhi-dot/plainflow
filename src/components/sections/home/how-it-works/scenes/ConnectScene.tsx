@@ -125,6 +125,7 @@ export function ConnectScene({ content }: ConnectSceneProps) {
             </span>
             <span className="text-[0.9375rem] font-semibold whitespace-nowrap text-ink">{source}</span>
             <span
+              role="img"
               aria-label={content.connectedLabel}
               className="ml-auto flex size-5 flex-none animate-fade-in items-center justify-center rounded-full bg-success text-white [animation-duration:350ms]"
               style={{ animationDelay: `${connectedAt(index)}s` }}

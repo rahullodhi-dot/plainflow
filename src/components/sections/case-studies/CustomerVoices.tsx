@@ -126,7 +126,7 @@ export function CustomerVoices({ voices }: CustomerVoicesProps) {
                       {v.tag}
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate font-sans text-[0.8125rem] text-[#6B6B74]">
+                      <p className="truncate font-sans text-label text-[#6B6B74]">
                         {v.role}
                       </p>
                     </div>

@@ -9,7 +9,6 @@ export const mainNavigation: NavItem[] = [
   {
     label: "Case studies",
     href: "/case-studies",
-    menuStyle: "featured",
     menuLabels: {
       featured: "Featured story",
       featuredCta: "Read the story",
@@ -61,31 +60,41 @@ export const mainNavigation: NavItem[] = [
   {
     label: "Resources",
     href: "/cfo-guides",
+    menuLabels: {
+      featured: "Featured guide",
+      featuredCta: "Get the free guide",
+      list: "Learn and explore",
+    },
     children: [
+      {
+        label: "Designing the new AI finance stack",
+        mobileLabel: "Guide: the new AI finance stack",
+        href: "/cfo-guides#ai-finance-stack",
+        image: "/images/cfo-guides/background-night-city.webp",
+      },
       {
         label: "CFO Guides",
         href: "/cfo-guides",
+        category: "Read",
         description: "Practical reading for finance leaders",
-        icon: "book-open",
       },
       {
         label: "Founder Talks",
         href: "/videos",
+        category: "Watch",
         description: "Explainers and quick takes from our founder",
-        icon: "video",
       },
       {
-        label: "FAQ",
+        label: "FAQs",
         href: "/faq",
+        category: "Ask",
         description: "Quick answers to common questions",
-        icon: "help-circle",
       },
     ],
   },
   {
     label: "Blog",
     href: "/blog",
-    menuStyle: "featured",
     menuLabels: {
       featured: "Featured",
       featuredCta: "Read the article",
@@ -129,7 +138,8 @@ export const footerContent: FooterContent = {
       { label: "Consolidation and intercompany", href: "/product-and-solutions#uc-interco" },
       { label: "Financial statements and disclosures", href: "/product-and-solutions#uc-audit" },
       { label: "Reconciliation and close", href: "/product-and-solutions#uc-close" },
-      { label: "Payables, payroll and treasury", href: "/product-and-solutions" },
+      // No section of its own on the product page, so it opens the story that covers this work
+      { label: "Payables, payroll and treasury", href: "/case-studies/media-services-client-profitability" },
       { label: "Management and investor reporting", href: "/product-and-solutions#uc-board" },
     ],
   },
@@ -139,13 +149,14 @@ export const footerContent: FooterContent = {
     links: [
       { label: "How it works", href: "/#how-it-works" },
       { label: "Case studies", href: "/case-studies" },
-      { label: "FAQ", href: "/faq" },
+      { label: "FAQs", href: "/faq" },
       { label: "About", href: "/about" },
       { label: "Contact", href: "/#contact" },
     ],
   },
   contact: {
     title: "Get in touch",
+    emailLabel: "Contact us",
     email: "info@plainflow.ai",
     address: ["7701 Highway 41N,", "Evansville, IN 47725"],
   },
@@ -157,6 +168,6 @@ export const footerContent: FooterContent = {
   social: [
     { label: "LinkedIn", href: "https://www.linkedin.com/company/plainflow-ai/", icon: "linkedin" },
     { label: "Instagram", href: "https://www.instagram.com/plainflow_ai/", icon: "instagram" },
-    { label: "YouTube", href: "https://www.youtube.com/@PlainflowAI", icon: "youtube" },
+    { label: "YouTube", href: "https://www.youtube.com/@Plainflow_AI", icon: "youtube" },
   ],
 };

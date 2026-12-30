@@ -31,7 +31,7 @@ export const blogAuthors: Record<string, BlogAuthor> = {
 
 export const blogContent: BlogPageContent = {
   metadata: {
-    title: "Blog — Insights for the Modern CFO | Plainflow",
+    title: "Blog — Insights for the Modern CFO",
     description:
       "Practical writing on the close, consolidation, reporting and AI in finance, from the team building Plainflow and the finance leaders we work with.",
   },
@@ -48,7 +48,7 @@ export const blogContent: BlogPageContent = {
     slug: "open-vs-closed-ai",
     badge: "Featured",
     category: "AI in finance",
-    date: "14 Nov 2026",
+    date: "Nov 14, 2026",
     isoDate: "2026-11-14",
     readTime: "7 min read",
     title: "The AI bill came in at 2.5x plan. Here’s the question CFOs should have asked first.",
@@ -68,7 +68,7 @@ export const blogContent: BlogPageContent = {
       description:
         "A first-100-days plan for new CFOs at mid-market companies: diagnose the month-end close first, with benchmarks and a six-question checklist.",
       category: "Close",
-      date: "15 Dec 2026",
+      date: "Dec 15, 2026",
       isoDate: "2026-12-15",
       readTime: "3 min read",
       image: "/images/blog/new-cfo-100-days.jpg",
@@ -81,7 +81,7 @@ export const blogContent: BlogPageContent = {
       description:
         "Why mid-market companies underinvest in finance, what a slow close really costs, and how to fix it without replacing your ERP.",
       category: "Close",
-      date: "15 Dec 2026",
+      date: "Dec 15, 2026",
       isoDate: "2026-12-15",
       readTime: "3 min read",
       image: "/images/blog/slow-month-end-close.jpg",
@@ -94,7 +94,7 @@ export const blogContent: BlogPageContent = {
       description:
         "Most finance AI pilots stall before production. Here’s why, what the 2026 data shows for mid-market companies, and four steps to get a pilot live.",
       category: "AI in finance",
-      date: "15 Dec 2026",
+      date: "Dec 15, 2026",
       isoDate: "2026-12-15",
       readTime: "3 min read",
       image: "/images/blog/ai-pilots-fail.jpg",
@@ -107,7 +107,7 @@ export const blogContent: BlogPageContent = {
       description:
         "AI can make up numbers, but only if you let it produce answers. How auditable AI works in finance, and five questions to ask any vendor.",
       category: "AI in finance",
-      date: "15 Dec 2026",
+      date: "Dec 15, 2026",
       isoDate: "2026-12-15",
       readTime: "3 min read",
       image: "/images/blog/trust-ai-numbers.jpg",
@@ -120,7 +120,7 @@ export const blogContent: BlogPageContent = {
       description:
         "Most of a long close is waiting. Here is where the days go, and the four changes that win most of them back.",
       category: "Close",
-      date: "04 Nov 2026",
+      date: "Nov 4, 2026",
       isoDate: "2026-11-04",
       readTime: "8 min read",
       image: "/images/blog/close-12-to-4.webp",
@@ -134,7 +134,7 @@ export const blogContent: BlogPageContent = {
       description:
         "Timing, FX, mapping, manual journals and missing counterparties, with a fix for each one.",
       category: "Consolidation",
-      date: "29 Oct 2026",
+      date: "Oct 29, 2026",
       isoDate: "2026-10-29",
       readTime: "7 min read",
       image: "/images/blog/intercompany-mismatches.webp",
@@ -148,7 +148,7 @@ export const blogContent: BlogPageContent = {
       description:
         "Most packs run to 40 pages. Directors read about six. Here is how to make those six count.",
       category: "Reporting",
-      date: "22 Oct 2026",
+      date: "Oct 22, 2026",
       isoDate: "2026-10-22",
       readTime: "6 min read",
       image: "/images/blog/board-monthly-pack.webp",
@@ -162,7 +162,7 @@ export const blogContent: BlogPageContent = {
       description:
         "Matching, variance commentary and anomaly checks, and the controls each one needs.",
       category: "AI in finance",
-      date: "15 Oct 2026",
+      date: "Oct 15, 2026",
       isoDate: "2026-10-15",
       readTime: "10 min read",
       image: "/images/blog/ai-in-finance.webp",
@@ -176,7 +176,7 @@ export const blogContent: BlogPageContent = {
       description:
         "Keep the systems each subsidiary already runs, and bring the numbers together on top.",
       category: "Consolidation",
-      date: "08 Oct 2026",
+      date: "Oct 8, 2026",
       isoDate: "2026-10-08",
       readTime: "9 min read",
       image: "/images/blog/consolidating-30-entities.webp",
@@ -190,7 +190,7 @@ export const blogContent: BlogPageContent = {
       description:
         "Owners, cut-off times and evidence in one place, so the checklist stops being a formality.",
       category: "Close",
-      date: "01 Oct 2026",
+      date: "Oct 1, 2026",
       isoDate: "2026-10-01",
       readTime: "5 min read",
       image: "/images/blog/close-checklists.webp",
@@ -204,7 +204,7 @@ export const blogContent: BlogPageContent = {
       description:
         "Bring a new subsidiary’s chart of accounts in with suggested mappings you review and approve.",
       category: "Product updates",
-      date: "24 Sep 2026",
+      date: "Sep 24, 2026",
       isoDate: "2026-09-24",
       readTime: "4 min read",
       image: "/images/blog/mapping-new-entities.webp",
@@ -218,7 +218,7 @@ export const blogContent: BlogPageContent = {
       description:
         "What to move first, what to leave alone, and how to keep the close running while you switch.",
       category: "Reporting",
-      date: "17 Sep 2026",
+      date: "Sep 17, 2026",
       isoDate: "2026-09-17",
       readTime: "8 min read",
       image: "/images/blog/spreadsheets-90-days.webp",
@@ -232,7 +232,7 @@ export const blogContent: BlogPageContent = {
       description:
         "Every number traced back to its source entry, with who changed what, and when.",
       category: "Close",
-      date: "10 Sep 2026",
+      date: "Sep 10, 2026",
       isoDate: "2026-09-10",
       readTime: "6 min read",
       image: "/images/blog/audit-trails.webp",
