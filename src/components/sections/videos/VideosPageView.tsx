@@ -52,6 +52,9 @@ export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
     String(shortVideos.length),
   );
 
+  // Three cards a row on desktop. When one would be left alone, the last row takes four smaller ones.
+  const lastRowSize = shortVideos.length > 3 && shortVideos.length % 3 === 1 ? 4 : 0;
+
   const filterOptions: { id: VideoFilter; label: string; count: number }[] = [
     { id: "all", label: content.library.allLabel, count: content.videos.length },
     { id: "long", label: content.library.longLabel, count: longVideos.length },
@@ -177,18 +180,22 @@ export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
                   <span>{shortSectionCount}</span>
                   <span aria-hidden="true" className="h-px flex-1 bg-sky-soft/60" />
                 </div>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-7">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-12 lg:gap-7">
                   {shortVideos.map((video, index) => (
-                    <VideoCard
+                    <div
                       key={video.id}
-                      item={video}
-                      index={index}
-                      watchLabel={content.library.watchCardLabel}
-                      playAction={content.hero.playAction}
-                      article={articleLinks[video.id]}
-                      readArticleLabel={content.player.readArticleLabel}
-                      onPlay={setActiveVideo}
-                    />
+                      className={index < shortVideos.length - lastRowSize ? "lg:col-span-4" : "lg:col-span-3"}
+                    >
+                      <VideoCard
+                        item={video}
+                        index={index}
+                        watchLabel={content.library.watchCardLabel}
+                        playAction={content.hero.playAction}
+                        article={articleLinks[video.id]}
+                        readArticleLabel={content.player.readArticleLabel}
+                        onPlay={setActiveVideo}
+                      />
+                    </div>
                   ))}
                 </div>
               </div>

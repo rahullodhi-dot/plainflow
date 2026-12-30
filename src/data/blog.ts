@@ -250,9 +250,9 @@ export const blogContent: BlogPageContent = {
   },
   guideBand: {
     eyebrow: "From CFO Guides",
-    title: "A free 13-page guide to the new AI finance stack.",
+    title: "Want the long version?",
     description:
-      "Open or closed, vendor-hosted or private: how to choose what each finance workload needs.",
+      "A free 13-page guide to the new AI finance stack.",
     coverImage: "/images/cfo-guides/ai-finance-stack.webp",
     primaryCta: {
       label: "Get the free guide",
