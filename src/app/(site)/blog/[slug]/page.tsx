@@ -107,6 +107,8 @@ export default async function BlogArticleDetailPage({ params }: BlogArticlePageP
                 video={relatedVideo}
                 videoCardLabel={blogContent.videoCardLabel}
                 playerLabels={videosPageContent.player}
+                relatedLabel={blogContent.relatedLabel}
+                relatedProduct={blogContent.relatedProduct}
               />
               <BlogArticleRightRail keyTakeaways={detail.keyTakeaways} ctaTitle={detail.ctaTitle} />
             </div>

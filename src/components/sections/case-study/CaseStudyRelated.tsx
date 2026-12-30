@@ -4,19 +4,24 @@ import { ArrowRight } from "lucide-react";
 
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
-import type { CaseStudyItem } from "@/types";
+import type { CaseStudiesPageContent, CaseStudyItem } from "@/types";
 
 interface CaseStudyRelatedProps {
   currentSlug: string;
   studies: CaseStudyItem[];
+  labels: CaseStudiesPageContent["related"];
 }
 
+const readingLinkClasses = "font-medium text-sky-deep underline-offset-4 hover:underline";
+
 /**
- * Related Case Studies section at the bottom of /case-studies/[slug].
- * Shows the remaining 2 customer stories to keep the user reading.
+ * "Keep reading" at the end of a case study page: the next two stories in the list
+ * (wrapping back to the first), then links to a related article and the solutions page.
  */
-export function CaseStudyRelated({ currentSlug, studies }: CaseStudyRelatedProps) {
-  const otherStories = studies.filter((s) => s.slug !== currentSlug).slice(0, 2);
+export function CaseStudyRelated({ currentSlug, studies, labels }: CaseStudyRelatedProps) {
+  const currentIndex = studies.findIndex((study) => study.slug === currentSlug);
+  const nextStories = [1, 2].map((offset) => studies[(currentIndex + offset) % studies.length]);
+  const relatedArticle = studies[currentIndex]?.detail?.relatedArticle;
 
   return (
     <section id="cd-rel" className="scroll-mt-28 bg-white pt-10 pb-12 lg:pt-0 lg:pb-30">
@@ -24,25 +29,23 @@ export function CaseStudyRelated({ currentSlug, studies }: CaseStudyRelatedProps
         <Reveal>
           <div className="mb-[1.375rem] flex items-end justify-between lg:mb-9">
             <div>
-              <Eyebrow dashes="start" dashClassName="w-6 lg:w-7 bg-brand lg:bg-sky">
-                More customer stories
-              </Eyebrow>
-              <h2 className="mt-3.5 font-display text-[1.75rem] leading-[1.18] font-semibold tracking-[-0.02em] text-ink sm:text-[2.125rem] lg:text-4xl lg:leading-[1.15]">
-                Keep reading.
+              <Eyebrow dashes="start">{labels.eyebrow}</Eyebrow>
+              <h2 className="heading-section mt-3.5 text-ink">
+                {labels.title}
               </h2>
             </div>
             <Link
               href="/case-studies"
               className="hidden lg:inline-flex h-[3.25rem] items-center rounded-full px-[1.625rem] font-sans text-[0.9375rem] font-semibold text-ink shadow-[inset_0_0_0_0.09375rem_#DCDCE0] transition-transform duration-400 ease-out-expo hover:-translate-y-0.5 hover:bg-surface/60"
             >
-              All case studies
+              {labels.allLabel}
             </Link>
           </div>
         </Reveal>
 
         {/* 2-Column Grid */}
         <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:gap-6">
-          {otherStories.map((story, idx) => (
+          {nextStories.map((story, idx) => (
             <Reveal key={story.id} delay={idx * 100}>
               <Link
                 href={`/case-studies/${story.slug}`}
@@ -51,7 +54,7 @@ export function CaseStudyRelated({ currentSlug, studies }: CaseStudyRelatedProps
                 {/* Background Photo */}
                 <Image
                   src={story.image}
-                  alt={story.sector}
+                  alt=""
                   fill
                   sizes="(max-width: 640px) 100vw, 50vw"
                   className="object-cover transition-[scale] duration-1400 ease-out-expo lg:group-hover:scale-106"
@@ -65,18 +68,16 @@ export function CaseStudyRelated({ currentSlug, studies }: CaseStudyRelatedProps
 
                 {/* Industry Tag */}
                 <span className="absolute top-4 left-[1.125rem] font-mono text-xs uppercase tracking-[0.08em] text-white/85 lg:top-[1.625rem] lg:left-[1.875rem]">
-                  {story.industry}
+                  {story.shortSector}
                 </span>
 
                 {/* Bottom Content: Company, Heading, Arrow */}
                 <div className="absolute inset-x-[1.125rem] bottom-[1.125rem] flex items-end justify-between gap-3.5 text-white lg:inset-x-[1.875rem] lg:bottom-7 lg:gap-5">
                   <div>
-                    <p className="font-sans text-[0.8125rem] text-white/70 lg:font-mono lg:text-xs lg:uppercase lg:tracking-[0.08em] lg:text-white/75">
+                    <h3 className="heading-card">
                       {story.sector}
-                    </p>
-                    <h3 className="mt-1 font-display text-[1.375rem] leading-[1.2] font-semibold text-white lg:mt-2.5 lg:text-[2.375rem] lg:leading-[1.15] lg:tracking-[-0.02em]">
-                      {story.heading}
                     </h3>
+                    <p className="mt-2 text-base leading-[1.45] text-white/85 lg:text-lg">{story.shortTitle}</p>
                   </div>
 
                   <span
@@ -90,6 +91,19 @@ export function CaseStudyRelated({ currentSlug, studies }: CaseStudyRelatedProps
             </Reveal>
           ))}
         </div>
+
+        {relatedArticle && (
+          <p className="mt-7 text-base leading-[1.6] text-muted">
+            {labels.readingLabel}{" "}
+            <Link href={relatedArticle.href} className={readingLinkClasses}>
+              {relatedArticle.label}
+            </Link>
+            {" · "}
+            <Link href={labels.solutionsLink.href} className={readingLinkClasses}>
+              {labels.solutionsLink.label}
+            </Link>
+          </p>
+        )}
       </div>
     </section>
   );

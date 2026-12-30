@@ -19,6 +19,10 @@ export const newCfoDetail: BlogArticleDetail = {
       "In the first 100 days, a new CFO should diagnose the month-end close before committing to forecasts or strategy: how many days it takes, where the time goes, and who holds the knowledge. A forecast is only as reliable as the close underneath it. Deloitte’s research suggests about 180 days for a full CFO transition.",
   },
   relatedVideoId: "S1",
+  relatedCaseStudy: {
+    label: "Medical technology case study: 35 companies, one consolidation",
+    href: "/case-studies/medtech-multi-entity-consolidation",
+  },
   keyTakeaways: [
     "Diagnose the close before you commit to a forecast.",
     "The median close is about six calendar days.",

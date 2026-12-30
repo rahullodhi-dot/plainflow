@@ -10,15 +10,15 @@ export function AboutPrinciples({ principles }: AboutPrinciplesProps) {
   const { eyebrow, title, subtitle, items } = principles;
 
   return (
-    <section className="bg-[#F7F7F8] py-20 sm:py-24 lg:py-28 border-t border-sky-soft/40">
+    <section className="bg-mist py-20 sm:py-24 lg:py-28 border-t border-sky-soft/40">
       <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-20">
         <Reveal>
           <div className="max-w-2xl">
-            <Eyebrow dashes="start" dashClassName="bg-sky" className="text-sky-dark">
+            <Eyebrow dashes="start" dashClassName="bg-sky">
               {eyebrow}
             </Eyebrow>
 
-            <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.015em] text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+            <h2 className="heading-section mt-4 text-ink">
               {title}
             </h2>
 
@@ -37,7 +37,7 @@ export function AboutPrinciples({ principles }: AboutPrinciplesProps) {
                   {item.number}
                 </span>
 
-                <h3 className="mt-4 font-display text-xl font-semibold text-ink sm:text-2xl">
+                <h3 className="mt-4 heading-card text-ink">
                   {item.title}
                 </h3>
 

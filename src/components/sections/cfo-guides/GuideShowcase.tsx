@@ -42,7 +42,7 @@ export function GuideShowcase({ guide, labels, tone, onDownload }: GuideShowcase
         <PanelBackground image={guide.backgroundImage} isDark={isDark} />
 
         <div className={cn("lg:row-start-1", !isDark && "lg:col-start-2")}>
-          <h2 className="max-w-[36rem] font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-4xl lg:text-[2.5rem]">
+          <h2 className="heading-section max-w-[36rem] text-balance">
             {guide.title}
           </h2>
           <p className={cn("mt-5 max-w-[34rem] leading-relaxed sm:text-lg", isDark ? "text-white/75" : "text-body")}>
@@ -142,7 +142,7 @@ function ContentsButton({ previewPage, pageTemplate, isActive, isDark, onSelect 
       )}
     >
       <span>
-        <span className="block font-semibold">{previewPage.title}</span>
+        <span className="block text-lg font-semibold">{previewPage.title}</span>
         <span className={cn("mt-1 hidden text-sm leading-relaxed sm:block", isDark ? "text-white/70" : "text-body")}>
           {previewPage.description}
         </span>
@@ -164,7 +164,7 @@ interface PagePreviewProps {
 /** The selected page on top of a small stack of paper. All pages are mounted so they cross-fade. */
 function PagePreview({ pages, activeIndex, labels, className }: PagePreviewProps) {
   return (
-    <div className={cn("relative mx-auto aspect-[210/297] w-[calc(100%-1.5rem)] max-w-[25rem]", className)}>
+    <div className={cn("relative mx-auto aspect-[210/297] w-[calc(100%-1.5rem)] max-w-[25rem] -rotate-2", className)}>
       <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-2 rotate-[2.5deg] rounded-sm bg-line-strong" />
       <div aria-hidden="true" className="absolute inset-0 translate-x-1.5 translate-y-1 rotate-[1.2deg] rounded-sm bg-surface-strong" />
 

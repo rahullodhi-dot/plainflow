@@ -99,9 +99,9 @@ export function ConsolidateScene({ content }: ConsolidateSceneProps) {
 
       {/* Consolidated total */}
       <div className="absolute top-[24.625rem] left-9 flex h-[4.375rem] w-[41.75rem] items-center justify-between rounded-2xl border border-[#E7E7EA] bg-white pr-5 pl-6.5">
-        {/* Red border and accent bar fade in on top of the grey border */}
-        <span aria-hidden="true" className="absolute inset-[-1px] animate-fade-in rounded-2xl border border-brand [animation-duration:800ms]" style={delay(TOTAL_AT)} />
-        <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5 animate-fade-in rounded-[0.1875rem] bg-brand [animation-duration:800ms]" style={delay(TOTAL_AT)} />
+        {/* Green border and accent bar fade in on top of the grey border */}
+        <span aria-hidden="true" className="absolute inset-[-1px] animate-fade-in rounded-2xl border border-success [animation-duration:800ms]" style={delay(TOTAL_AT)} />
+        <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5 animate-fade-in rounded-[0.1875rem] bg-success [animation-duration:800ms]" style={delay(TOTAL_AT)} />
 
         <div className="relative animate-brighten" style={delay(TOTAL_AT)}>
           <p className="text-base leading-none font-semibold text-ink">{content.total.label}</p>

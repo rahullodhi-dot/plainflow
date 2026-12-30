@@ -17,6 +17,10 @@ export const aiTrustDetail: BlogArticleDetail = {
     answer:
       "AI can be trusted with financial numbers only when it builds traceable workings, not when it produces final answers. In a safe design, numbers come from source data and standard calculations, the AI handles structuring and matching, and a person reviews and signs off before anything is reported. Ask any vendor to show you an actual workpaper.",
   },
+  relatedCaseStudy: {
+    label: "Real estate case study: investor reports, traceable to source",
+    href: "/case-studies/real-estate-fund-reporting",
+  },
   keyTakeaways: [
     "AI can make up numbers if you let it produce answers.",
     "Safe designs build workings you can trace to source.",

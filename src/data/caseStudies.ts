@@ -61,43 +61,55 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         "FX translated",
         "Board packet ready",
       ],
-      videoCtaLabel: "Customer videos",
-      videoImages: [
-        "/images/case-studies/real-estate-fund.jpg",
-        "/images/case-studies/medical-technology.jpg",
-        "/images/case-studies/media-services.jpg",
-      ],
     },
   },
-  resultsStrip: {
-    eyebrow: "The outcome",
-    beforeLabel: "Before:",
-  },
+  backLabel: "Case studies",
+  keyResultsLabel: "Key results",
   article: {
-    impact: { eyebrow: "The impact", title: "What Plainflow delivered." },
+    impact: { eyebrow: "The result", title: "The impact.", railLabel: "The impact" },
+    quote: { railLabel: "In their words" },
     challenge: {
       eyebrow: "The challenge",
-      title: "Where things stood.",
-      messyPartsLabel: "The messy parts that made it difficult",
+      title: "What was the business challenge?",
+      railLabel: "The challenge",
+      messyPartsLabel: "What made it difficult",
     },
-    approach: { eyebrow: "The approach", title: "How Plainflow helped." },
-    uncovered: { eyebrow: "What the team uncovered", title: "Problems the old process hid." },
+    approach: {
+      eyebrow: "How it works",
+      title: "The Plainflow approach.",
+      railLabel: "The approach",
+      uncoveredLabel: "What the team uncovered",
+    },
     outcome: {
-      eyebrow: "The outcome",
-      title: "What changed.",
+      eyebrow: "What changed",
+      title: "Before and after.",
+      railLabel: "Before and after",
       areaLabel: "Area",
       beforeLabel: "Before Plainflow",
       afterLabel: "With Plainflow",
     },
-    voices: { eyebrow: "In their words", chipLabel: "Video case study", playLabel: "Play video" },
   },
   rail: {
     title: "On this page",
-    relatedLabel: "More stories",
     cardTitle: "See it on your own entities.",
     cardText: "A 30-minute walkthrough with Naveen.",
-    cardCta: "Book a demo",
+    founder: {
+      name: "Naveen Agnihotri",
+      role: "Founder & CEO",
+      href: "/about/naveen-agnihotri",
+      image: "/images/naveen-agnihotri.webp",
+      ariaLabel: "Naveen Agnihotri, Founder and CEO. Read his bio",
+    },
   },
+  related: {
+    eyebrow: "More customer stories",
+    title: "Keep reading.",
+    railLabel: "More stories",
+    allLabel: "All case studies",
+    readingLabel: "Related reading:",
+    solutionsLink: { label: "Product & Solutions", href: "/product-and-solutions" },
+  },
+  detailFaqTitle: "About this story.",
   detailCtaEyebrow: "How Plainflow can help you",
   stories: {
     eyebrow: "Customer stories",
@@ -114,13 +126,15 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       slug: "real-estate-fund-reporting",
       industry: "Real estate · Fund reporting",
       sector: "Real estate fund manager",
+      shortSector: "Real estate",
+      shortTitle: "Quarterly investor reports, traceable to source.",
       heading: "Automate quarterly investor reporting with source-level traceability.",
       lead: "A multi-billion dollar Singapore-based real estate fund manager reduced manual work across three quarterly co-investor reports by 95%. Plainflow now turns source documents into review-ready reports, with every figure traceable to its origin.",
-      challenge: "Seven teams sent PDFs and spreadsheets, often weeks after quarter-end. The first report was due in 15 days.",
-      whatPlainflowDid: "AI reads leases and supporting documents; fixed, auditable rules do the calculations. Every extracted value links back to its source.",
+      challenge: "Information from seven teams, spread across PDFs and spreadsheets, arrived weeks after quarter-end. Analysts rebuilt a master workbook by hand to meet a 15-day deadline.",
+      whatPlainflowDid: "AI reads leases and supporting documents; fixed, auditable rules do the calculations. Every extracted value links back to its source sheet and cell, and the team reviews only what is flagged.",
       quote: {
         text: "The reports are now structured and consistent, and our team can focus on reviewing the results rather than rebuilding them.",
-        speaker: "Alfred Wu",
+        fullText: "Our objective was for Plainflow to handle the bulk of the data processing and report preparation, allowing our team to focus primarily on reviewing, validating and making some quick adjustments before external submission. The reports are now structured and consistent, and our team can focus on reviewing the results rather than rebuilding them.",
         role: "Analyst, Fund Management",
       },
       image: "/images/case-studies/real-estate-fund.jpg",
@@ -132,18 +146,33 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       ],
       detail: {
         customerTag: "RE",
+        keyResults: [
+          { value: "95%", label: "less Excel work on quarterly investor reports" },
+          { value: "100%", label: "accuracy against the manual process, over multiple quarterly runs" },
+          { value: "0", label: "dependence on key personnel after automation" },
+          { value: "7 weeks", label: "to build all three reporting workflows" },
+        ],
         impact: [
           "Plainflow automated three quarterly reports for a co-investor across four funds: an operations report, a fund performance report and a fee report. Instead of rebuilding spreadsheets from information supplied by seven teams, the finance team uploads the source files and reviews the items the platform flags.",
           "AI extracts information from leases and supporting documents; fixed, auditable rules perform the calculations. Each extracted value is linked to the source sheet and cell.",
         ],
         challengeParagraphs: [
-          "The fund team had to deliver a first version of its quarterly co-investor reports 15 days after quarter-end, followed by a final version six days later. The information needed was spread across PDFs and spreadsheets from seven teams, often arriving several weeks after quarter-end.",
+          "The fund team had to deliver a first version of its quarterly co-investor reports 15 days after quarter-end, followed by a final version six days later. The information needed to produce those reports was spread across PDFs and spreadsheets from seven teams, often arriving several weeks after quarter-end.",
           "Analysts manually rebuilt a master workbook, entered new and renewed leases, checked building dates against development plans and incorporated fund valuations.",
         ],
         messyParts: [
-          "Source systems did not share consistent identifiers: the same building, park or lease could appear under several names or codes.",
-          "Lease economics were complex, with stepped rents, rent-free periods and minimum commitments that had to be interpreted to calculate effective rent and occupancy.",
-          "Reporting involved multiple currencies, quarter calendars and fund structures. A failed spreadsheet lookup could return zero rather than an error, allowing a missing match to go unnoticed.",
+          {
+            title: "No shared names.",
+            description: "Source systems did not share consistent identifiers: the same building, park or lease could appear under several names or codes.",
+          },
+          {
+            title: "Complex leases.",
+            description: "Lease economics were complex, with stepped rents, rent-free periods and minimum commitments that had to be interpreted to calculate effective rent and occupancy.",
+          },
+          {
+            title: "Silent errors.",
+            description: "Reporting involved multiple currencies, quarter calendars and fund structures. A failed spreadsheet lookup could return zero rather than an error, allowing a missing match to go unnoticed.",
+          },
         ],
         steps: [
           {
@@ -169,18 +198,18 @@ export const caseStudiesContent: CaseStudiesPageContent = {
           { area: "Operations report", before: "5–6 days each quarter, including manual lease-to-property matching", after: "Generated from source files; team reviews flagged items" },
           { area: "Fund performance report", before: "About five working days in a 48-tab spreadsheet", after: "Co-investor template populated directly, one file per fund" },
           { area: "Fee report", before: "Four working papers retyped; currency and tax added manually", after: "Upload, review and download; no rekeying" },
-          { area: "Validation", before: "A failed lookup could silently appear as zero", after: "No differences across 85 tested items in the core template; fees matched to the cent" },
+          { area: "Validation", before: "A failed lookup could silently appear as zero", after: "No differences across 85 tested items in the core reporting template; fees matched to the cent" },
           { area: "Delivery", before: "No shared reporting workflow", after: "All three workflows built in about seven weeks; first sign-off in week eight" },
         ],
-        outcomeStatement: "Quarterly investor reports are review-ready, with every extracted figure traceable to its source.",
-        before: ["Reports rebuilt from seven teams’ files", "Several days spent preparing each report", "Failed lookups could appear as zero"],
-        after: ["95% less Excel work", "Three reports generated for review", "85 tested items matched"],
-        outcomeStats: ["95%", "3", "85"],
-        helpText: "Accelerate investor reporting with the systems and data you already have. Turn complex source documents into review-ready reports, with every figure traceable.",
+        cta: {
+          title: "Accelerate investor reporting with the systems and data you already have.",
+          subtitle: "Turn complex source documents into review-ready reports, with every figure traceable and ready for review.",
+        },
+        relatedArticle: { label: "Can AI be trusted with your numbers?", href: "/blog/can-ai-be-trusted-with-financial-numbers" },
         faq: [
           {
             question: "How much time did Plainflow save on quarterly investor reporting?",
-            answer: "The operations report previously required five to six days each quarter, and the fund performance report took about five working days. Those reports are now generated from source files for review. The fee report no longer requires four working papers to be retyped. The project estimates 40–44 days of analyst time freed each year.",
+            answer: "The operations report previously required five to six days each quarter, and the fund performance report took about five working days. Those reports are now generated from source files for review. The fee report no longer requires four working papers to be retyped. The project estimates 40–44 days of analyst time freed annually.",
           },
           {
             question: "What financial reporting processes were automated?",
@@ -196,11 +225,9 @@ export const caseStudiesContent: CaseStudiesPageContent = {
           },
           {
             question: "How was accuracy validated?",
-            answer: "Plainflow rebuilt historical quarters and compared results cell by cell with previously submitted reports. Testing found no differences across 85 items in the core template, and fee calculations matched to the cent. A live quarter also ran alongside the manual process. These results describe the tested items and should not be read as a blanket guarantee of 100% accuracy.",
+            answer: "Plainflow rebuilt historical quarters and compared results cell by cell with previously submitted reports. Testing found no differences across 85 items in the core reporting template, and fee calculations matched to the cent. A live quarter also ran alongside the manual process. These results describe the tested items and should not be read as a blanket guarantee of 100% accuracy.",
           },
         ],
-        videoTitle: "Quarterly investor reports, traceable to source.",
-        videoPoster: "/images/case-studies/real-estate-fund.jpg",
       },
     },
     {
@@ -209,14 +236,16 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       slug: "manufacturing-inventory-valuation",
       industry: "Manufacturing · Inventory valuation",
       sector: "Specialty chemicals manufacturer",
+      shortSector: "Manufacturing",
+      shortTitle: "Inventory valuation, on the ERP they already had.",
       heading: "Accelerate inventory valuation by 75%, without replacing your ERP.",
-      lead: "A specialty chemicals manufacturer reduced monthly inventory valuation from two full days to half a day by automating finance workflows on top of its existing ERP. The first workflow was approved in eight weeks, creating a foundation for cash forecasting, duplicate-payment checks and customer receipt matching.",
-      challenge: "Stock valuation took two days each month, cash positions were rebuilt every morning, and receipts were matched only monthly.",
-      whatPlainflowDid: "Plainflow connected to the current ERP and processed bank letters and scanned plant documents. Finance reviews exceptions.",
+      lead: "A specialty chemicals manufacturer reduced monthly inventory valuation time from two full days to half a day by automating finance workflows on top of its existing ERP. In just eight weeks, the first workflow was approved, creating a foundation for automating cash forecasting, duplicate-payment checks and customer receipt matching.",
+      challenge: "Stock valuation took two days each month, treasury rebuilt cash positions every morning, and receipts were matched to invoices only monthly, with the new ERP not expected until 2027.",
+      whatPlainflowDid: "Plainflow connected to the current ERP and processed bank letters and scanned plant documents. AI reads the documents; fixed rules calculate values and cash; finance reviews exceptions.",
       quote: {
         text: "The Plainflow team helped us automate financial and management reporting, reduce dependence on manual processes and strengthen our reporting controls.",
-        speaker: "Ashutosh Lenka",
-        role: "CEO’s Office, Specialty chemicals manufacturer",
+        fullText: "We needed a daily live dashboard which can tell us if there are any fluctuations to those RM prices. Our reaction time was very high. The Plainflow team helped us automate financial and management reporting, reduce dependence on manual processes and strengthen our reporting controls.",
+        role: "CEO’s Office",
       },
       image: "/images/case-studies/specialty-chemicals.jpg",
       badge: { value: "75%", label: "faster valuation" },
@@ -227,6 +256,12 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       ],
       detail: {
         customerTag: "MF",
+        keyResults: [
+          { value: "75%", label: "faster inventory valuation" },
+          { value: "100%", label: "accuracy against the manual process" },
+          { value: "0", label: "key person dependency" },
+          { value: "8 weeks", label: "to first automation" },
+        ],
         impact: [
           "Plainflow moved four finance processes onto one platform: inventory valuation, daily cash visibility, duplicate-payment detection and customer receipt matching.",
           "Inventory valuation went from two full days each month to a guided process completed in half a day. Customer receipts are matched daily, with 62% matched automatically. Treasury receives a daily cash forecast, and payment runs are checked against 15 duplicate scenarios before release.",
@@ -236,9 +271,18 @@ export const caseStudiesContent: CaseStudiesPageContent = {
           "With the new ERP not expected until 2027, the business needed better visibility and control sooner.",
         ],
         messyParts: [
-          "Complex stock valuation. Product value depended on the quantity and cost of key raw materials, requiring 50–60 linked calculation steps and scanned work-in-progress sheets from plant teams.",
-          "Fragmented global payments. Around 4,275 receipts a year came from more than 1,000 customers across 100+ countries, arriving through bank letters, statements and payment advice, with no direct bank data feed.",
-          "Duplicate payments hiding in plain sight. Existing checks only caught exact invoice matches. Small differences, such as an extra space or punctuation mark, could make the same invoice appear new and pass through for payment.",
+          {
+            title: "Complex stock valuation.",
+            description: "Product value depended on the quantity and cost of key raw materials, requiring 50–60 linked calculation steps and scanned work-in-progress sheets from plant teams.",
+          },
+          {
+            title: "Fragmented global payments.",
+            description: "Around 4,275 receipts a year came from more than 1,000 customers across 100+ countries, arriving through bank letters, statements and payment advice, with no direct bank data feed.",
+          },
+          {
+            title: "Duplicate payments hiding in plain sight.",
+            description: "Existing checks only caught exact invoice matches. Small differences, such as an extra space or punctuation mark, could make the same invoice appear new and pass through for payment.",
+          },
         ],
         steps: [
           {
@@ -267,11 +311,11 @@ export const caseStudiesContent: CaseStudiesPageContent = {
           { area: "Duplicate payments", before: "Only exact duplicate invoices detected", after: "15 duplicate scenarios checked every morning" },
           { area: "Time to value", before: "Waiting for a new ERP expected in 2027", after: "First automation signed off eight weeks after the plan" },
         ],
-        outcomeStatement: "Monthly inventory valuation now takes half a day instead of two full days.",
-        before: ["Two days for monthly valuation", "Cash positions rebuilt each morning", "Receipts matched only monthly"],
-        after: ["75% faster valuation", "Daily cash forecast", "62% of receipts matched automatically"],
-        outcomeStats: ["75%", "Daily", "62%"],
-        helpText: "Improve finance operations on the systems you already run. Automate critical workflows without waiting for your next ERP.",
+        cta: {
+          title: "Improve finance operations on the systems you already run.",
+          subtitle: "Automate critical workflows without waiting for your next ERP.",
+        },
+        relatedArticle: { label: "Open vs. closed AI models", href: "/blog/open-vs-closed-ai" },
         faq: [
           {
             question: "How much faster is inventory valuation with Plainflow?",
@@ -294,8 +338,6 @@ export const caseStudiesContent: CaseStudiesPageContent = {
             answer: "No. AI reads documents and extracts relevant information. Fixed rules perform the calculations, and finance reviews exceptions. Overrides require a reason.",
           },
         ],
-        videoTitle: "Inventory valuation, on the ERP they already had.",
-        videoPoster: "/images/case-studies/specialty-chemicals.jpg",
       },
     },
     {
@@ -304,14 +346,16 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       slug: "media-services-client-profitability",
       industry: "Media services · Payroll · Client profitability",
       sector: "Media services company",
+      shortSector: "Media services",
+      shortTitle: "Client margin reports in about 30 minutes.",
       heading: "Reduce client margin reporting from three to five days to about 30 minutes.",
       lead: "A 3,000-person media services company replaced manual payroll consolidation, client margin reporting and finance administration with 14 automated workflows. Key monthly reports now take about 30 minutes instead of several days.",
-      challenge: "Finance spent three to five days calculating client profitability while payroll from seven countries arrived in different formats.",
-      whatPlainflowDid: "Plainflow works with existing files and systems. AI interprets payroll documents; fixed rules calculate and teams review exceptions.",
+      challenge: "Finance spent three to five days each month calculating client profitability, while payroll from seven countries arrived in different formats and every acquisition added new systems.",
+      whatPlainflowDid: "Plainflow works with the files and systems already in use. AI interprets payroll documents and proposes matches; fixed rules calculate; preparer and checker roles keep finance in control.",
       quote: {
         text: "The real value Plainflow has brought is the consistency and visibility to finance processes across our global offices, from country to country and client to client.",
-        speaker: "Sanay Baliga",
-        role: "Chief Financial Officer, Media services company",
+        fullText: "We operate across 7 countries, client contracts and engagements are different across every country, every client and across lines of business. The real value Plainflow has brought is the consistency and visibility to finance processes across our global offices, from country to country and client to client.",
+        role: "Chief Financial Officer",
       },
       image: "/images/case-studies/media-services.jpg",
       badge: { value: "98%", label: "faster margin reports" },
@@ -322,6 +366,11 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       ],
       detail: {
         customerTag: "MS",
+        keyResults: [
+          { value: "98%", label: "faster client margin reports, payroll consolidation and MIS reporting pack" },
+          { value: "Real time", label: "live dashboard for decision-making" },
+          { value: "7 weeks", label: "to first automation" },
+        ],
         impact: [
           "Plainflow automated 14 payroll, margin, reporting and payment workflows on one platform. Client margin reporting fell from three to five days to about 30 minutes. Payroll consolidation from seven countries and the management report each take about 30 minutes.",
           "Night-shift allowance checks dropped from four hours to five minutes, while card request tracking and payment-file preparation also became substantially faster. The time comparisons are based on the company’s own tracker.",
@@ -331,9 +380,18 @@ export const caseStudiesContent: CaseStudiesPageContent = {
           "Other processes were just as fragmented. Payroll came from seven countries in different formats, including a Polish-language PDF. Manual checks, payment preparation and card requests added to the workload. Meanwhile, acquisitions kept introducing new entities and systems, and a group-wide finance system was still months away.",
         ],
         messyParts: [
-          "Profitability depends on where people spend their time. Staff costs had to be allocated accurately across clients, sometimes splitting one employee’s time 20%, 30% or 40% across multiple accounts.",
-          "The same client or employee can have multiple identities. Client names, billing IDs, revenue records and employee IDs didn’t always match. Connecting them required institutional knowledge that wasn’t documented.",
-          "Growth kept adding complexity. Every acquisition brought new companies, payroll formats and accounting systems. Replacing them with one group-wide platform would take most of a year, but finance needed a solution within weeks.",
+          {
+            title: "Profitability depends on where people spend their time.",
+            description: "Staff costs had to be allocated accurately across clients, sometimes splitting one employee’s time 20%, 30% or 40% across multiple accounts.",
+          },
+          {
+            title: "The same client or employee can have multiple identities.",
+            description: "Client names, billing IDs, revenue records and employee IDs didn’t always match. Connecting them required institutional knowledge that wasn’t documented.",
+          },
+          {
+            title: "Growth kept adding complexity.",
+            description: "Every acquisition brought new companies, payroll formats and accounting systems. Replacing them with one group-wide platform would take most of a year, but finance needed a solution within weeks.",
+          },
         ],
         steps: [
           {
@@ -364,11 +422,11 @@ export const caseStudiesContent: CaseStudiesPageContent = {
           { area: "Card request tracking", before: "Four hours reviewing email threads", after: "10–12 minutes" },
           { area: "Bank payment file", before: "1–2 hours of manual preparation", after: "10–15 minutes in the bank’s required format" },
         ],
-        outcomeStatement: "Key monthly margin reports now take about 30 minutes instead of several days.",
-        before: ["Three to five days for margin reports", "Payroll arrived in different formats", "Manual finance administration"],
-        after: ["About 30-minute reports", "Payroll consolidated across seven countries", "14 automated workflows"],
-        outcomeStats: ["30m", "7", "14"],
-        helpText: "Bring consistency and control to complex finance operations. Capture the rules and exceptions behind the numbers, and scale with confidence across clients, countries and systems.",
+        cta: {
+          title: "Bring consistency and control to complex finance operations.",
+          subtitle: "Capture the rules and exceptions behind the numbers, and scale with confidence across clients, countries and systems.",
+        },
+        relatedArticle: { label: "Why AI pilots fail in finance", href: "/blog/why-ai-pilots-fail-in-finance" },
         faq: [
           {
             question: "How much time did Plainflow save on client margin reporting?",
@@ -391,8 +449,6 @@ export const caseStudiesContent: CaseStudiesPageContent = {
             answer: "Fixed rules calculate results, and people review uncertain items. The workflow includes preparer and checker roles, an additional approver for bank-detail changes, and an activity log.",
           },
         ],
-        videoTitle: "Client margin reporting in about 30 minutes.",
-        videoPoster: "/images/case-studies/media-services.jpg",
       },
     },
     {
@@ -401,13 +457,15 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       slug: "medtech-multi-entity-consolidation",
       industry: "Medical technology · Multi-entity consolidation",
       sector: "Medical technology group",
+      shortSector: "Medical technology",
+      shortTitle: "One consolidation across 35 companies.",
       heading: "Automate multi-entity financial consolidation across 35 companies and 10 countries.",
       lead: "A growing medical technology group reduced financial reporting time by 70% by automating data collection, intercompany reconciliation and consolidation schedules across 48 sets of books. Plainflow connected four accounting platforms and standardized reporting across the group, without replacing existing systems.",
-      challenge: "Controllers exported trial balances and built schedules by hand across 35 companies, 48 sets of books and four ERP platforms.",
-      whatPlainflowDid: "Plainflow connects read-only to each ERP, standardizes data, matches intercompany transactions and prepares schedules for approval.",
+      challenge: "Thirty-five companies kept 48 sets of books across four ERP platforms. Controllers exported trial balances and built schedules by hand; at one entity the monthly close took more than 100 staff hours.",
+      whatPlainflowDid: "Plainflow connects read-only to each ERP, standardizes the data, matches intercompany transactions and prepares consolidation schedules. Controllers approve every stage.",
       quote: {
         text: "This work with the Plainflow team gave us a stronger foundation for both speed and accuracy, aligning KPIs and providing timely visibility across divisions and countries for our IPO readiness.",
-        speaker: "Probir Das",
+        fullText: "As we get to our listed company status, both speed and accuracy of Financial Reporting, in this case driven by the automation tool you have worked to synthesize together, will play a pivotal role. This work with the Plainflow team gave us a stronger foundation for both, aligning KPIs and providing timely visibility across divisions and countries for our IPO readiness.",
         role: "Group CEO",
       },
       image: "/images/case-studies/medical-technology.jpg",
@@ -419,6 +477,11 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       ],
       detail: {
         customerTag: "MT",
+        keyResults: [
+          { value: "70%", label: "faster financial reporting" },
+          { value: "100%", label: "accuracy, checked in three parallel runs against the manual close" },
+          { value: "5 weeks", label: "to the first parallel run" },
+        ],
         impact: [
           "Plainflow created a consistent financial reporting process across 35 companies and 48 sets of books, connecting four accounting platforms without replacing the underlying ERPs. It automated the collection, mapping and validation of entity-level financial data, identified intercompany transactions and generated supporting consolidation schedules. Controllers retained approval authority at every stage.",
           "Three parallel runs validated the automated process against the manual close. Testing also identified previously undetected data issues, including 896 failed rows that the existing consolidation software had marked as successful.",
@@ -428,9 +491,18 @@ export const caseStudiesContent: CaseStudiesPageContent = {
           "Controllers exported trial balances and built supporting schedules manually before uploading them into the group’s consolidation software. At one entity, the monthly close required more than 100 staff hours.",
         ],
         messyParts: [
-          "Different entities, different financial rules. Thirty-five companies maintained 48 sets of books across four ERP platforms (SAP Business One, Microsoft Dynamics NAV, Exact and Xero) and different local accounting conventions. Differences in languages, financial-year settings, currencies and depreciation rules created opportunities for data to be omitted or misclassified.",
-          "Intercompany transactions had to reconcile across entities. Every related-party transaction had to be identified, matched on both sides, disclosed correctly and eliminated during consolidation. Different account codes, descriptions and data formats made this difficult to manage manually.",
-          "Every acquisition added another layer of complexity. New companies brought new accounting systems, reporting structures and local practices. The group needed to consolidate across multiple sub-groups and audit firms while keeping existing ERPs as the source of truth.",
+          {
+            title: "Different entities, different financial rules.",
+            description: "Thirty-five companies maintained 48 sets of books across four ERP platforms (SAP Business One, Microsoft Dynamics NAV, Exact and Xero) and different local accounting conventions. Controllers had to extract, map and standardize each entity’s financial data before it could be consolidated.",
+          },
+          {
+            title: "Intercompany transactions had to reconcile across entities.",
+            description: "Every related-party transaction had to be identified, matched on both sides, disclosed correctly and eliminated during consolidation. Different account codes, descriptions and data formats made this difficult to manage manually.",
+          },
+          {
+            title: "Every acquisition added another layer of complexity.",
+            description: "New companies brought new accounting systems, reporting structures and local practices. The group needed to consolidate across multiple sub-groups and audit firms while preserving existing ERPs as the source of truth.",
+          },
         ],
         steps: [
           {
@@ -460,11 +532,11 @@ export const caseStudiesContent: CaseStudiesPageContent = {
           { area: "Review and control", before: "Errors could surface late; process knowledge concentrated in individuals", after: "Controller approval, documented close steps and locked sign-offs" },
           { area: "Time to value", before: "Manual close process", after: "First parallel run five weeks after the plan; 256 automations signed off" },
         ],
-        outcomeStatement: "Financial reporting time fell by 70% across the group.",
-        before: ["Manual exports across four ERPs", "Schedules built by hand", "More than 100 hours at one entity"],
-        after: ["Connected data collection", "Automated intercompany matching", "70% faster reporting"],
-        outcomeStats: ["70%", "48", "4"],
-        helpText: "Automate multi-entity finance across companies, countries and ERP systems. Standardize reporting, reconcile intercompany transactions and keep control without replacing your existing infrastructure.",
+        cta: {
+          title: "Automate multi-entity finance across companies, countries and ERP systems.",
+          subtitle: "Standardize reporting, reconcile intercompany transactions and maintain control without replacing your existing infrastructure.",
+        },
+        relatedArticle: { label: "A new CFO’s first 100 days", href: "/blog/new-cfo-first-100-days" },
         faq: [
           {
             question: "How did Plainflow improve financial consolidation across the group?",
@@ -487,8 +559,6 @@ export const caseStudiesContent: CaseStudiesPageContent = {
             answer: "The team completed three parallel runs against the manual close, with controller testing at line level. The project also reports more than 1,100 automated code tests.",
           },
         ],
-        videoTitle: "Financial consolidation across 35 companies.",
-        videoPoster: "/images/case-studies/medical-technology.jpg",
       },
     },
     {
@@ -497,14 +567,16 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       slug: "saas-month-end-close",
       industry: "SaaS · Month-end close · Finance operations",
       sector: "SaaS company",
+      shortSector: "SaaS",
+      shortTitle: "Month-end close, out of the inbox.",
       heading: "Turn month-end close from inbox chasing into a controlled workflow.",
-      lead: "A SaaS company replaced fragmented email, messaging and spreadsheet processes with five connected finance workflows. The result: clearer ownership, more consistent reconciliations and exception-led review across month-end operations.",
-      challenge: "A three-person accounts payable team spent the first days of each month chasing inputs from eight departments.",
-      whatPlainflowDid: "Plainflow processes existing bank, card and finance files. AI suggests matches, rules calculate and each workflow has reviewer approval.",
+      lead: "A SaaS company replaced fragmented email, messaging and spreadsheet processes with five connected finance workflows. The result: clearer ownership, more consistent reconciliations and exception-led review across month-end operations, with finance teams reviewing exceptions instead of manually processing every transaction.",
+      challenge: "A three-person accounts payable team spent the first three to four working days of each month chasing inputs from eight departments, while treasury, revenue assurance and tax each ran on spreadsheets.",
+      whatPlainflowDid: "Plainflow processes bank, card and finance files in their existing formats. AI suggests merchants and matches; fixed rules calculate; each workflow has a maker, reviewer and approver.",
       quote: {
         text: "My intention was to ensure that we are building a solution that genuinely reduces manual effort for AP while strengthening vendor verification and controls, rather than simply shifting the existing activities from Excel to another platform.",
-        speaker: "Gaurav Pahwa",
-        role: "Assistant Director – Accounting, Accounts Payable",
+        fullText: "My intention was to ensure that we are building a solution that genuinely reduces manual effort for AP while strengthening vendor verification and controls, rather than simply shifting the existing activities from Excel to another platform.",
+        role: "Assistant Director, Accounting",
       },
       image: "/images/case-studies/saas.jpg",
       badge: { value: "5", label: "workflows, one platform" },
@@ -515,6 +587,12 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       ],
       detail: {
         customerTag: "SA",
+        keyResults: [
+          { value: "300–400 lines", label: "of monthly card transactions no longer coded entirely by hand" },
+          { value: "4–6+ hours → one run", label: "for monthly tax workings, based on client estimate" },
+          { value: "1,915 actions", label: "tracked on the platform in 30 days" },
+          { value: "~5 weeks", label: "from agreed scope to first close on the platform" },
+        ],
         impact: [
           "Plainflow brought five finance workflows onto one platform: month-end close, company card statement coding, payment gateway reconciliation, monthly tax calculations and the daily cash report.",
           "Four workflows have been signed off and are in use, with the fifth in final review. Card statement processing now uses exception-led review instead of manually coding 300–400 lines each month. Monthly tax workings that previously required four to six hours or more across nine files now run through one guided workflow.",
@@ -522,13 +600,22 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         ],
         challengeParagraphs: [
           "The finance team relied on emails, WhatsApp, bank portals and spreadsheets to manage month-end close, card transactions, payment reconciliation and treasury. A three-person accounts payable team spent the first three to four working days of each month chasing inputs from eight departments.",
-          "Treasury checked bank portals daily to build the cash position. Revenue assurance compared four reports manually to confirm customer payments against sales. Monthly tax calculations drew on nine files and took four to six hours or more.",
+          "Other finance activities were fragmented too. Treasury checked bank portals daily to build the cash position. Revenue assurance compared four reports manually to confirm customer payments against sales. Monthly tax calculations drew on nine files and took four to six hours or more.",
           "As a global SaaS business operating across around 90 countries, the company also had to manage foreign-currency receipts, bank certificates and card payments for overseas software subscriptions requiring careful tax treatment. Its move to a unified NetSuite environment was still underway, but finance needed better visibility and control immediately.",
         ],
         messyParts: [
-          "Finance data was scattered. Inputs came through multiple channels, while bank, card, gateway, Salesforce and NetSuite data sat in separate systems.",
-          "Every transaction had exceptions. Inconsistent merchant names, different bank formats, foreign-currency receipts and varying tax treatments made matching and reconciliation difficult.",
-          "The team needed a solution before the ERP transition. A small finance team was managing multiple critical workflows manually while waiting for a group-wide NetSuite setup.",
+          {
+            title: "Finance data was scattered.",
+            description: "Inputs came through multiple channels, while bank, card, gateway, Salesforce and NetSuite data sat in separate systems.",
+          },
+          {
+            title: "Every transaction had exceptions.",
+            description: "Inconsistent merchant names, different bank formats, foreign-currency receipts and varying tax treatments made matching and reconciliation difficult.",
+          },
+          {
+            title: "The team needed a solution before the ERP transition.",
+            description: "A small finance team was managing multiple critical workflows manually while waiting for a group-wide NetSuite setup.",
+          },
         ],
         steps: [
           {
@@ -549,9 +636,20 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         ],
         uncovered: [
           "Early runs exposed control gaps that manual processes had missed.",
-          "Payments that didn’t reach the payment file. In one August run, 21 bills were mapped but only 12 reached the payment file. The workflow was changed so payment preparation follows the underlying bill.",
-          "Unknown merchants hidden by default categories. Instead of assigning unidentified transactions to a generic expense account, Plainflow now flags them for review.",
-          "Duplicate bank statements. Re-uploaded statements are detected automatically, preventing transactions from being processed twice.",
+        ],
+        uncoveredPoints: [
+          {
+            title: "Payments that didn’t reach the payment file.",
+            description: "In one August run, 21 bills were mapped but only 12 reached the payment file. The workflow was changed so payment preparation follows the underlying bill.",
+          },
+          {
+            title: "Unknown merchants hidden by default categories.",
+            description: "Instead of assigning unidentified transactions to a generic expense account, Plainflow now flags them for review.",
+          },
+          {
+            title: "Duplicate bank statements.",
+            description: "Re-uploaded statements are detected automatically, preventing transactions from being processed twice.",
+          },
         ],
         comparison: [
           { area: "Month-end close", before: "Inputs chased across eight departments over the first 3–4 working days", after: "Central workflow with owners, deadlines, reminders and audit trail" },
@@ -560,11 +658,11 @@ export const caseStudiesContent: CaseStudiesPageContent = {
           { area: "Monthly tax workings", before: "4–6+ hours of monthly work across nine files", after: "One guided workflow with reviewer and approver sign-off" },
           { area: "Daily cash report", before: "Bank portals checked daily; 67 categories assigned manually", after: "Cash position generated from statements; only untagged items require review" },
         ],
-        outcomeStatement: "Five connected workflows bring clearer ownership and exception-led month-end review.",
-        before: ["Inputs chased across eight departments", "Finance processes split across spreadsheets", "Manual processing of every transaction"],
-        after: ["Five workflows live", "1,915 actions tracked in 30 days", "Review focused on exceptions"],
-        outcomeStats: ["5", "1,915", "~5 wks"],
-        helpText: "Take month-end finance out of inboxes and spreadsheets. Automate complex workflows, capture the rules behind the numbers and keep your team in control.",
+        cta: {
+          title: "Take month-end finance out of inboxes and spreadsheets.",
+          subtitle: "Automate complex workflows, capture the rules behind the numbers and keep your team in control.",
+        },
+        relatedArticle: { label: "The cost of a slow close", href: "/blog/cost-of-slow-month-end-close" },
         faq: [
           {
             question: "What month-end processes did Plainflow automate?",
@@ -580,7 +678,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
           },
           {
             question: "How does Plainflow handle uncertain transactions and merchant names?",
-            answer: "AI reads payment descriptions and suggests merchant identities when confidence is sufficient. Uncertain items remain flagged for human review. Once a merchant is confirmed, the mapping can be reused in later runs.",
+            answer: "AI reads payment descriptions and suggests merchant identities when confidence is sufficient. Uncertain items remain flagged for human review. Once a merchant is confirmed, the mapping can be reused in subsequent runs.",
           },
           {
             question: "How are calculations and approvals controlled?",
@@ -591,8 +689,6 @@ export const caseStudiesContent: CaseStudiesPageContent = {
             answer: "The platform runs in the company’s own cloud account, behind its own login, with role-based access and an audit trail.",
           },
         ],
-        videoTitle: "A controlled workflow for month-end close.",
-        videoPoster: "/images/case-studies/saas.jpg",
       },
     },
   ],
@@ -604,7 +700,6 @@ export const caseStudiesContent: CaseStudiesPageContent = {
     featured: {
       id: "v-feat",
       title: "A word from our customers",
-      speaker: "Alfred Wu",
       role: "Fund management · Real estate fund manager",
       tag: "Featured",
       poster: "/images/case-studies/real-estate-fund.jpg",
@@ -613,7 +708,6 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       {
         id: "v1",
         title: "Quarterly investor reports, traceable to source",
-        speaker: "Alfred Wu",
         role: "Fund management · Real estate fund manager",
         tag: "RE",
         poster: "/images/case-studies/real-estate-fund.jpg",
@@ -621,15 +715,13 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       {
         id: "v2",
         title: "How a medical technology group consolidates 35 companies",
-        speaker: "Probir Das",
-        role: "Group CEO",
+        role: "Group CEO · Medical technology group",
         tag: "MT",
         poster: "/images/case-studies/medical-technology.jpg",
       },
       {
         id: "v3",
         title: "How a media services company cut margin reporting from days to 30 minutes",
-        speaker: "Sanay Baliga",
         role: "Chief Financial Officer · Media services company",
         tag: "MS",
         poster: "/images/case-studies/media-services.jpg",
@@ -642,31 +734,26 @@ export const caseStudiesContent: CaseStudiesPageContent = {
     quotes: [
       {
         quote: "The reports are now structured and consistent, and our team can focus on reviewing the results rather than rebuilding them.",
-        speaker: "Alfred Wu",
         role: "Fund management · Real estate fund manager",
         tag: "RE",
       },
       {
         quote: "The Plainflow team helped us automate financial and management reporting, reduce dependence on manual processes and strengthen our reporting controls.",
-        speaker: "Ashutosh Lenka",
         role: "CEO’s Office, Specialty chemicals manufacturer",
         tag: "MF",
       },
       {
         quote: "The real value Plainflow has brought is the consistency and visibility to finance processes across our global offices, from country to country and client to client.",
-        speaker: "Sanay Baliga",
         role: "Chief Financial Officer · Media services company",
         tag: "MS",
       },
       {
         quote: "This work with the Plainflow team gave us a stronger foundation for both speed and accuracy, aligning KPIs and providing timely visibility across divisions and countries for our IPO readiness.",
-        speaker: "Probir Das",
         role: "Group CEO · Medical technology group",
         tag: "MT",
       },
       {
         quote: "My intention was to ensure that we are building a solution that genuinely reduces manual effort for AP while strengthening vendor verification and controls, rather than simply shifting the existing activities from Excel to another platform.",
-        speaker: "Gaurav Pahwa",
         role: "Assistant Director – Accounting · SaaS company",
         tag: "SA",
       },
@@ -677,14 +764,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
     title: "Straight answers.",
     subtitle:
       "If it can’t be traced, it isn’t published. That goes for our answers too.",
-    card: {
-      title: "Don’t see yours?",
-      description: "Browse every question we get asked.",
-      buttonLabel: "Book a demo",
-      buttonHref: siteConfig.bookDemoHref,
-      allQuestionsLabel: "All questions →",
-      allQuestionsHref: "/faq",
-    },
+    moreLink: { label: "See all questions", href: "/faq" },
     items: [
       {
         id: "results",
@@ -698,14 +778,14 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         number: "02",
         question: "How long until we see results?",
         answer:
-          "Customers reached their first automated workflow in five to eight weeks. How quickly you get there depends on how many entities and systems you run; we map that with you on the first call.",
+          "Customers reached their first automated workflow in five to eight weeks. How fast you get there depends on how many entities and systems you run; we map that with you on the first call.",
       },
       {
         id: "industries",
         number: "03",
         question: "Which industries does Plainflow work with?",
         answer:
-          "Our published stories come from real estate, manufacturing, media services, medical technology and SaaS. The common thread isn’t the industry; it’s complexity across entities, systems and exceptions.",
+          "Our published stories come from real estate, manufacturing, media services, medical technology and SaaS. The common thread isn’t the industry; it’s complexity: many entities, systems and exceptions.",
       },
       {
         id: "ref",
@@ -731,10 +811,6 @@ export const caseStudiesContent: CaseStudiesPageContent = {
     primaryCta: {
       label: "Book a demo",
       href: siteConfig.bookDemoHref,
-    },
-    secondaryCta: {
-      label: "Browse CFO Guides",
-      href: "/cfo-guides",
     },
   },
 };

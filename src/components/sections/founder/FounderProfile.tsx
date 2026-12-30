@@ -2,29 +2,28 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-import { ButtonLink } from "@/components/ui/Button";
+import { PageHero } from "@/components/shared/PageHero";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { siteConfig } from "@/config/site";
-import type { FounderProfileContent } from "@/types";
+import type { FounderProfileContent, FounderStoryRow } from "@/types";
 
 /**
- * Founder profile at the top of /about/naveen-agnihotri: portrait in the blue gradient frame,
- * name, role, credentials, the full bio and a booking button.
- * Phones stack everything; desktop puts the portrait on the left and keeps it in view.
+ * Founder page content (/about/naveen-agnihotri): the name, role and introduction
+ * beside the portrait, then "The full story" as labelled rows.
  *
  * The section is also marked up as a schema.org Person, with microdata rather than a
  * script tag, because the project rules do not allow inline scripts.
  */
 export function FounderProfile({ content }: { content: FounderProfileContent }) {
-  const { backLink, eyebrow, name, role, bio, photo, credentials, ctaLabel } = content;
+  const { homeLink, eyebrow, name, role, intro, storyTitle, story, photo, credentials } = content;
   const fullName = `${name.lead} ${name.highlight}`;
 
   return (
-    <section
+    <article
       aria-labelledby="founder-title"
       itemScope
       itemType="https://schema.org/Person"
-      className="bg-linear-to-b from-surface to-white pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24"
+      className="bg-white text-left"
     >
       <meta itemProp="name" content={fullName} />
       <link itemProp="image" href={new URL(photo.src, siteConfig.url).toString()} />
@@ -32,70 +31,93 @@ export function FounderProfile({ content }: { content: FounderProfileContent }) 
         <meta itemProp="name" content={siteConfig.name} />
       </div>
 
-      <div className="mx-auto max-w-240 px-5 sm:px-10 lg:max-w-360 lg:px-20">
-        <Link
-          href={backLink.href}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-sky-deep transition-colors hover:text-brand"
-        >
-          <ArrowLeft aria-hidden="true" className="size-4" />
-          {backLink.label}
-        </Link>
-
-        <div className="mt-6 lg:mt-10 lg:grid lg:grid-cols-[26.25rem_minmax(0,1fr)] lg:items-start lg:gap-24">
-          {/* Portrait. Stays in view on desktop while the bio scrolls. */}
-          <div className="lg:sticky lg:top-28">
-            <div className="rounded-3xl bg-linear-150 from-sky-soft via-sky to-sky-soft p-0.75 shadow-[0_2.5rem_4.375rem_-2.5rem_rgba(10,10,14,0.5)] lg:rounded-[1.875rem]">
-              <div className="aspect-[4/4.4] overflow-hidden rounded-[1.3125rem] bg-line lg:aspect-[4/5] lg:rounded-[1.6875rem]">
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={photo.width}
-                  height={photo.height}
-                  preload
-                  sizes="(min-width: 1024px) 26rem, (min-width: 640px) 60rem, 100vw"
-                  className="size-full object-cover object-[50%_18%]"
-                />
-              </div>
-            </div>
+      <PageHero
+        titleId="founder-title"
+        breadcrumb={
+          <Link
+            href={homeLink.href}
+            className="inline-flex min-h-11 items-center gap-1.5 font-mono text-xs tracking-[0.08em] text-muted uppercase transition-colors hover:text-brand"
+          >
+            <ArrowLeft aria-hidden="true" className="size-3" />
+            {homeLink.label}
+          </Link>
+        }
+        eyebrow={eyebrow}
+        title={
+          <>
+            {name.lead} <span className="text-brand">{name.highlight}</span>
+          </>
+        }
+        aside={
+          <div className="aspect-[4/4.4] overflow-hidden rounded-3xl bg-mist sm:mx-auto sm:max-w-105 lg:mr-0 lg:aspect-auto lg:h-108">
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              preload
+              sizes="(min-width: 640px) 33rem, 110vw"
+              className="size-full object-cover object-[50%_25%]"
+            />
           </div>
-
-          <div className="mt-8 lg:mt-0">
-            <Eyebrow dashes="start">{eyebrow}</Eyebrow>
-            <h1
-              id="founder-title"
-              className="mt-4 font-display text-[2.25rem] leading-[1.1] font-semibold tracking-[-0.02em] text-ink sm:text-[3rem] lg:mt-5 lg:text-[3.5rem]"
+        }
+      >
+        <p itemProp="jobTitle" className="mt-3 text-lg font-medium text-body">
+          {role}
+        </p>
+        <p itemProp="description" className="mt-4 text-base leading-[1.6] text-body">
+          {intro}
+        </p>
+        <ul className="mt-5 flex flex-wrap gap-3">
+          {credentials.map((credential) => (
+            <li
+              key={credential}
+              className="inline-flex h-9 items-center rounded-full px-4 font-mono text-xs font-medium tracking-[0.06em] text-sky-deep uppercase shadow-[inset_0_0_0_0.09375rem_var(--color-sky-soft)]"
             >
-              {name.lead} <span className="text-brand">{name.highlight}</span>
-            </h1>
-            <p itemProp="jobTitle" className="mt-2.5 text-base font-medium text-body lg:text-lg">
-              {role}
-            </p>
+              {credential}
+            </li>
+          ))}
+        </ul>
+      </PageHero>
 
-            <ul className="mt-4.5 flex flex-wrap gap-2.5">
-              {credentials.map((credential) => (
-                <li
-                  key={credential}
-                  className="inline-flex h-9 items-center rounded-full px-4 font-mono text-xs font-medium tracking-[0.06em] text-sky-deep uppercase shadow-[inset_0_0_0_0.09375rem_var(--color-sky-soft)]"
-                >
-                  {credential}
-                </li>
-              ))}
-            </ul>
-
-            <div itemProp="description" className="mt-7 max-w-180 space-y-4 text-base leading-[1.7] text-body lg:text-[1.0625rem]">
-              {bio.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+      <div className="mx-auto max-w-240 px-5 py-14 sm:px-10 sm:py-20 lg:max-w-360 lg:px-20 lg:py-24">
+        <h2 className="heading-section text-ink">
+          {storyTitle}
+        </h2>
+        <dl className="mt-6 border-b border-mist-line lg:mt-7">
+          {story.map((row) => (
+            <div
+              key={row.label}
+              className="grid gap-3 border-t border-mist-line py-6 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16 lg:py-8"
+            >
+              <dt>
+                <Eyebrow dashes="start">{row.label}</Eyebrow>
+              </dt>
+              <dd className="max-w-205 text-base leading-[1.75] text-body">
+                <StoryText row={row} />
+              </dd>
             </div>
-
-            <div className="mt-8">
-              <ButtonLink href={siteConfig.bookDemoHref} withArrow shape="pill" className="w-full sm:w-auto">
-                {ctaLabel}
-              </ButtonLink>
-            </div>
-          </div>
-        </div>
+          ))}
+        </dl>
       </div>
-    </section>
+    </article>
+  );
+}
+
+/** A story paragraph with the company names picked out in bold. */
+function StoryText({ row }: { row: FounderStoryRow }) {
+  const companies = row.companies ?? [];
+  if (companies.length === 0) return row.text;
+
+  // The brackets keep the matched names in the split result
+  const parts = row.text.split(new RegExp(`(${companies.join("|")})`));
+  return parts.map((part, index) =>
+    companies.includes(part) ? (
+      <strong key={index} className="font-semibold text-ink">
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
   );
 }

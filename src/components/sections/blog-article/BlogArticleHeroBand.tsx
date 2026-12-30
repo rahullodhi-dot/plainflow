@@ -18,7 +18,7 @@ export function BlogArticleHeroBand({ hero }: { hero: BlogArticleHero }) {
               <span aria-hidden="true" className="h-[1.5px] w-7 bg-brand-bright" />
               <span>{eyebrow}</span>
             </p>
-            <p className="mt-4 font-display text-3xl leading-[1.12] font-semibold tracking-[-0.025em] text-white sm:text-4xl lg:mt-5.5 lg:text-[3.25rem] lg:leading-[1.15]">
+            <p className="heading-section mt-4 text-white lg:mt-5.5">
               {lead}
               <br />
               <span className="text-brand-bright">{highlight}</span>

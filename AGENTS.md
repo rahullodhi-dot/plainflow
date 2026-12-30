@@ -26,7 +26,7 @@ before changing anything. Follow the existing patterns; do not invent new ones.
 ```
 src/
   app/                    Routes. One folder per page, each with its own metadata
-    page.tsx              Homepage. Renders its own header (see "Homepage scroll zoom")
+    page.tsx              Homepage. Renders its own header (see "Homepage section order")
     (site)/               Every other page. (site)/layout.tsx adds the normal sticky header
   components/
     ui/                   Small generic pieces: ButtonLink, Eyebrow
@@ -94,18 +94,15 @@ other items. Limits that exist because of the design:
 - `report.chart`: 8 bar heights between 0 and 1. The last bar is highlighted. Mobile shows the last 5.
 - Animation timings live in the scene components (`how-it-works/scenes/`), not in the data.
 
-### Homepage scroll zoom (desktop only)
-On desktop the hero zooms into the laptop screen and settles onto the How it works panel as
-the visitor scrolls (`components/sections/home/scroll-zoom/`). Rules that keep it working:
-- The homepage header is part of the hero on desktop (`<Header variant="overlay" />`) and zooms
-  away with it, as in the prototype. New pages go in `app/(site)/` and get the sticky header.
-- Keep `data-zoom-source` on the laptop screen (`LaptopFrame.tsx`) and `data-zoom-target` on the
-  How it works panel (`StagePanel.tsx`). The zoom measures both to know where to start and land.
-- New homepage sections go after `<HomeScrollStage />` in `app/page.tsx`, never inside it.
-- The timeline (when each phase happens) is in `zoomMath.ts`; it contains no content.
+### Homepage section order
+The team set this order; keep it in `app/page.tsx`: hero with the security strip, three customer
+results, what we do, why Plainflow, one customer quote, founder, five FAQs, advisory firm banner,
+closing call to action. The old scroll zoom (`components/sections/home/scroll-zoom/`) is switched
+off, because it needs What we do to come straight after the hero.
 
 ### Desktop hero must fit the first screen
-The header, hero text, laptop and proof strip are designed to fit in one screen on desktop.
+The header, hero text, laptop and proof strip are designed to fit in one screen on
+desktop. On short screens the bottom strip may drop below the fold, so the headline stays large.
 The `--hero-fit` CSS variable in `globals.css` scales the hero down on short screens, using
 pure CSS. Do not add new elements inside the desktop hero, and do not remove the
 `--hero-fit` classes in `Hero.tsx` or `HeroWaves.tsx`.
@@ -148,6 +145,12 @@ Edit `src/config/site.ts`.
 
 - Tailwind classes only. No CSS modules, no styled-components, no new global CSS unless it
   is a design token or keyframe in `globals.css`.
+- Headings use the shared scale in `globals.css`: `heading-home` (homepage h1), `heading-page`
+  (h1), `heading-section` (h2), `heading-card` (h3). Do not set heading sizes by hand.
+- Every page except the homepage starts with `PageHero` (`components/shared/PageHero.tsx`), so all
+  page tops share one white background, height and layout.
+- Colour meaning in product screens and pictures: red is only for the brand and buttons, green
+  (`success`) for matched or done, amber (`warning`) for exceptions, blue for chart data.
 - Use the design tokens: `text-ink`, `text-body`, `text-muted`, `bg-brand`, `text-sky-deep`,
   `bg-surface`, `bg-panel`, `text-success`, `font-display`, `font-mono`, `ease-out-expo`.
   Do not paste raw hex colours when a token exists.

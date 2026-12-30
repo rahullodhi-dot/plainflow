@@ -171,7 +171,7 @@ export function ProductShowcase({ showcase }: ProductShowcaseProps) {
                   {eyebrow}
                 </p>
 
-                <h2 className="mt-3.5 font-display text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.02em] text-ink [text-wrap:balance] sm:text-4xl lg:mt-4 lg:text-[2.75rem]">
+                <h2 className="heading-section mt-3.5 text-ink [text-wrap:balance] lg:mt-4">
                   {title}
                 </h2>
 

@@ -183,7 +183,7 @@ function ReportPanel({ content }: { content: HowItWorksContent["report"] }) {
         {bars.map((value, index) => (
           <span
             key={index}
-            className={cn("flex-1 rounded-t-md", index === bars.length - 1 ? "bg-brand" : "bg-[#E4E4E9]")}
+            className={cn("flex-1 rounded-t-md", index === bars.length - 1 ? "bg-sky-deep" : "bg-[#E4E4E9]")}
             style={{ height: `${value * 100}%` }}
           />
         ))}

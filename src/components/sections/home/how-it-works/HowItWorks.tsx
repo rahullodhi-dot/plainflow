@@ -15,7 +15,7 @@ import { HowItWorksInteractive } from "./HowItWorksInteractive";
  * The heading and button render on the server; only the step player is a client component.
  * All text and numbers come from howItWorksContent in src/data/home.ts.
  *
- * `bare` drops the dark background on desktop. The homepage uses it inside the scroll zoom,
+ * `bare` drops the dark background and fixes the height on desktop, for use inside the scroll zoom,
  * where a separate layer fades the dark background in behind the section.
  */
 export function HowItWorks({ bare = false }: { bare?: boolean }) {
@@ -31,7 +31,7 @@ export function HowItWorks({ bare = false }: { bare?: boolean }) {
       <Reveal delay={100}>
         <h2
           id="how-it-works-title"
-          className="mt-3.5 text-[1.75rem] leading-[1.28] font-semibold tracking-[-0.01em] text-balance text-white sm:text-[2.5rem] lg:text-wrap lg:mt-3.5 lg:text-[2.375rem] lg:leading-[1.18] lg:tracking-[-0.015em]"
+          className="heading-section mt-3.5 text-balance text-white lg:text-wrap"
         >
           {content.title.lead}{" "}
           <span className="inline-block rounded-[0.2em] bg-brand px-[0.22em] pb-[0.06em] shadow-[0_0.625rem_1.625rem_-0.5rem_rgba(179,18,30,0.7),inset_0_0.0625rem_0_rgba(255,255,255,0.25)]">
@@ -63,10 +63,10 @@ export function HowItWorks({ bare = false }: { bare?: boolean }) {
       id="how-it-works"
       aria-labelledby="how-it-works-title"
       className={cn(
-        "relative scroll-mt-18 overflow-hidden px-5 py-14 text-white sm:px-10 sm:py-20 lg:h-[52.5rem] lg:px-20 lg:pt-24 lg:pb-0 " +
+        "relative scroll-mt-18 overflow-hidden px-5 py-14 text-white sm:px-10 sm:py-20 lg:px-20 lg:py-24 " +
         // Near-black with soft brand red light from the top right and bottom left corners
         "bg-[radial-gradient(55%_60%_at_100%_0%,rgba(139,0,13,0.34),rgba(139,0,13,0)_70%),radial-gradient(50%_60%_at_0%_100%,rgba(139,0,13,0.24),rgba(78,159,216,0)_70%),linear-gradient(180deg,#0A0A0E,#0C0C12)]",
-        bare && "lg:bg-none",
+        bare && "lg:h-[52.5rem] lg:bg-none lg:pb-0",
       )}
     >
       <div className="mx-auto max-w-240 lg:max-w-none">

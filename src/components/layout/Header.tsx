@@ -23,7 +23,7 @@ interface HeaderProps {
  * Layout by screen size, following the prototype:
  * - below 640px: logo and burger, 64px tall
  * - 640px to 1023px: adds a compact Book a demo button, 72px tall
- * - 1024px and up: full desktop navigation with the Resources and Blog dropdowns
+ * - 1024px and up: full desktop navigation with the Case studies, Resources and Blog dropdowns
  */
 export function Header({ variant = "sticky", className }: HeaderProps) {
   return (
@@ -35,7 +35,7 @@ export function Header({ variant = "sticky", className }: HeaderProps) {
         className,
       )}
     >
-      {/* relative: the wide Blog dropdown is positioned against this row */}
+      {/* relative: the wide Case studies and Blog dropdowns are positioned against this row */}
       <div className="relative mx-auto flex h-16 max-w-360 items-center justify-between gap-3 px-5 sm:h-18 sm:px-10 lg:px-20">
         <Logo preload className="w-33 lg:w-37.5" />
 
@@ -44,7 +44,7 @@ export function Header({ variant = "sticky", className }: HeaderProps) {
         <div className="flex items-center gap-2.5">
           {/* Visibility sits on a wrapper because the button itself always sets display */}
           <div className="hidden sm:block">
-            <ButtonLink href={siteConfig.bookDemoHref} size="sm" withArrow>
+            <ButtonLink href={siteConfig.bookDemoHref} size="sm" shape="pill" withArrow>
               Book a demo
             </ButtonLink>
           </div>

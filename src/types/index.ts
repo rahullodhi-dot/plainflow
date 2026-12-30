@@ -1,5 +1,9 @@
 /** A single link in the site navigation. */
 export interface NavLink {
+  /** Shorter label for the mobile menu. Falls back to `label`. */
+  mobileLabel?: string;
+  /** Line drawing on the featured card, for links without a photo. */
+  illustration?: "consolidation";
   label: string;
   href: string;
   /** Short line under the label in a desktop dropdown, e.g. "Watch walkthroughs and explainers". */
@@ -16,12 +20,7 @@ export interface NavLink {
 export type NavIconKey =
   | "book-open"
   | "video"
-  | "help-circle"
-  | "building"
-  | "factory"
-  | "megaphone"
-  | "stethoscope"
-  | "cloud";
+  | "help-circle";
 
 /**
  * A top-level navigation item. When `children` is present the item
@@ -32,7 +31,7 @@ export interface NavItem extends NavLink {
   /**
    * "list" (default): a small panel under the item.
    * "featured": a wide panel across the header. The first child is shown as a large
-   * featured card and the rest as a two column grid. Used by the Blog menu.
+   * featured card and the rest as a two column grid. Used by Case studies and Blog.
    */
   menuStyle?: "list" | "featured";
   /** Headings for the "featured" panel. */
@@ -59,21 +58,21 @@ export interface FooterContent {
   company: FooterColumn;
   contact: {
     title: string;
-    ctaLabel: string;
-    ctaHref: string;
     email: string;
+    /** Postal address, one entry per line. */
+    address: string[];
   };
   copyright: string;
   compliance: {
     code: string;
     text: string;
   };
-  /** Company profiles shown as icon links under the brand text. */
+  /** Company profiles shown with their icons in the "Get in touch" column. */
   social: SocialLink[];
 }
 
 /** Social networks the footer has an icon for. */
-export type SocialIconKey = "linkedin" | "youtube";
+export type SocialIconKey = "linkedin" | "instagram" | "youtube";
 
 /** A link to one of Plainflow's social profiles. */
 export interface SocialLink {
@@ -231,9 +230,6 @@ export interface FounderVideoContent {
     src: string;
     poster: string;
     posterAlt: string;
-    /** Title of the talk, shown under the player with a small live dot. */
-    title: string;
-    durationLabel: string;
     ariaLabel: string;
   };
   founder: {
@@ -243,7 +239,6 @@ export interface FounderVideoContent {
     /** The founder's own page; the name and photo link there. */
     profileHref: string;
     watchAction: string;
-    bookLabel: string;
   };
 }
 
@@ -252,39 +247,37 @@ export interface NameBandContent {
   eyebrow: string;
   /** Each entry is one line on desktop; phones run them together. */
   titleLines: string[];
-  description: string;
+  /** What each half of the name means. The word is shown in bold in front of the text. */
+  meanings: { word: string; text: string }[];
+  /** Decorative background photo. */
+  image: string;
 }
 
 /** The founder's own page (/about/naveen-agnihotri). */
 export interface FounderProfileContent {
-  metadata: { title: string; description: string };
-  /** Small link back to the About page above the profile. */
-  backLink: { label: string; href: string };
+  metadata: {
+    title: string;
+    description: string;
+  };
+  homeLink: { label: string; href: string };
   eyebrow: string;
   name: { lead: string; highlight: string };
   role: string;
-  /** One entry per paragraph, all shown. */
-  bio: string[];
+  /** Opening paragraph beside the portrait. */
+  intro: string;
+  storyTitle: string;
+  /** The rest of the bio, one labelled row per chapter. */
+  story: FounderStoryRow[];
   photo: { src: string; alt: string; width: number; height: number };
-  /** Short credential chips, e.g. universities. */
   credentials: string[];
-  ctaLabel: string;
 }
 
-/** A single case study preview item on the homepage. */
-export interface HomeCaseStudyItem {
-  id: string;
-  tag: string;
-  title: string;
-  description: string;
-  quote: string;
-  href: string;
-  image: string;
-  imageAlt: string;
-  badge?: string;
-  liveBadge?: boolean;
-  stats?: { value: string | number; label: string }[];
-  pills?: string[];
+/** One chapter of the founder's bio. */
+export interface FounderStoryRow {
+  label: string;
+  text: string;
+  /** Company names inside the text that are shown in bold. */
+  companies?: string[];
 }
 
 /** A numbered reason card in the homepage "Why Plainflow" section. */
@@ -307,31 +300,38 @@ export interface WhyPlainflowContent {
   cards: WhyPlainflowCard[];
 }
 
-/** Dark band for advisory firms, just above the closing call to action on the homepage. */
+/** Light banner for advisory firms, just above the closing call to action on the homepage. */
 export interface AdvisoryBandContent {
-  eyebrow: string;
   title: string;
   description: string;
   ctaLabel: string;
 }
 
-/** Content for the case studies preview section on the homepage. */
-export interface HomeCaseStudiesContent {
-  eyebrow: string;
-  /** Two lines on tablet and desktop; the highlighted word ends the second line. */
-  title: {
-    firstLine: string;
-    secondLine: string;
-    highlight: string;
-    end: string;
-  };
+/** One customer result on the homepage. Customers are never named, only their sector. */
+export interface HomeResult {
+  sector: string;
+  value: string;
+  label: string;
   description: string;
-  /** Button shown under the description while the story cards are hidden. */
-  cta: { label: string; href: string };
-  /** False shows only the header and button, until clients approve their stories. */
-  showStories: boolean;
-  featured: HomeCaseStudyItem;
-  items: [HomeCaseStudyItem, HomeCaseStudyItem];
+  href: string;
+}
+
+/** Three customer results under the homepage hero. */
+export interface HomeResultsContent {
+  eyebrow: string;
+  title: string;
+  readLabel: string;
+  allLink: { label: string; href: string };
+  /** Keep exactly 3: desktop shows them as one row. */
+  items: [HomeResult, HomeResult, HomeResult];
+}
+
+/** The single customer quote on the homepage. */
+export interface HomeQuoteContent {
+  quote: string;
+  role: string;
+  sector: string;
+  link: { label: string; href: string };
 }
 
 /** A single FAQ item with question and answer. */
@@ -373,12 +373,6 @@ export interface FaqPageContent {
   };
   topicsLabel: string;
   emptyState: string;
-  supportCard: {
-    title: string;
-    description: string;
-    buttonLabel: string;
-    buttonHref: string;
-  };
   categories: FaqCategory[];
 }
 
@@ -391,7 +385,10 @@ export interface VideoLibraryItem {
   titleHighlight: string;
   titleEnd?: string;
   topic: string;
-  number: string;
+  /** Cover of the card. Every video has its own. */
+  image: string;
+  /** True when the topic, title and play icon are already part of the cover artwork. */
+  titleInImage?: boolean;
   desktopDriveId: string;
   mobileDriveId: string;
 }
@@ -457,19 +454,18 @@ export interface VideosPageContent {
   videos: VideoLibraryItem[];
 }
 
+/** Link from a page's FAQ section to the full FAQ page. */
+export interface FaqMoreLinkContent {
+  label: string;
+  href: string;
+}
+
 /** FAQ section content on the homepage. */
 export interface HomeFaqContent {
   eyebrow: string;
   title: string;
   subtitle: string;
-  card: {
-    title: string;
-    description: string;
-    buttonLabel?: string;
-    buttonHref?: string;
-    allQuestionsLabel: string;
-    allQuestionsHref: string;
-  };
+  moreLink: FaqMoreLinkContent;
   items: FaqItem[];
 }
 
@@ -485,10 +481,6 @@ export interface ClosingCtaContent {
   };
   description: string;
   primaryCta: {
-    label: string;
-    href: string;
-  };
-  secondaryCta: {
     label: string;
     href: string;
   };
@@ -543,14 +535,11 @@ export interface SolutionsPageContent {
     title: {
       line1: string;
       line2: string;
-      line3: string;
     };
     /** One entry per paragraph under the headline. */
     description: string[];
-    cta: {
-      label: string;
-      href: string;
-    };
+    /** Bold line that points to the list of use cases. */
+    prompt: string;
     quickSolveHeading: string;
   };
   /** Label in front of the related use case links under each use case. */
@@ -581,14 +570,7 @@ export interface SolutionsPageContent {
     eyebrow: string;
     title: string;
     subtitle: string;
-    card: {
-      title: string;
-      description: string;
-      buttonLabel?: string;
-      buttonHref?: string;
-      allQuestionsLabel: string;
-      allQuestionsHref: string;
-    };
+    moreLink: FaqMoreLinkContent;
     items: FaqItem[];
   };
   cta: {
@@ -722,14 +704,7 @@ export interface CfoGuidesPageContent {
     eyebrow: string;
     title: string;
     subtitle: string;
-    card: {
-      title: string;
-      description: string;
-      buttonLabel: string;
-      buttonHref: string;
-      allQuestionsLabel: string;
-      allQuestionsHref: string;
-    };
+    moreLink: FaqMoreLinkContent;
     items: FaqItem[];
   };
 }
@@ -851,6 +826,8 @@ export interface BlogArticleDetail {
   };
   /** Id of the video on the same topic in src/data/videos.ts. Links both ways. */
   relatedVideoId?: string;
+  /** Customer story on the same subject, linked at the end of the article. */
+  relatedCaseStudy: { label: string; href: string };
   keyTakeaways: string[];
   /** Heading of the Book a demo card beside the article. */
   ctaTitle: string;
@@ -952,8 +929,10 @@ export interface BlogPageContent {
     description: string;
   };
   featured: BlogFeaturedArticle;
-  categories: string[];
   articles: BlogArticleItem[];
+  /** Line of links at the end of every article. */
+  relatedLabel: string;
+  relatedProduct: { label: string; href: string };
   /** Small heading on the video card inside articles. */
   videoCardLabel: string;
   /** "About Plainflow" box, the same under every article. */
@@ -965,13 +944,8 @@ export interface BlogPageContent {
     eyebrow: string;
     title: string;
     description: string;
-    pagesCount: number;
     coverImage: string;
     primaryCta: {
-      label: string;
-      href: string;
-    };
-    secondaryCta: {
       label: string;
       href: string;
     };
@@ -1008,30 +982,34 @@ export interface CaseStudyComparisonRow {
   after: string;
 }
 
+/** A short titled point in a case study list. */
+export interface CaseStudyPoint {
+  title: string;
+  description: string;
+}
+
 export interface CaseStudyDetail {
   /** "The impact" paragraphs, the first section of the story. */
   impact: string[];
   challengeParagraphs: string[];
-  /** The messy parts that made the work hard, shown as a list under the challenge. */
-  messyParts: string[];
+  /** What made the work hard, shown as a titled list under the challenge. */
+  messyParts: CaseStudyPoint[];
   steps: CaseStudyStep[];
   /** "What the team uncovered" paragraphs, shown after the approach. */
   uncovered: string[];
+  /** Optional titled findings listed under the uncovered paragraphs. */
+  uncoveredPoints?: CaseStudyPoint[];
   /** Before and after, one row per area of the finance operation. */
   comparison: CaseStudyComparisonRow[];
-  /** Closing banner line: how Plainflow can help a reader with the same problem. */
-  helpText: string;
+  /** Closing banner on this story's page. */
+  cta: { title: string; subtitle: string };
+  /** Blog article linked under "Keep reading". */
+  relatedArticle: { label: string; href: string };
   /** Questions about this story. Shown in place of the general case study FAQ. */
   faq: { question: string; answer: string }[];
-  outcomeStatement: string;
-  /** Keep exactly 3 in each list, in matching order: the results strip pairs them up. */
-  before: string[];
-  after: string[];
-  /** Three short oversized figures paired with `after` and `before` in the results strip. */
-  outcomeStats: [string, string, string];
-  videoTitle: string;
-  videoPoster: string;
-  videoSrc?: string;
+  /** Three or four headline results, shown as ruled columns under the hero. */
+  keyResults: { value: string; label: string }[];
+  /** Two letters shown in the round badge beside the quote. */
   customerTag: string;
 }
 
@@ -1042,13 +1020,20 @@ export interface CaseStudyItem {
   industry: string;
   /** Shown in place of the customer's name. Customers are never named on the site. */
   sector: string;
+  /** One or two word version of the sector, used in menus and card labels. */
+  shortSector: string;
+  /** One-line result used where the full heading is too long. */
+  shortTitle: string;
   heading: string;
   lead: string;
   challenge: string;
   whatPlainflowDid: string;
   quote: {
+    /** Short version for the overview page. */
     text: string;
-    speaker: string;
+    /** Complete quote for the story's own page. */
+    fullText: string;
+    /** Role only. Personal names are left out because they would identify the customer. */
     role: string;
   };
   image: string;
@@ -1064,7 +1049,6 @@ export interface CaseStudyItem {
 export interface CustomerVideoItem {
   id: string;
   title: string;
-  speaker: string;
   role: string;
   tag: string;
   poster: string;
@@ -1074,7 +1058,6 @@ export interface CustomerVideoItem {
 /** A customer quote item in the testimonials section. */
 export interface CustomerQuoteItem {
   quote: string;
-  speaker: string;
   role: string;
   tag: string;
 }
@@ -1126,32 +1109,45 @@ export interface CaseStudiesPageContent {
         };
       };
       chips: string[];
-      videoCtaLabel: string;
-      videoImages?: string[];
     };
   };
-  /** Labels for the results strip under the hero of a single case study page. */
-  resultsStrip: {
-    eyebrow: string;
-    beforeLabel: string;
-  };
+  /** Link back to the overview from a single case study page. */
+  backLabel: string;
+  /** Label above the headline results on a single case study page. */
+  keyResultsLabel: string;
   /** Section labels for the story on a single case study page, in reading order. */
   article: {
-    impact: { eyebrow: string; title: string };
-    challenge: { eyebrow: string; title: string; messyPartsLabel: string };
-    approach: { eyebrow: string; title: string };
-    uncovered: { eyebrow: string; title: string };
-    outcome: { eyebrow: string; title: string; areaLabel: string; beforeLabel: string; afterLabel: string };
-    voices: { eyebrow: string; chipLabel: string; playLabel: string };
+    impact: { eyebrow: string; title: string; railLabel: string };
+    quote: { railLabel: string };
+    challenge: { eyebrow: string; title: string; railLabel: string; messyPartsLabel: string };
+    approach: { eyebrow: string; title: string; railLabel: string; uncoveredLabel: string };
+    outcome: {
+      eyebrow: string;
+      title: string;
+      railLabel: string;
+      areaLabel: string;
+      beforeLabel: string;
+      afterLabel: string;
+    };
   };
   /** Sticky side rail on a single case study page. */
   rail: {
     title: string;
-    relatedLabel: string;
     cardTitle: string;
     cardText: string;
-    cardCta: string;
+    founder: { name: string; role: string; href: string; image: string; ariaLabel: string };
   };
+  /** The two next stories and the reading links at the end of a story. */
+  related: {
+    eyebrow: string;
+    title: string;
+    railLabel: string;
+    allLabel: string;
+    readingLabel: string;
+    solutionsLink: { label: string; href: string };
+  };
+  /** FAQ heading on a single case study page. */
+  detailFaqTitle: string;
   /** Eyebrow on the closing banner of a single case study page. Its line comes from the study. */
   detailCtaEyebrow: string;
   /** Labels used by the full customer story features. */
@@ -1178,14 +1174,7 @@ export interface CaseStudiesPageContent {
     eyebrow: string;
     title: string;
     subtitle: string;
-    card: {
-      title: string;
-      description: string;
-      buttonLabel: string;
-      buttonHref: string;
-      allQuestionsLabel: string;
-      allQuestionsHref: string;
-    };
+    moreLink: FaqMoreLinkContent;
     items: FaqItem[];
   };
   cta: {
@@ -1193,10 +1182,6 @@ export interface CaseStudiesPageContent {
     title: string;
     subtitle: string;
     primaryCta: {
-      label: string;
-      href: string;
-    };
-    secondaryCta: {
       label: string;
       href: string;
     };

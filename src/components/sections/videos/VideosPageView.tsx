@@ -9,6 +9,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { VideoCard } from "@/components/sections/videos/VideoCard";
 import { VideoPlayerDialog } from "@/components/shared/VideoPlayerDialog";
+import { PageHero, PageHeroText } from "@/components/shared/PageHero";
 import type { VideoArticleLink, VideoLibraryItem, VideosPageContent } from "@/types";
 import { FounderNameText } from "@/components/shared/FounderNameText";
 
@@ -59,57 +60,19 @@ export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-night text-white">
-        <div
-          aria-hidden="true"
-          className="animate-breathe pointer-events-none absolute -top-[18.75rem] -right-[13.75rem] size-[56.25rem] rounded-full bg-[radial-gradient(closest-side,rgba(139,0,13,0.5),transparent)]"
-        />
-        <div
-          aria-hidden="true"
-          className="animate-faq-drift pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(169,203,234,0.18)_1px,transparent_1.2px)] bg-size-[26px_26px] [-webkit-mask-image:radial-gradient(60%_80%_at_20%_50%,black,transparent)] [mask-image:radial-gradient(60%_80%_at_20%_50%,black,transparent)]"
-        />
-        <div className="absolute inset-x-0 bottom-0 z-10 h-1.5 bg-gradient-to-r from-sky-soft to-sky" />
-
-        <div className="relative mx-auto grid max-w-[90rem] grid-cols-1 items-center gap-9 px-5 pt-14 pb-14 sm:px-8 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_36.25rem] lg:gap-[4.5rem] lg:px-20 lg:pt-[4.5rem] lg:pb-[5.5rem]">
-          <div>
-            <Eyebrow
-              dashes="start"
-              dashClassName="bg-sky"
-              className="animate-fade-up text-sky-soft"
-            >
-              {content.hero.eyebrow}
-            </Eyebrow>
-            <h1 className="animate-fade-up mt-5 font-display text-[2.5rem] leading-[1.06] font-semibold tracking-[-0.03em] text-white [animation-delay:100ms] sm:text-5xl lg:mt-[1.375rem] lg:text-[4rem] lg:leading-[1.06]">
-              {content.hero.title.lead}{" "}
-              <span className="text-brand-bright">{content.hero.title.highlight}</span>
-            </h1>
-            <p className="animate-fade-up mt-5 max-w-[32.5rem] text-base leading-relaxed text-white/70 [animation-delay:200ms] sm:text-lg sm:leading-[1.6]">
-              {content.hero.description}
-            </p>
-            <div className="animate-fade-up mt-7 flex flex-wrap items-center gap-5 [animation-delay:300ms] lg:gap-6">
-              <button
-                type="button"
-                onClick={() => setActiveVideo(featuredVideo)}
-                className="group inline-flex h-13 items-center gap-2.5 rounded-xl bg-brand px-6 font-sans text-base font-semibold text-white shadow-[0_0.875rem_1.875rem_-0.875rem_rgba(139,0,13,0.9)] transition-[transform,background-color] duration-300 ease-out-expo hover:-translate-y-0.5 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-sky"
-              >
-                {content.hero.watchLabel}
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-4 transition-transform duration-500 ease-out-expo group-hover:translate-x-1"
-                />
-              </button>
-              <span className="font-mono text-xs tracking-[0.08em] text-white/60 uppercase">
-                {countLabel}
-              </span>
-            </div>
-          </div>
-
-          <Reveal delay={350} immediate className="w-full">
+      <PageHero
+        eyebrow={content.hero.eyebrow}
+        title={
+          <>
+            {content.hero.title.lead} <span className="text-brand">{content.hero.title.highlight}</span>
+          </>
+        }
+        aside={
             <button
               type="button"
               onClick={() => setActiveVideo(featuredVideo)}
               aria-label={`${content.hero.playAction}: ${featuredVideo.title}`}
-              className="group relative block aspect-video w-full overflow-hidden rounded-[1.5rem] bg-surface text-left shadow-[0_3.125rem_5.625rem_-1.875rem_rgba(0,0,0,0.7),0_0_0_1px_rgba(169,203,234,0.7),0_0_5.625rem_rgba(169,203,234,0.22)] transition-transform duration-700 ease-out-expo hover:scale-[1.015] focus-visible:outline-2 focus-visible:outline-sky"
+              className="group relative block aspect-video w-full overflow-hidden rounded-3xl bg-surface text-left transition-transform duration-700 ease-out-expo hover:scale-[1.015] focus-visible:outline-2 focus-visible:outline-sky"
             >
               {/* The image has a thin dark frame baked in, so it is scaled up slightly to crop it. */}
               <Image
@@ -122,16 +85,33 @@ export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
                 className="absolute inset-0 h-full w-full scale-[1.03] object-cover transition-transform duration-900 ease-out-expo group-hover:scale-[1.06]"
               />
             </button>
-          </Reveal>
-        </div>
-      </section>
+        }
+      >
+        <PageHeroText>{content.hero.description}</PageHeroText>
+            <div className="mt-7 flex flex-wrap items-center gap-5 lg:gap-6">
+              <button
+                type="button"
+                onClick={() => setActiveVideo(featuredVideo)}
+                className="group inline-flex h-13 items-center gap-2.5 rounded-full bg-brand px-6 font-sans text-base font-semibold text-white shadow-[0_0.875rem_1.875rem_-0.875rem_rgba(139,0,13,0.9)] transition-[transform,background-color] duration-300 ease-out-expo hover:-translate-y-0.5 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-sky"
+              >
+                {content.hero.watchLabel}
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-4 transition-transform duration-500 ease-out-expo group-hover:translate-x-1"
+                />
+              </button>
+              <span className="font-mono text-xs tracking-[0.08em] text-muted uppercase">
+                {countLabel}
+              </span>
+            </div>
+      </PageHero>
 
       <section id="library" className="bg-white pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-20 lg:pb-[6.5rem]">
         <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-20">
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end lg:gap-10">
             <div>
               <Eyebrow dashes="start">{content.library.eyebrow}</Eyebrow>
-              <h2 className="mt-4 font-display text-[1.875rem] leading-[1.12] font-semibold tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]">
+              <h2 className="heading-section mt-4 text-ink">
                 {content.library.title}
               </h2>
             </div>
@@ -165,7 +145,7 @@ export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
             {showLong && (
               <div>
                 <div className="mb-5 flex items-center gap-3.5 font-mono text-[0.8125rem] font-medium tracking-[0.1em] text-sky-deep uppercase sm:mb-6">
-                  <h3 className="font-display text-[1.375rem] font-semibold tracking-[-0.02em] text-ink sm:text-[1.625rem]">
+                  <h3 className="heading-card text-ink">
                     {content.library.longSectionTitle}
                   </h3>
                   <span>{longSectionCount}</span>
@@ -191,7 +171,7 @@ export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
             {showShort && (
               <div>
                 <div className="mb-5 flex items-center gap-3.5 font-mono text-[0.8125rem] font-medium tracking-[0.1em] text-sky-deep uppercase sm:mb-6">
-                  <h3 className="font-display text-[1.375rem] font-semibold tracking-[-0.02em] text-ink sm:text-[1.625rem]">
+                  <h3 className="heading-card text-ink">
                     {content.library.shortSectionTitle}
                   </h3>
                   <span>{shortSectionCount}</span>
@@ -231,7 +211,7 @@ export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
             className="absolute inset-0 bg-[radial-gradient(60%_120%_at_100%_0%,rgba(139,0,13,0.55),transparent_70%),linear-gradient(180deg,rgba(8,8,12,0.72),rgba(5,5,8,0.86))]"
           />
           <div className="relative max-w-[45rem]">
-            <h2 className="font-display text-[1.875rem] leading-[1.12] font-semibold tracking-[-0.025em] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+            <h2 className="heading-section">
               {content.cta.title.lead}{" "}
               <span className="text-brand-bright">{content.cta.title.highlight}</span>
             </h2>
@@ -243,7 +223,8 @@ export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
             href={content.cta.buttonHref}
             variant="primary"
             size="md"
-            className="relative flex-none rounded-[0.875rem]"
+            shape="pill"
+            className="relative flex-none"
             withArrow
           >
             {content.cta.buttonLabel}

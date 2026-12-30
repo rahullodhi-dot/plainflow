@@ -180,7 +180,7 @@ function MobileGroup({ item, onNavigate }: { item: NavItem; onNavigate: () => vo
                   onClick={onNavigate}
                   className="block py-2.5 text-[1.0625rem] font-medium text-body transition-colors hover:text-brand"
                 >
-                  {child.label}
+                  {child.mobileLabel ?? child.label}
                 </Link>
               </li>
             ))}

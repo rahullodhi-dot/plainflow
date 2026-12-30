@@ -42,7 +42,7 @@ function buildTrend(chart: number[], time: number) {
 
   return {
     d,
-    color: mixColor("#4E9FD8", "#AE1015", settle),
+    color: mixColor("#4E9FD8", "#2B6CA3", settle),
     width: 2 + 1.2 * settle,
     drawn: easeOutCubic((time - 1.8) / 1.4),
   };
@@ -127,7 +127,7 @@ export function ReportScene({ content }: ReportSceneProps) {
             key={index}
             className={cn(
               "w-8 origin-bottom animate-grow-up rounded-[0.4375rem]",
-              index === content.chart.length - 1 ? "bg-brand" : "bg-[#E2E2E6]",
+              index === content.chart.length - 1 ? "bg-sky-deep" : "bg-[#E2E2E6]",
             )}
             style={{ height: `${value * 100}%`, ...delay(1.2 + 0.12 * index) }}
           />

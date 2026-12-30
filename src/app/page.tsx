@@ -5,13 +5,10 @@ import { Header } from "@/components/layout/Header";
 import { AdvisoryBand } from "@/components/sections/home/AdvisoryBand";
 import { ClosingCta } from "@/components/sections/home/ClosingCta";
 import { Hero } from "@/components/sections/home/Hero";
-import { HomeStickyHeader } from "@/components/sections/home/HomeStickyHeader";
-// Case studies are off the homepage for now (team decision). To bring them back, uncomment
-// this import and <HomeCaseStudies /> below.
-// import { HomeCaseStudies } from "@/components/sections/home/HomeCaseStudies";
 import { HomeFaq } from "@/components/sections/home/HomeFaq";
+import { HomeQuote } from "@/components/sections/home/HomeQuote";
+import { HomeResults } from "@/components/sections/home/HomeResults";
 import { HowItWorks } from "@/components/sections/home/how-it-works/HowItWorks";
-import { HomeScrollStage } from "@/components/sections/home/scroll-zoom/HomeScrollStage";
 import { FounderVideo } from "@/components/shared/FounderVideo";
 import { WhyPlainflow } from "@/components/sections/home/WhyPlainflow";
 
@@ -24,34 +21,20 @@ export const metadata: Metadata = {
 };
 
 /**
- * Homepage.
- *
- * Phones and tablets: a normal sticky header above stacked sections.
- * Desktop: like the prototype, the header sits inside the hero and the two zoom together
- * into How it works as the visitor scrolls (see HomeScrollStage).
+ * Homepage. The order of the sections was set by the team: hero with the security strip,
+ * three customer results, what we do, why Plainflow, one quote, the founder, five questions,
+ * the advisory firm banner and the closing call to action.
  */
 export default function HomePage() {
   return (
     <>
-      <Header className="lg:hidden" />
+      <Header />
       <main id="main-content">
-        <HomeScrollStage
-          hero={
-            <>
-              <Header variant="overlay" className="hidden lg:block" />
-              <Hero />
-            </>
-          }
-          howItWorks={<HowItWorks bare />}
-        />
-        <HomeStickyHeader />
-        {/*
-          Order follows Homepage Copy v2, except How it works stays straight after the hero:
-          the desktop scroll zoom lands on it. The name band moved to About, and the founder
-          bio to his own page (/about/naveen-agnihotri).
-        */}
+        <Hero />
+        <HomeResults />
+        <HowItWorks />
         <WhyPlainflow />
-        {/* <HomeCaseStudies /> */}
+        <HomeQuote />
         <FounderVideo />
         <HomeFaq />
         <AdvisoryBand />

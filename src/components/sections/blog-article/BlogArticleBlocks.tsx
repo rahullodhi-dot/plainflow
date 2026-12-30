@@ -199,7 +199,7 @@ function CardsBlock({ block }: { block: BlockOf<"cards"> }) {
   );
 }
 
-/** Boxed list of checks with red ticks. */
+/** Boxed list of checks with green ticks. */
 function ChecklistBlock({ block }: { block: BlockOf<"checklist"> }) {
   return (
     <div className="my-7 rounded-[1.25rem] border border-sky-soft/60 bg-panel p-6">
@@ -209,7 +209,7 @@ function ChecklistBlock({ block }: { block: BlockOf<"checklist"> }) {
           <li key={item} className="flex items-center gap-3 text-sm text-ink">
             <span
               aria-hidden="true"
-              className="flex size-5.5 shrink-0 items-center justify-center rounded-md bg-brand text-white"
+              className="flex size-5.5 shrink-0 items-center justify-center rounded-md bg-success text-white"
             >
               <Check className="size-3.5 stroke-[2.5]" />
             </span>

@@ -114,7 +114,7 @@ export function CaseStudiesQuotes({ testimonials }: CaseStudiesQuotesProps) {
           <div className="mb-6 lg:mb-10 lg:flex lg:items-end lg:justify-between lg:gap-10">
             <div>
               <Eyebrow dashes="start">{eyebrow}</Eyebrow>
-              <h2 className="mt-4 lg:mt-[1.125rem] font-display text-[1.875rem] font-semibold leading-[1.16] tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+              <h2 className="heading-section mt-4 lg:mt-[1.125rem] text-ink">
                 {title}
               </h2>
               <p className="mt-2.5 font-mono text-xs tracking-[0.08em] text-[#6B6B74] uppercase lg:hidden">
@@ -165,7 +165,7 @@ export function CaseStudiesQuotes({ testimonials }: CaseStudiesQuotesProps) {
           )}
         >
           {quotes.map((q, idx) => {
-            const isDark = idx === 1;
+            const isDark = idx % 2 === 1;
 
             return (
               <Reveal key={q.tag} delay={idx * 100} className="h-full snap-start lg:min-h-80">
@@ -174,7 +174,7 @@ export function CaseStudiesQuotes({ testimonials }: CaseStudiesQuotesProps) {
                   className={`group relative flex h-full flex-col justify-between gap-7 lg:gap-10 rounded-[1.25rem] lg:rounded-3xl p-[1.75rem_1.5rem_1.5rem] lg:p-[2.25rem_2.125rem_1.875rem] transition-all duration-500 hover:-translate-y-1.5 ${
                     isDark
                       ? "bg-gradient-to-br from-[#1A1A1F] to-[#0A0A0B] text-white lg:shadow-[0_2.5rem_4.375rem_-2.5rem_rgba(10,10,14,0.7)]"
-                      : "bg-[#F7F7F8] text-ink shadow-[inset_0_0_0_1px_#EDEDEF] hover:shadow-[inset_0_0_0_1px_#EDEDEF,0_1.875rem_3.75rem_-2.5rem_rgba(10,10,11,0.4)]"
+                      : "bg-mist text-ink shadow-[inset_0_0_0_1px_#EDEDEF] hover:shadow-[inset_0_0_0_1px_#EDEDEF,0_1.875rem_3.75rem_-2.5rem_rgba(10,10,11,0.4)]"
                   }`}
                 >
                   <Spotlight isOnDark={isDark} />
@@ -210,15 +210,8 @@ export function CaseStudiesQuotes({ testimonials }: CaseStudiesQuotesProps) {
                     </span>
                     <div>
                       <p
-                        className={`font-sans text-[0.9375rem] font-semibold ${
-                          isDark ? "text-white" : "text-ink"
-                        }`}
-                      >
-                        {q.speaker}
-                      </p>
-                      <p
-                        className={`mt-0.5 font-sans text-[0.8125rem] ${
-                          isDark ? "text-white/65" : "text-[#6B6B74]"
+                        className={`font-sans text-sm font-medium ${
+                          isDark ? "text-white/80" : "text-ink"
                         }`}
                       >
                         {q.role}

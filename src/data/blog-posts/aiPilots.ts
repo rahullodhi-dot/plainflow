@@ -18,6 +18,10 @@ export const aiPilotsDetail: BlogArticleDetail = {
       "Most finance AI pilots stall because they were never tied to a specific metric, the underlying data wasn’t ready, and nobody owned the outcome after the demo. Mid-market companies ($10M–$1B in revenue) can move faster than large enterprises. Start with one measurable process, such as month-end close, and assign an owner for the result.",
   },
   relatedVideoId: "S10",
+  relatedCaseStudy: {
+    label: "Media services case study: margin reports in about 30 minutes",
+    href: "/case-studies/media-services-client-profitability",
+  },
   keyTakeaways: [
     "Few finance AI pilots reach production.",
     "They stall on metrics, data and ownership, not on the AI model.",

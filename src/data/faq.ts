@@ -1,4 +1,3 @@
-import { siteConfig } from "@/config/site";
 import type { FaqPageContent } from "@/types";
 
 /** Questions and answers shown on the full FAQ page. */
@@ -26,12 +25,6 @@ export const faqPageContent: FaqPageContent = {
   topicsLabel: "Topics",
   emptyState:
     "No question matches that yet. Ask us directly: book a 30-minute call and we’ll answer it.",
-  supportCard: {
-    title: "Still have a question?",
-    description: "Ask Naveen directly on a 30-minute call.",
-    buttonLabel: "Book a demo",
-    buttonHref: siteConfig.bookDemoHref,
-  },
   categories: [
     {
       id: "product",
@@ -65,7 +58,7 @@ export const faqPageContent: FaqPageContent = {
           number: "04",
           question: "What kind of companies is Plainflow built for?",
           answer:
-            "Multi-entity companies: groups running several legal entities, currencies or countries. One of our customers runs a single close across 36 entities in 8 countries.",
+            "Multi-entity companies: groups running several legal entities, currencies or countries. One of our customers runs a single close across 35 companies in 10 countries.",
         },
         {
           id: "agents",
@@ -146,6 +139,27 @@ export const faqPageContent: FaqPageContent = {
           answer:
             "ERP systems, spreadsheets and legacy systems, across multiple entities. If you rely on a specific system, ask on your call and we’ll confirm how it connects.",
         },
+        {
+          id: "leave",
+          number: "14",
+          question: "What if we stop working with you?",
+          answer:
+            "You keep your data, your logic and your documented process, including the exceptions that used to live in someone’s head. The agents’ rules are written down in your environment, not ours.",
+        },
+        {
+          id: "maintain",
+          number: "15",
+          question: "Who maintains it when the ERP or the accounting standard changes?",
+          answer:
+            "We do, under the maintenance contract. Rulebooks, mappings and connectors are updated, run in parallel with the current version, and approved by your team before they go live.",
+        },
+        {
+          id: "advisory",
+          number: "16",
+          question: "Can we offer Plainflow to our own clients as an advisory firm?",
+          answer:
+            "Yes. Plainflow works as the delivery partner behind advisory firms: you lead the advice, we build and run the automation, inside the client’s systems. Talk to us about how a first engagement would work.",
+        },
       ],
     },
     {
@@ -156,21 +170,21 @@ export const faqPageContent: FaqPageContent = {
       items: [
         {
           id: "results",
-          number: "14",
+          number: "17",
           question: "What results have customers seen?",
           answer:
-            "A medical device company runs one close across 36 entities in 8 countries, in days instead of weeks. A student lending platform brought consistency to messy data ingestion. An international payments company catches fraud with real-time alerts.",
+            "A real estate fund manager cut quarterly investor reporting work by 95%. A chemicals manufacturer made inventory valuation 75% faster. A media services company cut client margin reporting from days to about 30 minutes. A medical technology group reduced reporting time by 70% across 48 sets of books, and a SaaS company turned month-end close into a controlled workflow.",
         },
         {
           id: "industries",
-          number: "15",
+          number: "18",
           question: "Which industries does Plainflow work with?",
           answer:
-            "Our published stories come from healthcare, fintech lending and international payments. The common thread isn’t the industry; it’s multi-entity complexity.",
+            "Our published stories come from real estate, manufacturing, media services, medical technology and SaaS. The common thread isn’t the industry; it’s complexity: many entities, systems and exceptions.",
         },
         {
           id: "ref",
-          number: "16",
+          number: "19",
           question: "Can we speak to a Plainflow customer?",
           answer:
             "Ask on your demo call. Where we can, we’ll connect you with a customer whose structure is close to yours.",
@@ -185,20 +199,20 @@ export const faqPageContent: FaqPageContent = {
       items: [
         {
           id: "free",
-          number: "17",
+          number: "20",
           question: "Are the CFO Guides free?",
           answer: "Yes. Every CFO Guide is free to read.",
         },
         {
           id: "writer",
-          number: "18",
+          number: "21",
           question: "Who writes the guides and blog?",
           answer:
             "Plainflow’s finance team, drawing on what we see working alongside multi-entity finance teams.",
         },
         {
           id: "share",
-          number: "19",
+          number: "22",
           question: "Can I share a guide with my team?",
           answer: "Yes. Download the PDF and pass it on.",
         },

@@ -110,8 +110,8 @@ function DashboardCard({ dashboard, sources }: { dashboard: HeroDashboardContent
               key={metric.label}
               className={cn(
                 "min-w-0 rounded-[0.625rem] p-2 min-[390px]:p-2.5",
-                // The first figure leads, so it gets the brand colour
-                index === 0 ? "bg-brand text-white" : "bg-panel shadow-[inset_0_0_0_1px_#EBEBEE]",
+                // The first figure leads, so it is the dark one
+                index === 0 ? "bg-ink text-white" : "bg-panel shadow-[inset_0_0_0_1px_#EBEBEE]",
               )}
             >
               <p className={cn("text-xs", index === 0 ? "text-white/75" : "text-muted")}>{metric.label}</p>

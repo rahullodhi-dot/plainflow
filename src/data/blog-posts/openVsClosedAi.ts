@@ -19,6 +19,10 @@ export const openVsClosedAiDetail: BlogArticleDetail = {
       "Both, chosen task by task. Run open-weight models privately for routine, high-volume work like reconciliations and consolidations, so financial data stays in-house at a fixed cost. Use frontier closed models, with a person reviewing, for complex judgment calls. Decide on where the data goes and who controls the cost, not on benchmark scores.",
   },
   relatedVideoId: "S2",
+  relatedCaseStudy: {
+    label: "Manufacturing case study: inventory valuation, 75% faster",
+    href: "/case-studies/manufacturing-inventory-valuation",
+  },
   keyTakeaways: [
     "AI spend ran about 2.5x over plan this year.",
     "Open models now do most of the work on some platforms.",

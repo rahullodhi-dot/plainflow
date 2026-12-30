@@ -9,10 +9,6 @@ import type { FounderVideoContent } from "@/types";
 interface FounderVideoPlayerProps {
   video: FounderVideoContent["video"];
   founder: FounderVideoContent["founder"];
-  /** Where the "Book 30 minutes" button goes. */
-  bookHref: string;
-  /** Link the founder's name and photo to his page. Off on that page itself. */
-  linkFounder?: boolean;
 }
 
 /**
@@ -26,7 +22,7 @@ interface FounderVideoPlayerProps {
  *
  * Used inside FounderVideo.tsx on the homepage.
  */
-export function FounderVideoPlayer({ video, founder, bookHref, linkFounder = true }: FounderVideoPlayerProps) {
+export function FounderVideoPlayer({ video, founder }: FounderVideoPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -145,49 +141,24 @@ export function FounderVideoPlayer({ video, founder, bookHref, linkFounder = tru
                 type="button"
                 onClick={handlePlay}
                 aria-label={video.ariaLabel}
-                className="group/btn absolute inset-0 flex cursor-pointer flex-col items-center justify-center bg-black/20 transition-colors hover:bg-black/10 focus-visible:outline-2 focus-visible:outline-white"
-              >
-                {/* Center play icon badge */}
-                <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white/95 shadow-xl transition-all duration-300 group-hover/btn:scale-110 group-hover/btn:bg-white sm:h-20 sm:w-20">
-                  <svg
-                    viewBox="0 0 26 26"
-                    fill="none"
-                    aria-hidden="true"
-                    className="ml-1 h-7 w-7 text-brand sm:h-9 sm:w-9"
-                  >
-                    <path d="M9 5.5v15l12-7.5z" fill="currentColor" />
-                  </svg>
-                </div>
-
-                {/* Duration chip */}
-                <span className="mt-3.5 rounded-full bg-ink/75 px-3 py-1 font-mono text-xs font-medium text-white/90 backdrop-blur-md">
-                  {video.durationLabel}
-                </span>
-              </button>
+// The play icon is part of the poster image, so the button itself stays see-through
+                className="absolute inset-0 cursor-pointer transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+              />
             )}
           </div>
         </div>
       </div>
 
-      {/* Title of the talk, founder and actions. On phones and tablets they sit together in one white card. */}
+      {/* Founder and the watch link. On phones and tablets they sit together in one white card. */}
       <div
         className={
           "mt-5 rounded-[1.25rem] bg-white p-4.5 text-left shadow-[0_0_0_1px_#E7E7EA,0_1.25rem_2.5rem_-1.75rem_rgba(10,10,14,0.45)] " +
           "lg:mt-0 lg:rounded-none lg:bg-transparent lg:p-0 lg:shadow-none"
         }
       >
-        <p className="flex items-start gap-2.5 text-left text-sm leading-[1.45] text-body lg:mt-5 lg:items-center">
-          <span aria-hidden="true" className="relative mt-1.5 flex size-2 flex-none lg:mt-0">
-            <span className="animate-pulse-live absolute inline-flex size-full rounded-full bg-brand opacity-75" />
-            <span className="relative inline-flex size-2 rounded-full bg-brand" />
-          </span>
-          {video.title}
-        </p>
-
-        {/* Founder info and actions below the title */}
-        <div className="mt-4 flex flex-col gap-4 border-t border-line pt-4 text-left sm:flex-row sm:items-center sm:justify-between sm:gap-6 lg:mt-3.5 lg:border-t-0 lg:pt-0">
-          {/* The name and photo lead to the founder's page, except on that page */}
-          <FounderIdentity href={linkFounder ? founder.profileHref : undefined}>
+                <div className="flex flex-col gap-4 text-left sm:flex-row sm:items-center sm:justify-between sm:gap-6 lg:mt-4">
+          {/* The name and photo lead to the founder's page */}
+          <FounderIdentity href={founder.profileHref}>
             <div className="relative h-11 w-11 flex-none overflow-hidden rounded-full ring-2 ring-brand shadow-sm ring-offset-2 ring-offset-white">
               <Image
                 src={founder.avatar}
@@ -207,7 +178,7 @@ export function FounderVideoPlayer({ video, founder, bookHref, linkFounder = tru
             </div>
           </FounderIdentity>
 
-          {/* Phones: two full width buttons. Tablet and desktop: a text link and a pill. */}
+          {/* Full width button on phones, a text link from tablet up */}
           <div className="grid gap-2.5 text-sm sm:flex sm:flex-wrap sm:items-center sm:gap-5.5">
             <button
               type="button"
@@ -220,12 +191,6 @@ export function FounderVideoPlayer({ video, founder, bookHref, linkFounder = tru
               {founder.watchAction}
               <span aria-hidden="true">→</span>
             </button>
-            <Link
-              href={bookHref}
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand px-4.5 py-2 text-center font-semibold text-white shadow-[0_0.75rem_1.5rem_-0.75rem_rgba(139,0,13,0.7)] transition-colors hover:bg-brand-hover sm:min-h-10 sm:shadow-none"
-            >
-              {founder.bookLabel}
-            </Link>
           </div>
         </div>
       </div>
@@ -233,12 +198,10 @@ export function FounderVideoPlayer({ video, founder, bookHref, linkFounder = tru
   );
 }
 
-/** Wraps the founder's photo and name: a link when there is somewhere to go, else a plain row. */
-function FounderIdentity({ href, children }: { href?: string; children: ReactNode }) {
-  const className = "group flex items-center gap-3.5";
-  if (!href) return <div className={className}>{children}</div>;
+/** Links the founder's photo and name to the founder page. */
+function FounderIdentity({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className={className}>
+    <Link href={href} className="group flex items-center gap-3.5">
       {children}
     </Link>
   );

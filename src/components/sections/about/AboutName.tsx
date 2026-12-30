@@ -1,41 +1,48 @@
-import { Fragment } from "react";
+import Image from "next/image";
 
 import { Reveal } from "@/components/ui/Reveal";
 import type { NameBandContent } from "@/types";
 
 /**
- * Blue gradient band that explains the name ("Plain first. Then flow.").
+ * Dark blue band that explains the name ("Plain first. Then flow."), over flowing lines.
  * Sits on the About page after the story. Text comes from aboutContent.name in src/data/about.ts.
  */
 export function AboutName({ content }: { content: NameBandContent }) {
-  const { eyebrow, titleLines, description } = content;
+  const { eyebrow, titleLines, meanings, image } = content;
 
   return (
     <section aria-labelledby="name-band-title" className="bg-white pb-16 sm:pb-20 lg:pb-24">
-      <div className="mx-auto max-w-240 px-5 sm:px-10 lg:max-w-360 lg:px-20">
+      <div className="mx-auto max-w-360 px-5 sm:px-8 lg:px-20">
         <Reveal>
-          <div
-            className={
-              "grid gap-4 rounded-[1.375rem] bg-linear-135 from-sky-soft to-sky p-7 text-[#111111] " +
-              "sm:p-10 lg:gap-5 lg:rounded-[1.75rem] lg:px-18 lg:py-16"
-            }
-          >
-            <div>
-              <p className="font-mono text-xs font-medium tracking-[0.08em] uppercase">{eyebrow}</p>
+          <div className="relative flex min-h-120 flex-col overflow-hidden rounded-[1.375rem] bg-[#0B2341] p-7 text-white sm:p-10 lg:rounded-[1.75rem] lg:px-16 lg:pt-15 lg:pb-14">
+            <Image src={image} alt="" fill sizes="(min-width: 1440px) 80rem, 100vw" className="object-cover object-right" />
+            {/* Keeps the text readable where the lines run behind it on small screens */}
+            <div aria-hidden="true" className="absolute inset-0 bg-[#0B2341]/60 lg:hidden" />
+
+            <div className="relative flex flex-1 flex-col">
+              <p className="font-mono text-xs font-medium tracking-[0.08em] text-sky-soft uppercase">{eyebrow}</p>
               <h2
                 id="name-band-title"
-                className="mt-3.5 font-display text-[1.875rem] leading-[1.12] font-semibold tracking-[-0.02em] sm:text-4xl lg:mt-5 lg:text-[2.75rem] lg:leading-[1.12] lg:tracking-[-0.025em]"
+                className="heading-section mt-4.5"
               >
-                {titleLines.map((line, index) => (
-                  <Fragment key={line}>
-                    {index > 0 && <br className="hidden lg:inline" />}
-                    {index > 0 && <span className="lg:hidden"> </span>}
+                {titleLines.map((line) => (
+                  <span key={line} className="block">
                     {line}
-                  </Fragment>
+                  </span>
                 ))}
               </h2>
+
+              <div className="mt-auto grid gap-6 pt-10 sm:grid-cols-2 lg:max-w-150 lg:gap-10">
+                {meanings.map((meaning) => (
+                  <p
+                    key={meaning.word}
+                    className="border-t border-sky-soft/35 pt-4 text-base leading-[1.6] text-white/82"
+                  >
+                    <strong className="font-semibold text-white">{meaning.word}</strong> {meaning.text}
+                  </p>
+                ))}
+              </div>
             </div>
-            <p className="max-w-160 text-base leading-[1.65] sm:text-[1.0625rem]">{description}</p>
           </div>
         </Reveal>
       </div>

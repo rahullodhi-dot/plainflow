@@ -19,7 +19,7 @@ interface CaseStudiesCtaProps {
  * and CaseStudy.dc.html / CaseStudyR.dc.html (variant="detail").
  */
 export function CaseStudiesCta({ cta, variant = "index" }: CaseStudiesCtaProps) {
-  const { eyebrow, title, subtitle, primaryCta, secondaryCta } = cta;
+  const { eyebrow, title, subtitle, primaryCta } = cta;
   const isDetail = variant === "detail";
 
   if (isDetail) {
@@ -30,7 +30,7 @@ export function CaseStudiesCta({ cta, variant = "index" }: CaseStudiesCtaProps) 
             <div className="relative overflow-hidden contain-paint rounded-3xl px-[1.375rem] py-14 text-center text-white lg:rounded-[2rem] lg:px-15 lg:py-[6.875rem] lg:shadow-[0_2.5rem_5rem_-2.5rem_rgba(10,10,14,0.6)]">
               {/* Background photo */}
               <Image
-                src="/images/closing-cta-bg.webp"
+                src="/images/case-studies/real-estate-fund.jpg"
                 alt=""
                 fill
                 className="object-cover"
@@ -54,7 +54,7 @@ export function CaseStudiesCta({ cta, variant = "index" }: CaseStudiesCtaProps) 
                   </Eyebrow>
                 </div>
 
-                <h2 className="mt-4 font-display text-[1.875rem] leading-[1.15] font-semibold tracking-[-0.025em] text-white lg:mt-[1.375rem] lg:text-[3.25rem] lg:leading-[1.12]">
+                <h2 className="heading-section mt-4 text-white lg:mt-[1.375rem]">
                   {title}
                 </h2>
 
@@ -69,13 +69,6 @@ export function CaseStudiesCta({ cta, variant = "index" }: CaseStudiesCtaProps) 
                   >
                     <span>{primaryCta.label}</span>
                     <ArrowRight className="h-4 w-4" />
-                  </Link>
-
-                  <Link
-                    href={secondaryCta.href}
-                    className="inline-flex h-[2.875rem] items-center justify-center rounded-full bg-transparent px-5 font-sans text-sm font-semibold text-white shadow-[inset_0_0_0_1.5px_rgba(255,255,255,0.4)] transition-all hover:-translate-y-0.5 hover:bg-white/[0.08] lg:h-[3.25rem] lg:px-[1.625rem] lg:text-[0.9375rem] lg:shadow-[inset_0_0_0_1.5px_rgba(255,255,255,0.35)]"
-                  >
-                    {secondaryCta.label}
                   </Link>
                 </div>
               </div>
@@ -121,7 +114,7 @@ export function CaseStudiesCta({ cta, variant = "index" }: CaseStudiesCtaProps) 
                 </Eyebrow>
               </div>
 
-              <h2 className="mx-auto mt-4 lg:mt-5 max-w-[32.5rem] lg:max-w-[47.5rem] font-display text-[1.875rem] font-semibold leading-[1.18] tracking-[-0.02em] text-white lg:text-[3.25rem] lg:leading-[1.14]">
+              <h2 className="heading-section mx-auto mt-4 lg:mt-5 max-w-[32.5rem] lg:max-w-[47.5rem] text-white">
                 {title}
               </h2>
 
@@ -136,13 +129,6 @@ export function CaseStudiesCta({ cta, variant = "index" }: CaseStudiesCtaProps) 
                 >
                   <span>{primaryCta.label}</span>
                   <ArrowRight className="h-4 w-4" />
-                </Link>
-
-                <Link
-                  href={secondaryCta.href}
-                  className="inline-flex h-[3.25rem] items-center justify-center rounded-[0.875rem] lg:rounded-full bg-transparent px-6 lg:px-[1.625rem] font-sans text-base lg:text-[0.9375rem] font-semibold text-white shadow-[inset_0_0_0_1.5px_rgba(255,255,255,0.35)] transition-all hover:bg-white/[0.08] hover:-translate-y-0.5"
-                >
-                  {secondaryCta.label}
                 </Link>
               </div>
             </div>

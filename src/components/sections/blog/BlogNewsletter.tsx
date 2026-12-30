@@ -11,6 +11,7 @@ interface BlogNewsletterProps {
   newsletter: BlogPageContent["newsletter"];
 }
 
+/** Monthly newsletter signup, on /blog and under every article. */
 export function BlogNewsletter({ newsletter }: BlogNewsletterProps) {
   const { eyebrow, title, description, privacyNote, buttonLabel, successMessage } = newsletter;
   const [email, setEmail] = useState("");
@@ -27,7 +28,7 @@ export function BlogNewsletter({ newsletter }: BlogNewsletterProps) {
     <section className="bg-white pb-16 lg:pb-28">
       <div className="mx-auto max-w-[60rem] lg:max-w-[90rem] px-5 sm:px-10 lg:px-20">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[1.5rem] lg:rounded-[1.75rem] bg-gradient-to-b from-[#F7F7F8] to-[#F1F1F3] p-[1.75rem_1.375rem] sm:p-10 lg:py-14 lg:px-16 shadow-[inset_0_0_0_1px_#E7E7EA]">
+          <div className="relative overflow-hidden rounded-[1.5rem] lg:rounded-[1.75rem] bg-mist p-[1.75rem_1.375rem] sm:p-10 lg:py-14 lg:px-16 shadow-[inset_0_0_0_1px_var(--color-mist-line)]">
             {/* Ambient Red Glow in corner */}
             <div
               aria-hidden="true"
@@ -37,15 +38,15 @@ export function BlogNewsletter({ newsletter }: BlogNewsletterProps) {
             <div className="relative grid grid-cols-1 items-center gap-[1.125rem] lg:grid-cols-[minmax(0,1fr)_32.5rem] lg:gap-16">
               {/* Left Column: Heading & Description */}
               <div>
-                <Eyebrow dashes="start" dashClassName="bg-sky" className="text-sky-dark">
+                <Eyebrow dashes="start" dashClassName="bg-sky">
                   {eyebrow}
                 </Eyebrow>
 
-                <h2 className="mt-3 lg:mt-4 font-display text-2xl font-semibold leading-[1.3] tracking-tight text-ink lg:text-4xl lg:leading-[1.2]">
+                <h2 className="heading-section mt-3 lg:mt-4 text-ink">
                   {title}
                 </h2>
 
-                <p className="mt-2.5 lg:mt-3.5 max-w-[30rem] font-sans text-[0.9375rem] lg:text-base leading-[1.6] text-[#4A4A52]">
+                <p className="mt-2.5 lg:mt-3.5 max-w-[30rem] font-sans text-[0.9375rem] lg:text-base leading-[1.6] text-body">
                   {description}
                 </p>
               </div>

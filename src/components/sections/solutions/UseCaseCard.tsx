@@ -72,11 +72,11 @@ export function UseCaseCard({ useCase, index, related, relatedLabel }: UseCaseCa
                 {useCase.tag}
               </p>
 
-              <h2 className="mt-4 font-display text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.02em] text-ink [text-wrap:balance] lg:text-[2.75rem]">
+              <h2 className="heading-section mt-4 text-ink [text-wrap:balance]">
                 {useCase.heading}
               </h2>
 
-              <p className="mt-3.5 max-w-[32.5rem] font-sans text-base leading-[1.6] text-[#4A4A52] lg:mt-4.5 lg:text-[1.125rem]">
+              <p className="mt-3.5 max-w-[32.5rem] font-sans text-base leading-[1.6] text-body lg:mt-4.5 lg:text-[1.125rem]">
                 {useCase.description}
               </p>
 
@@ -88,7 +88,7 @@ export function UseCaseCard({ useCase, index, related, relatedLabel }: UseCaseCa
                   >
                     <Check
                       aria-hidden="true"
-                      className="size-4 flex-none stroke-[2.6] text-brand"
+                      className="size-4 flex-none stroke-[2.6] text-success"
                     />
                     <span>{step}</span>
                   </li>
@@ -98,7 +98,7 @@ export function UseCaseCard({ useCase, index, related, relatedLabel }: UseCaseCa
               {useCase.outcome && (
                 <Link
                   href={useCase.outcome.linkHref}
-                  className="group mt-5.5 inline-flex items-center gap-2.5 font-sans text-[0.9375rem] font-semibold text-brand transition-colors hover:text-brand-hover lg:mt-7"
+                  className="group mt-5.5 inline-flex items-center gap-2.5 font-sans text-base font-semibold text-brand transition-colors hover:text-brand-hover lg:mt-7"
                 >
                   <span>{useCase.outcome.linkText}</span>
                   <ArrowRight

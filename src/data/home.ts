@@ -7,8 +7,9 @@ import type {
   HeroDashboardContent,
   HeroFlowItem,
   HeroProofContent,
-  HomeCaseStudiesContent,
   HomeFaqContent,
+  HomeQuoteContent,
+  HomeResultsContent,
   HowItWorksContent,
   WhyPlainflowContent,
 } from "@/types";
@@ -20,13 +21,13 @@ import type {
 export const heroContent = {
   eyebrow: "AI for multi-entity finance teams",
   title: {
-    lead: "One close across every entity, ERP and",
-    highlight: "spreadsheet.",
+    lead: "Your business moved on.",
+    highlight: "Your finance software didn’t.",
   },
   description:
     "Plainflow builds AI agents that consolidate, reconcile and report across the ERPs, entities and spreadsheets in your group. They run inside your own cloud, and every figure traces back to the source transaction.",
   secondaryCta: {
-    label: "See how it works",
+    label: "See what we do",
     href: "#how-it-works",
   },
   /** Screen reader description of the laptop diagram, which is otherwise decorative. */
@@ -102,7 +103,7 @@ export const heroProof: HeroProofContent = {
  * so the numbers always add up when one of them changes.
  */
 export const howItWorksContent: HowItWorksContent = {
-  eyebrow: "How it works",
+  eyebrow: "What we do",
   title: { lead: "Three steps. None of them is", highlight: "“replace your ERP.”", end: "" },
   subtitle:
     "Before anything is built, an accountant on our team writes down how your finance team really works, exceptions and workarounds included. Then the three steps below run on the systems you already have.",
@@ -111,7 +112,7 @@ export const howItWorksContent: HowItWorksContent = {
       number: "01",
       title: "Connect",
       description:
-        "We read from your ERPs, spreadsheets and bank files where they sit. Nothing to migrate. No connector for your ERP? Its own export is enough to start.",
+        "We read from your ERPs, spreadsheets and bank files where they sit. Nothing to migrate. No connector? Its own export is enough to start.",
       caption: "Many sources in. One traced view out.",
     },
     {
@@ -125,7 +126,7 @@ export const howItWorksContent: HowItWorksContent = {
       number: "03",
       title: "Report",
       description:
-        "Statements, disclosures and management reports come from the same traced data. Click any group number and drill down to the entity transaction behind it.",
+        "Statements, disclosures and management packets come from the same traced data. Click any group number to drill down to the entity transaction.",
       caption: "One clean set of numbers for management and the board.",
     },
   ],
@@ -207,12 +208,11 @@ export const whyPlainflowContent: WhyPlainflowContent = {
   ],
 };
 
-/** Band for advisory firms, placed just above the closing call to action. */
+/** Banner for advisory firms, under the homepage questions. */
 export const advisoryBandContent: AdvisoryBandContent = {
-  eyebrow: "For advisory firms",
-  title: "We build what you recommend.",
+  title: "Are you an advisory firm?",
   description:
-    "You advise on how finance should run. Plainflow builds the automation that makes it run that way every month, inside the client’s own systems, documented and auditable.",
+    "You recommend how finance should run. We build the automation that makes it run that way, inside your client’s own systems.",
   ctaLabel: "Talk partnership",
 };
 
@@ -230,10 +230,8 @@ export const founderVideoContent: FounderVideoContent = {
     "Naveen Agnihotri, Founder and CEO of Plainflow, talks about AI, finance teams and the real work of the close. Short talks, in plain words.",
   video: {
     src: "/videos/founder-message.mp4",
-    poster: "/images/founder-video-poster.webp",
+    poster: "/images/founder-video-poster.jpg",
     posterAlt: "Not just your SOP: how your finance actually works, a talk by Naveen Agnihotri",
-    title: "Not just your SOP: how your finance actually works",
-    durationLabel: "Watch · 0:35",
     ariaLabel: "Play the talk by Naveen Agnihotri",
   },
   founder: {
@@ -242,86 +240,61 @@ export const founderVideoContent: FounderVideoContent = {
     avatar: "/images/naveen-agnihotri.jpg",
     profileHref: founderPageHref,
     watchAction: "Watch the talk",
-    bookLabel: "Book 30 minutes with Naveen",
   },
 };
 
 /**
- * Case studies preview section on the homepage.
+ * Three customer results, straight under the hero. The figures come from the published
+ * case studies (src/data/caseStudies.ts), so change them there as well.
  */
-export const homeCaseStudiesContent: HomeCaseStudiesContent = {
-  eyebrow: "Case studies",
-  title: {
-    firstLine: "What changed for groups",
-    secondLine: "like",
-    highlight: "yours",
-    end: ".",
-  },
-  description:
-    "Case studies coming soon. We'll add anonymised stories here once each client has approved them.",
-  cta: { label: "Book a demo", href: siteConfig.bookDemoHref },
-  // The cards stay hidden until each client approves their story. Set to true to show them.
-  showStories: false,
-  featured: {
-    id: "medical-device",
-    tag: "Healthcare · IPO",
-    title: "Medical device company",
-    description:
-      "Automated consolidation across every entity, cutting reporting time and cost ahead of an IPO.",
-    quote: "“Plainflow streamlined management reporting across divisions and countries.”",
-    href: "/case-studies/medical-device",
-    image: "/images/case-study-medical.webp",
-    imageAlt: "Operating room medical technology",
-    stats: [
-      { value: "36", label: "entities" },
-      { value: "8", label: "countries" },
-    ],
-    pills: ["Consolidated", "Weeks → days"],
-  },
+export const homeResultsContent: HomeResultsContent = {
+  eyebrow: "Customer results",
+  title: "What changed for finance teams like yours.",
+  readLabel: "Read the story",
+  allLink: { label: "All case studies", href: "/case-studies" },
   items: [
     {
-      id: "student-lending",
-      tag: "Fintech · Lending",
-      title: "Student lending platform",
-      description:
-        "AI agents consolidate data from multiple streams, adding consistency, visibility and alerts.",
-      quote: "“Bring clarity to our messy data ingestion systems.”",
-      href: "/case-studies/student-lending",
-      image: "/images/case-study-lending.webp",
-      imageAlt: "Student using financial technology platform",
-      badge: "Consistency",
+      sector: "Medical technology group",
+      value: "70%",
+      label: "faster financial reporting",
+      description: "Consolidation automated across 35 companies in 10 countries, without replacing existing systems.",
+      href: "/case-studies/medtech-multi-entity-consolidation",
     },
     {
-      id: "international-payments",
-      tag: "Payments · Risk",
-      title: "International payments company",
-      description:
-        "Risk and fraud models plus AI agents monitor activity in real time and raise alerts.",
-      quote: "“Rapidly curb rampant fraud.”",
-      href: "/case-studies/international-payments",
-      image: "/images/case-study-payments.webp",
-      imageAlt: "Security operations center risk dashboard",
-      badge: "Real-time alerts",
-      liveBadge: true,
+      sector: "Real estate fund manager",
+      value: "95%",
+      label: "less Excel work",
+      description: "Quarterly investor reports prepared automatically, with every figure traceable to its source.",
+      href: "/case-studies/real-estate-fund-reporting",
+    },
+    {
+      sector: "Specialty chemicals manufacturer",
+      value: "75%",
+      label: "faster inventory valuation",
+      description: "Valuation and management reporting automated on top of the ERP the team already uses.",
+      href: "/case-studies/manufacturing-inventory-valuation",
     },
   ],
 };
 
+/** One customer quote, taken from the media services case study. */
+export const homeQuoteContent: HomeQuoteContent = {
+  quote:
+    "The real value Plainflow has brought is the consistency and visibility to finance processes across our global offices, from country to country and client to client.",
+  role: "Chief Financial Officer",
+  sector: "Media services company",
+  link: { label: "Read the media services story", href: "/case-studies/media-services-client-profitability" },
+};
+
 /**
- * Brand statement banner and FAQ section for the homepage.
+ * FAQ section on the homepage. Only the five questions that come up first; the full
+ * list lives on /faq (src/data/faq.ts).
  */
 export const homeFaqContent: HomeFaqContent = {
   eyebrow: "FAQ",
   title: "Questions we hear in the first meeting.",
   subtitle: "Short answers here. Longer ones on a call.",
-  card: {
-    title: "Bring your messiest process",
-    description: "Come to a 30-minute call with Naveen.",
-    buttonLabel: "Book a demo",
-    buttonHref: siteConfig.bookDemoHref,
-    allQuestionsLabel: "All questions →",
-    allQuestionsHref: "/faq",
-  },
+  moreLink: { label: "See all questions", href: "/faq" },
   items: [
     {
       id: "what",
@@ -331,74 +304,32 @@ export const homeFaqContent: HomeFaqContent = {
         "Plainflow builds AI agents that consolidate, reconcile and report across the ERPs, spreadsheets and entities of a multi-entity group. They run inside your cloud and handle the exceptions your written procedure never mentions. An accountant on our team owns every figure.",
     },
     {
-      id: "who",
-      number: "02",
-      question: "Who is Plainflow for?",
-      answer:
-        "Finance teams in groups with many entities: PE-backed companies, businesses integrating an acquisition, and advisory firms that want to deliver automation as part of their work.",
-    },
-    {
       id: "diff",
-      number: "03",
+      number: "02",
       question: "How is Plainflow different from other finance automation tools?",
       answer:
         "Most tools automate the written procedure. Finance also runs on the exceptions nobody wrote down, so we capture those first and then automate them. And close-management tools manage the close; we do the accounting inside it: the workings, the statements, the disclosures. If you already use one, the two can sit side by side.",
     },
     {
       id: "erp",
-      number: "04",
+      number: "03",
       question: "Do we have to replace our ERP?",
       answer:
         "No. We work with the ERPs you have. There are pre-built connectors for SAP, NetSuite, Dynamics, Tally and others, and where there is no connector your ERP’s own export is enough to start.",
     },
     {
       id: "data",
-      number: "05",
+      number: "04",
       question: "Where does our data live?",
       answer:
         "In your environment. The agents run inside your cloud and are read-only by default. Anything written back goes through an approval gate, with a full audit trail.",
     },
     {
-      id: "halluc",
-      number: "06",
-      question: "Does the AI make up numbers?",
-      answer:
-        "No. No number is generated. Every figure is computed from source transactions and traces back to them. If it can’t be traced, it isn’t published.",
-    },
-    {
-      id: "soc2",
-      number: "07",
-      question: "Is Plainflow SOC 2 compliant?",
-      answer:
-        "Yes. Plainflow is SOC 2 Type II compliant. The agents run in your cloud, are read-only by default, and every write-back is approved and logged.",
-    },
-    {
       id: "time",
-      number: "08",
+      number: "05",
       question: "How long until we see results?",
       answer:
         "It depends on how many entities and systems you run. We map that with you on the first call.",
-    },
-    {
-      id: "leave",
-      number: "09",
-      question: "What if we stop working with you?",
-      answer:
-        "You keep your data, your logic and your documented process, including the exceptions that used to live in someone’s head. The agents’ rules are written down in your environment, not ours.",
-    },
-    {
-      id: "maintain",
-      number: "10",
-      question: "Who maintains it when the ERP or the accounting standard changes?",
-      answer:
-        "We do, under the maintenance contract. Rulebooks, mappings and connectors are updated, run in parallel with the current version, and approved by your team before they go live.",
-    },
-    {
-      id: "advisory",
-      number: "11",
-      question: "Can we offer Plainflow to our own clients as an advisory firm?",
-      answer:
-        "Yes. Plainflow works as the delivery partner behind advisory firms: you lead the advice, we build and run the automation, inside the client’s systems. Talk to us about how a first engagement would work.",
     },
   ],
 };
@@ -407,6 +338,7 @@ export const homeFaqContent: HomeFaqContent = {
  * Closing call-to-action section on the homepage.
  */
 export const closingCtaContent: ClosingCtaContent = {
+  eyebrow: "Get started",
   title: {
     lead: "Bring us your hardest",
     badge: "close",
@@ -417,10 +349,6 @@ export const closingCtaContent: ClosingCtaContent = {
   primaryCta: {
     label: "Book a demo",
     href: siteConfig.bookDemoHref,
-  },
-  secondaryCta: {
-    label: "Write to info@plainflow.ai",
-    href: "mailto:info@plainflow.ai",
   },
 };
 

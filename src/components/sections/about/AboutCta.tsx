@@ -30,7 +30,7 @@ export function AboutCta({ cta }: AboutCtaProps) {
                 {eyebrow}
               </Eyebrow>
 
-              <h2 className="mt-5 font-display text-3xl font-semibold tracking-[-0.02em] text-white sm:text-4xl lg:text-[3.25rem] lg:leading-[1.12]">
+              <h2 className="heading-section mt-5 text-white">
                 {title}
               </h2>
 

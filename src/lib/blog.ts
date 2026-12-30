@@ -14,11 +14,6 @@ export const gridArticles: PublishedArticle[] = blogContent.articles.filter(isPu
 /** Every article with its own page, in reading order. The featured one comes first. */
 export const publishedArticles: PublishedArticle[] = [blogContent.featured, ...gridArticles];
 
-/** Filter tabs for the grid. Topics with no published article are left out. */
-export const gridCategories: string[] = blogContent.categories.filter(
-  (category) => category === "All" || gridArticles.some((article) => article.category === category),
-);
-
 /** Number of different topics across all published articles. */
 export const topicCount = new Set(publishedArticles.map((article) => article.category)).size;
 

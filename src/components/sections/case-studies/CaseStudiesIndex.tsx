@@ -23,7 +23,7 @@ export function CaseStudiesIndex({ stories, studies }: CaseStudiesIndexProps) {
       <div className="mx-auto max-w-240 px-5 sm:px-10 lg:max-w-360 lg:px-20">
         <Reveal>
           <Eyebrow dashes="start">{eyebrow}</Eyebrow>
-          <h2 className="mt-4 font-display text-[1.875rem] leading-[1.16] font-semibold tracking-[-0.02em] text-ink sm:text-4xl lg:mt-5 lg:text-[2.75rem] lg:leading-[1.12]">
+          <h2 className="heading-section mt-4 text-ink lg:mt-5">
             {title}
           </h2>
         </Reveal>
@@ -65,7 +65,7 @@ export function CaseStudiesIndex({ stories, studies }: CaseStudiesIndexProps) {
                   <p className="font-mono text-xs tracking-[0.08em] text-muted uppercase">
                     {study.sector}
                   </p>
-                  <h3 className="mt-2.5 font-display text-[1.375rem] leading-tight font-semibold tracking-[-0.015em] text-balance text-ink lg:mt-3 lg:text-2xl">
+                  <h3 className="mt-2.5 heading-card text-balance text-ink lg:mt-3">
                     {study.heading}
                   </h3>
 

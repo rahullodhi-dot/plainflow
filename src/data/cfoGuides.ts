@@ -1,4 +1,3 @@
-import { siteConfig } from "@/config/site";
 import type { CfoGuidesPageContent } from "@/types";
 
 /**
@@ -16,8 +15,8 @@ export const cfoGuidesContent: CfoGuidesPageContent = {
   hero: {
     eyebrow: "Resources · CFO Guides",
     title: {
-      lead: "Clear thinking for",
-      highlight: "complex finance.",
+      lead: "Clear thinking for complex",
+      highlight: "finance.",
     },
     description:
       "Practical guides for finance leaders bringing AI into a multi-entity close. Choose the right stack, question every partner, and keep a close you can defend.",
@@ -120,7 +119,7 @@ export const cfoGuidesContent: CfoGuidesPageContent = {
     fields: {
       firstName: { label: "First name", placeholder: "First name" },
       lastName: { label: "Last name", placeholder: "Last name" },
-      email: { label: "Work email", placeholder: "you@company.com" },
+      email: { label: "Work email", placeholder: "Work email" },
       company: { label: "Company", placeholder: "Company name" },
       improve: {
         label: "What would you like to improve?",
@@ -164,14 +163,7 @@ export const cfoGuidesContent: CfoGuidesPageContent = {
     title: "Straight answers.",
     subtitle:
       "If it can’t be traced, it isn’t published. That goes for our answers too.",
-    card: {
-      title: "Still have a question?",
-      description: "Ask Naveen directly on a 30-minute call.",
-      buttonLabel: "Book a demo",
-      buttonHref: siteConfig.bookDemoHref,
-      allQuestionsLabel: "All questions →",
-      allQuestionsHref: "/faq",
-    },
+    moreLink: { label: "See all questions", href: "/faq" },
     items: [
       {
         id: "free",

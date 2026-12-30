@@ -33,7 +33,7 @@ export function CustomerVoices({ voices }: CustomerVoicesProps) {
           <div className="flex flex-col gap-3.5 lg:gap-4 mb-6 lg:mb-8">
             <div>
               <Eyebrow dashes="start">{eyebrow}</Eyebrow>
-              <h2 className="mt-4 lg:mt-5 max-w-[45rem] font-display text-[1.875rem] font-semibold leading-[1.16] tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+              <h2 className="heading-section mt-4 lg:mt-5 max-w-[45rem] text-ink">
                 {title}
               </h2>
             </div>
@@ -77,7 +77,6 @@ export function CustomerVoices({ voices }: CustomerVoicesProps) {
 
               {/* Bottom Speaker Info */}
               <div className="absolute left-5 bottom-[1.125rem] lg:left-14 lg:bottom-11 text-white">
-                <p className="text-[0.9375rem] lg:text-[1.0625rem] font-semibold">{featured.speaker}</p>
                 <p className="mt-1 lg:mt-1.5 font-mono text-xs tracking-[0.06em] lg:tracking-[0.08em] text-white/70 uppercase">
                   {featured.role}
                 </p>
@@ -127,9 +126,6 @@ export function CustomerVoices({ voices }: CustomerVoicesProps) {
                       {v.tag}
                     </span>
                     <div className="min-w-0">
-                      <p className="font-sans text-sm font-semibold text-ink">
-                        {v.speaker}
-                      </p>
                       <p className="truncate font-sans text-[0.8125rem] text-[#6B6B74]">
                         {v.role}
                       </p>

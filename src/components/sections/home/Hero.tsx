@@ -25,8 +25,8 @@ export function Hero() {
       className={
         // Phones read left aligned like an editorial page; tablet and desktop are centred
         "relative overflow-hidden px-5 pt-10 pb-2 text-left sm:px-10 sm:pt-14 sm:text-center lg:overflow-visible " +
-        // Desktop height is the 828px design scaled by --hero-fit, so the page below follows directly
-        "lg:h-[calc(51.75rem*var(--hero-fit))] lg:px-20 lg:pt-0 lg:pb-0"
+        // Desktop height is the 914px design scaled by --hero-fit, so the page below follows directly
+        "lg:h-[calc(57.125rem*var(--hero-fit))] lg:px-20 lg:pt-0 lg:pb-0"
       }
     >
       {/* Mobile and tablet background: soft blue dot grid that fades out at the edges */}
@@ -52,10 +52,7 @@ export function Hero() {
 
         <h1
           id="hero-title"
-          className={
-            "mt-4 animate-fade-up text-[2.5rem] leading-[1.08] font-semibold tracking-[-0.03em] text-ink [animation-delay:120ms] sm:leading-[1.18] sm:tracking-[-0.015em] lg:animate-none " +
-            "sm:text-[3.75rem] lg:mt-4 lg:text-[2.875rem] lg:leading-[1.12] lg:tracking-[-0.02em] lg:whitespace-nowrap"
-          }
+          className="heading-home mt-4 animate-fade-up text-ink [animation-delay:120ms] lg:animate-none"
         >
           {/*
             Desktop entrance: the line rises from behind a mask.
@@ -63,7 +60,7 @@ export function Hero() {
           */}
           <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
             <span className="block lg:animate-line-rise lg:[animation-delay:350ms]">
-              {title.lead} <span className="text-brand">{title.highlight}</span>
+              {title.lead} <span className="block text-brand">{title.highlight}</span>
             </span>
           </span>
         </h1>

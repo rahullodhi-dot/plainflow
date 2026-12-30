@@ -1,12 +1,7 @@
 import {
   BookOpen,
-  Building2,
   CircleHelp,
-  Cloud,
-  Factory,
-  Megaphone,
   SquarePlay,
-  Stethoscope,
   type LucideIcon,
 } from "lucide-react";
 
@@ -17,9 +12,4 @@ export const navIcons: Record<NavIconKey, LucideIcon> = {
   "book-open": BookOpen,
   video: SquarePlay,
   "help-circle": CircleHelp,
-  building: Building2,
-  factory: Factory,
-  megaphone: Megaphone,
-  stethoscope: Stethoscope,
-  cloud: Cloud,
 };

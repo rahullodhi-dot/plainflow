@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import Link from "next/link";
 
 import { formatSectionNumber, type PublishedArticle } from "@/lib/blog";
 import type { BlogPageContent, VideoLibraryItem, VideosPageContent } from "@/types";
@@ -14,6 +15,8 @@ interface BlogArticleProseProps {
   video?: VideoLibraryItem;
   videoCardLabel: string;
   playerLabels: VideosPageContent["player"];
+  relatedLabel: BlogPageContent["relatedLabel"];
+  relatedProduct: BlogPageContent["relatedProduct"];
 }
 
 /**
@@ -28,18 +31,28 @@ export function BlogArticleProse({
   video,
   videoCardLabel,
   playerLabels,
+  relatedLabel,
+  relatedProduct,
 }: BlogArticleProseProps) {
-  const { shortAnswer, leadParagraphs, sections, faqs, sources, sourcesCheckedDate, tags } =
-    article.detail;
+  const {
+    shortAnswer,
+    leadParagraphs,
+    sections,
+    faqs,
+    sources,
+    sourcesCheckedDate,
+    tags,
+    relatedCaseStudy,
+  } = article.detail;
 
   return (
     <article className="min-w-0 text-ink">
       {/* Short answer */}
-      <div className="rounded-[1.5rem] border border-[#BFD6EA] bg-[#F7F7F8] p-6 sm:px-9 sm:py-8">
+      <div className="rounded-[1.5rem] border border-[#BFD6EA] bg-mist p-6 sm:px-9 sm:py-8">
         <p className="font-mono text-xs font-medium tracking-[0.1em] text-sky-deep uppercase">
           The short answer
         </p>
-        <p className="mt-3.5 font-sans text-base leading-[1.65] text-[#27272A] sm:text-[1.125rem]">
+        <p className="mt-3.5 font-sans text-base leading-[1.65] text-ink sm:text-[1.125rem]">
           {shortAnswer.question && (
             <strong className="font-semibold text-ink">{shortAnswer.question} </strong>
           )}
@@ -97,9 +110,9 @@ export function BlogArticleProse({
       </section>
 
       {/* Sources */}
-      <div className="mt-14 rounded-[1.375rem] border border-[#D6E6F4] bg-[#F7F7F8] p-6 sm:px-8 sm:py-7">
+      <div className="mt-14 rounded-[1.375rem] border border-[#D6E6F4] bg-mist p-6 sm:px-8 sm:py-7">
         <p className="font-sans text-sm font-bold text-ink">Sources</p>
-        <ol className="mt-2.5 list-inside list-decimal space-y-2 font-sans text-[0.9375rem] leading-[1.6] text-[#27272A]">
+        <ol className="mt-2.5 list-inside list-decimal space-y-2 font-sans text-[0.9375rem] leading-[1.6] text-ink">
           {sources.map(({ source, date, href }) => (
             <li key={source}>
               {href ? (
@@ -107,7 +120,7 @@ export function BlogArticleProse({
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-[#27272A] underline decoration-sky-soft underline-offset-2 hover:text-brand"
+                  className="font-medium text-ink underline decoration-sky-soft underline-offset-2 hover:text-brand"
                 >
                   {source}
                 </a>
@@ -124,6 +137,18 @@ export function BlogArticleProse({
         </p>
       </div>
 
+      {/* Customer story on the same subject, and the product page */}
+      <p className="mt-8 text-base leading-[1.6] text-body">
+        {relatedLabel}{" "}
+        <Link href={relatedCaseStudy.href} className="font-semibold text-brand underline-offset-4 hover:underline">
+          {relatedCaseStudy.label}
+        </Link>{" "}
+        ·{" "}
+        <Link href={relatedProduct.href} className="font-semibold text-brand underline-offset-4 hover:underline">
+          {relatedProduct.label}
+        </Link>
+      </p>
+
       {/* Topics */}
       <ul className="mt-6 flex flex-wrap gap-2">
         {tags.map((tag) => (
@@ -137,9 +162,9 @@ export function BlogArticleProse({
       </ul>
 
       {/* About Plainflow */}
-      <div className="mt-8 rounded-[1.125rem] border border-line bg-[#F7F7F8] p-6 sm:px-8 sm:py-7">
+      <div className="mt-8 rounded-[1.125rem] border border-line bg-mist p-6 sm:px-8 sm:py-7">
         <p className="font-sans text-[1.0625rem] font-semibold text-ink">{aboutCompany.title}</p>
-        <p className="mt-2.5 font-sans text-base leading-[1.7] text-[#52525B]">{aboutCompany.text}</p>
+        <p className="mt-2.5 font-sans text-base leading-[1.7] text-body">{aboutCompany.text}</p>
       </div>
 
       <BlogArticleAuthor article={article} />
@@ -152,7 +177,7 @@ function SectionHeading({ id, index, title }: { id: string; index: number; title
   return (
     <h2
       id={id}
-      className="mt-14 scroll-mt-25 font-display text-2xl font-semibold leading-[1.25] tracking-[-0.015em] text-ink sm:text-[2rem]"
+      className="mt-14 scroll-mt-25 font-display text-2xl font-semibold leading-[1.25] tracking-[-0.015em] text-ink sm:text-[1.75rem]"
     >
       <span className="mr-2.5 text-brand">{formatSectionNumber(index)}</span>
       {title}

@@ -58,14 +58,6 @@ export const blogContent: BlogPageContent = {
     author: blogAuthors.naveen,
     detail: openVsClosedAiDetail,
   },
-  categories: [
-    "All",
-    "Close",
-    "Consolidation",
-    "Reporting",
-    "AI in finance",
-    "Product updates",
-  ],
   // Articles without a `detail` are not written yet. They stay hidden until one is added.
   // The published ones follow the reading order the content team set, after the featured
   // article above (see publishedArticles in src/lib/blog.ts).
@@ -249,6 +241,8 @@ export const blogContent: BlogPageContent = {
       author: blogAuthors.team,
     },
   ],
+  relatedLabel: "Related:",
+  relatedProduct: { label: "Product & Solutions", href: "/product-and-solutions" },
   videoCardLabel: "Watch the video",
   aboutCompany: {
     title: "About Plainflow",
@@ -256,29 +250,21 @@ export const blogContent: BlogPageContent = {
   },
   guideBand: {
     eyebrow: "From CFO Guides",
-    title: "Want the long version?",
+    title: "A free 13-page guide to the new AI finance stack.",
     description:
-      "Our field guide on designing the new AI finance stack goes deeper: 13 pages, free to download.",
-    pagesCount: 13,
+      "Open or closed, vendor-hosted or private: how to choose what each finance workload needs.",
     coverImage: "/images/cfo-guides/ai-finance-stack.webp",
     primaryCta: {
       label: "Get the free guide",
-      href: "/cfo-guides",
-    },
-    secondaryCta: {
-      label: "Browse CFO Guides",
       href: "/cfo-guides",
     },
   },
   newsletter: {
     eyebrow: "The CFO brief",
     title: "The best of the blog, monthly.",
-    description:
-      "One email a month with our most useful articles on the close, consolidation and reporting. No noise.",
+    description: "One useful email a month. No noise.",
     privacyNote: "Unsubscribe any time. We never share your email.",
     buttonLabel: "Subscribe",
     successMessage: "You're subscribed. Look out for the next brief.",
   },
 };
-
-

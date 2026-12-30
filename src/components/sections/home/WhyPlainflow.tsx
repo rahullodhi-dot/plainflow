@@ -20,23 +20,17 @@ export function WhyPlainflow() {
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-line" />
 
       <div className="mx-auto max-w-240 px-5 sm:px-10 lg:max-w-360 lg:px-20">
-        {/* Eyebrow, heading and intro stacked on the left */}
+        {/* Eyebrow and heading on the left, intro beside them on desktop */}
         <Reveal>
-          <div>
+          <div className="lg:flex lg:items-end lg:justify-between lg:gap-20">
             <div>
               <Eyebrow dashes="start">{eyebrow}</Eyebrow>
-              <h2
-                id="why-title"
-                className={
-                  "mt-3.5 max-w-180 font-display text-[1.875rem] leading-[1.2] font-semibold tracking-[-0.01em] text-balance text-ink " +
-                  "sm:text-4xl lg:mt-5 lg:text-[2.75rem] lg:leading-[1.12] lg:tracking-[-0.015em]"
-                }
-              >
+              <h2 id="why-title" className="heading-section mt-3.5 max-w-180 text-balance text-ink lg:mt-5">
                 {title.lead} <span className="text-brand">{title.highlight}</span>
                 {title.end}
               </h2>
             </div>
-            <p className="mt-3.5 max-w-140 text-base leading-[1.6] text-body sm:text-[1.0625rem] lg:mt-4 lg:max-w-160 lg:leading-[1.65]">
+            <p className="mt-3.5 max-w-140 text-base leading-[1.6] text-body sm:text-[1.0625rem] lg:mt-0 lg:w-115 lg:flex-none lg:leading-[1.65]">
               {description}
             </p>
           </div>
@@ -107,7 +101,7 @@ function WhyCard({ card, number }: WhyCardProps) {
       <h3 className="font-display text-[1.1875rem] leading-[1.25] font-semibold text-ink lg:text-xl">
         {card.title}
       </h3>
-      <p className="mt-2 text-[0.9375rem] leading-[1.6] text-body lg:mt-2.5">{card.description}</p>
+      <p className="mt-2 text-base leading-[1.6] text-body lg:mt-2.5">{card.description}</p>
     </article>
   );
 }

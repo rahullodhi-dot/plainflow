@@ -125,7 +125,7 @@ function MetricCard({ metric, index, progress }: { metric: DashboardMetric; inde
 }
 
 // Four equal segments around the donut; the small gap between them is 25 - 23.2
-const DONUT_SEGMENTS = ["#4E9FD8", "#4E9FD8", "#9AA6BF", "#AE1015"];
+const DONUT_SEGMENTS = ["#4E9FD8", "#4E9FD8", "#9AA6BF", "#2B6CA3"];
 const SEGMENT_SHARE = 100 / DONUT_SEGMENTS.length;
 const SEGMENT_LENGTH = SEGMENT_SHARE - 1.8;
 

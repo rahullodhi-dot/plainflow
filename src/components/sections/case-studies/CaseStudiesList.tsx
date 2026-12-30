@@ -13,7 +13,7 @@ interface CaseStudiesListProps {
  */
 export function CaseStudiesList({ studies, storyLabel, readStoryLabel }: CaseStudiesListProps) {
   return (
-    <div className="bg-white pt-14 lg:pt-[5.5rem]">
+    <div id="stories" className="scroll-mt-18 bg-white pt-14 lg:pt-[5.5rem]">
       {studies.map((study, index) => (
         <CaseStudyCard
           key={study.id}

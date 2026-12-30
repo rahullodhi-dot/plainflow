@@ -10,6 +10,7 @@ interface BlogArticleRelatedProps {
   relatedArticles: BlogArticleItem[];
 }
 
+/** Three more articles under a blog article. */
 export function BlogArticleRelated({ relatedArticles }: BlogArticleRelatedProps) {
   if (relatedArticles.length === 0) return null;
 
@@ -19,16 +20,16 @@ export function BlogArticleRelated({ relatedArticles }: BlogArticleRelatedProps)
         <Reveal>
           <div className="flex items-center justify-between">
             <div>
-              <Eyebrow dashes="start" dashClassName="bg-sky" className="text-sky-dark">
+              <Eyebrow dashes="start" dashClassName="bg-sky">
                 Related articles
               </Eyebrow>
-              <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl lg:text-4xl">
+              <h2 className="heading-section mt-3 text-ink">
                 Keep reading.
               </h2>
             </div>
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 font-sans text-xs font-semibold text-brand hover:text-brand-hover"
+              className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-brand sm:text-base hover:text-brand-hover"
             >
               <span>View all articles</span>
               <ArrowRight className="h-3.5 w-3.5" />

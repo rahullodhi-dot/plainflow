@@ -10,9 +10,9 @@ interface BlogGuideBandProps {
   guideBand: BlogPageContent["guideBand"];
 }
 
+/** Dark band on /blog that links to the free CFO guide. */
 export function BlogGuideBand({ guideBand }: BlogGuideBandProps) {
-  const { eyebrow, title, description, coverImage, primaryCta, secondaryCta } =
-    guideBand;
+  const { eyebrow, title, description, coverImage, primaryCta } = guideBand;
 
   return (
     <section className="bg-white pb-14 lg:pb-24">
@@ -52,9 +52,9 @@ export function BlogGuideBand({ guideBand }: BlogGuideBandProps) {
                     {eyebrow}
                   </Eyebrow>
 
-                  <h3 className="mt-3 lg:mt-4 font-display text-2xl font-semibold leading-[1.25] tracking-[-0.015em] text-white lg:text-[2rem]">
+                  <h2 className="heading-section mt-3 lg:mt-4 text-white">
                     {title}
-                  </h3>
+                  </h2>
 
                   <p className="mt-2 lg:mt-3 max-w-[35rem] font-sans text-[0.9375rem] lg:text-base leading-[1.6] text-white/72">
                     {description}
@@ -63,20 +63,13 @@ export function BlogGuideBand({ guideBand }: BlogGuideBandProps) {
               </div>
 
               {/* Right Column: Actions */}
-              <div className="flex flex-col gap-2.5 sm:flex-row lg:flex-col lg:gap-3 shrink-0">
+              <div className="flex flex-col gap-2.5 shrink-0">
                 <Link
                   href={primaryCta.href}
                   className="inline-flex h-[3.25rem] items-center justify-center gap-2.5 rounded-[0.875rem] lg:rounded-full bg-brand px-6 lg:px-[1.625rem] font-sans text-base lg:text-[0.9375rem] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(179,18,30,0.75)] lg:shadow-[0_18px_36px_-14px_rgba(179,18,30,0.75)] transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
                 >
                   <span>{primaryCta.label}</span>
                   <ArrowRight className="h-4 w-4" />
-                </Link>
-
-                <Link
-                  href={secondaryCta.href}
-                  className="inline-flex h-[3.25rem] items-center justify-center rounded-[0.875rem] lg:rounded-full border-0 shadow-[inset_0_0_0_1.5px_rgba(255,255,255,0.35)] px-6 lg:px-[1.625rem] font-sans text-base lg:text-[0.9375rem] font-semibold text-white transition-all hover:bg-white/[0.08] hover:-translate-y-0.5"
-                >
-                  {secondaryCta.label}
                 </Link>
               </div>
             </div>

@@ -70,7 +70,7 @@ export function SolutionsPillars({ pillars }: SolutionsPillarsProps) {
               {pillars.eyebrow}
             </Eyebrow>
 
-            <h2 className="mt-3.5 font-display text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.02em] text-white sm:text-4xl lg:mt-4.5 lg:text-[2.75rem] lg:leading-[1.1]">
+            <h2 className="heading-section mt-3.5 text-white lg:mt-4.5">
               {pillars.title.lead}
               <span className="text-brand-bright">{pillars.title.highlight}</span>
             </h2>
@@ -186,7 +186,7 @@ export function SolutionsPillars({ pillars }: SolutionsPillarsProps) {
                             className="flex items-center gap-2.5 text-[0.8125rem] font-medium text-white/85 lg:gap-3 lg:text-sm"
                           >
                             <span
-                              className={`flex size-6.5 flex-none items-center justify-center rounded-full bg-brand text-white motion-safe:animate-[hpK_12s_cubic-bezier(0.34,1.56,0.64,1)_infinite_both] ${CONTROL_BADGE_DELAYS[checkIdx] ?? ""}`}
+                              className={`flex size-6.5 flex-none items-center justify-center rounded-full bg-success text-white motion-safe:animate-[hpK_12s_cubic-bezier(0.34,1.56,0.64,1)_infinite_both] ${CONTROL_BADGE_DELAYS[checkIdx] ?? ""}`}
                             >
                               <Check
                                 pathLength={1}
@@ -200,7 +200,7 @@ export function SolutionsPillars({ pillars }: SolutionsPillarsProps) {
                     )}
                   </div>
 
-                  <h3 className="font-display text-[1.625rem] leading-[1.15] font-semibold tracking-[-0.02em] text-white sm:text-[1.75rem] lg:text-[2rem]">
+                  <h3 className="heading-card text-white">
                     {item.title}
                   </h3>
                   <p className="mt-3 font-sans text-base font-semibold leading-[1.5] text-white">

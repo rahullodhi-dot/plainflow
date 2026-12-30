@@ -18,6 +18,10 @@ export const slowCloseDetail: BlogArticleDetail = {
       "A slow close rarely shows up as a line item. It shows up as decisions made on stale numbers, acquisitions that take quarters to integrate, controllers doing data entry, and slower sale processes. Mid-market finance teams are often underinvested because a finance upgrade has a less visible return than a new production line. The talent shortage and AI expectations are changing that math.",
   },
   relatedVideoId: "S8",
+  relatedCaseStudy: {
+    label: "SaaS case study: month-end close, under control",
+    href: "/case-studies/saas-month-end-close",
+  },
   keyTakeaways: [
     "The cost of a slow close is real but rarely a line item.",
     "Finance is underinvested because its return is harder to see.",

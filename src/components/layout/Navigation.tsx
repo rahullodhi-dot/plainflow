@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import type { NavItem, NavLink } from "@/types";
 
+import { ConsolidationFlow } from "./ConsolidationFlow";
 import { navIcons } from "./navIcons";
 
 interface NavigationProps {
@@ -12,7 +13,7 @@ interface NavigationProps {
 }
 
 const linkClasses =
-  "relative py-2 text-[0.9375rem] font-medium text-ink-soft transition-colors duration-300 hover:text-brand";
+  "relative py-2 text-base font-medium text-ink-soft transition-colors duration-300 hover:text-brand";
 
 /*
   Shared show and hide behaviour for every dropdown panel. The panel opens on hover and
@@ -39,7 +40,7 @@ const itemHoverClasses =
  */
 export function Navigation({ items }: NavigationProps) {
   return (
-    <nav aria-label="Primary" className="hidden items-center gap-10 self-stretch lg:flex">
+    <nav aria-label="Primary" className="hidden items-center gap-9 self-stretch lg:flex">
       {items.map((item) =>
         item.children ? (
           <NavDropdown key={item.label} item={item} />
@@ -73,43 +74,25 @@ function NavDropdown({ item }: { item: NavItem }) {
         )}
       >
         {item.label}
-        <ChevronDown
+        <svg
           aria-hidden="true"
-          strokeWidth={2.4}
-          className="size-3 transition-transform duration-500 ease-out-expo group-hover:rotate-180 group-has-focus-visible:rotate-180"
-        />
+          viewBox="0 0 8 6"
+          className="ml-0.5 h-1.25 w-1.75 fill-current transition-transform duration-500 ease-out-expo group-hover:rotate-180 group-has-focus-visible:rotate-180"
+        >
+          <path d="M0 0.5h8L4 5.5z" />
+        </svg>
       </Link>
 
-      {isFeatured ? <FeaturedPanel item={item} /> : <ListPanel links={item.children ?? []} />}
+      {isFeatured ? <FeaturedPanel item={item} /> : <ListPanel item={item} />}
     </div>
   );
 }
 
-/** Small panel under the trigger. Links with an icon get a richer row with a description. */
-function ListPanel({ links }: { links: NavLink[] }) {
-  const hasIcons = links.some((link) => link.icon);
-
+/** Small panel under the trigger, one row per link. Used by Resources. */
+function ListPanel({ item }: { item: NavItem }) {
   return (
-    <div
-      className={cn(
-        panelClasses,
-        "flex flex-col gap-1",
-        hasIcons ? "-left-40 w-105 rounded-2xl p-3" : "-left-4.5 min-w-47.5 rounded-[0.875rem] p-2",
-      )}
-    >
-      {links.map((link) =>
-        link.icon ? (
-          <IconLink key={link.href} link={link} />
-        ) : (
-          <Link
-            key={link.href}
-            href={link.href}
-            className="block whitespace-nowrap rounded-[0.5625rem] px-3 py-2.5 text-[0.9375rem] font-medium text-ink-soft transition-colors duration-400 ease-out-expo hover:bg-surface hover:text-brand focus-visible:bg-surface focus-visible:text-brand"
-          >
-            {link.label}
-          </Link>
-        ),
-      )}
+    <div className={cn(panelClasses, "-left-40 flex w-105 flex-col gap-1 rounded-2xl p-3")}>
+      {item.children?.map((link) => <IconLink key={link.href} link={link} />)}
     </div>
   );
 }
@@ -136,19 +119,20 @@ function IconLink({ link }: { link: NavLink }) {
 }
 
 /**
- * Wide Blog panel: the first link as a large red featured card, the others in a two
- * column grid, and a "View all" link underneath.
+ * Wide panel for Case studies and Blog: the first link as a large red featured card with
+ * a photo or a line drawing, the others in a two column grid, and a "View all" link
+ * underneath. It reaches past the page margin so the card text lines up with the logo.
  */
 function FeaturedPanel({ item }: { item: NavItem }) {
   const [featured, ...others] = item.children ?? [];
   if (!featured) return null;
 
   return (
-    <div className={cn(panelClasses, "inset-x-20 overflow-hidden rounded-2xl")}>
-      <div className="grid grid-cols-[25rem_minmax(0,1fr)]">
+    <div className={cn(panelClasses, "inset-x-10 overflow-hidden rounded-2xl")}>
+      <div className="grid grid-cols-[27.5rem_minmax(0,1fr)]">
         <Link
           href={featured.href}
-          className="group/featured relative flex flex-col justify-between gap-12 overflow-hidden bg-brand p-10 text-white transition-colors duration-400 hover:bg-brand-hover"
+          className="group/featured relative flex flex-col justify-between gap-7 overflow-hidden bg-[#7A000B] p-10 text-white transition-colors duration-400 hover:bg-brand"
         >
           {featured.image && (
             <>
@@ -156,7 +140,7 @@ function FeaturedPanel({ item }: { item: NavItem }) {
                 src={featured.image}
                 alt=""
                 fill
-                sizes="25rem"
+                sizes="27.5rem"
                 className="object-cover object-[60%_30%] transition-transform duration-1200 ease-out-expo group-hover/featured:scale-105"
               />
               <span
@@ -168,9 +152,14 @@ function FeaturedPanel({ item }: { item: NavItem }) {
           <span className="relative z-10 font-mono text-xs font-medium tracking-[0.12em] uppercase text-white/85">
             {item.menuLabels?.featured}
           </span>
-          <span className="relative z-10 flex flex-col gap-5">
+          {featured.illustration === "consolidation" && <ConsolidationFlow className="w-full" />}
+          <span className="relative z-10 flex flex-col">
+            {featured.category && <span className="mb-3 text-sm font-medium">{featured.category}</span>}
             <span className="font-display text-[2.125rem] leading-[1.2] font-semibold">{featured.label}</span>
-            <span className="inline-flex items-center gap-2.5 text-[0.9375rem] font-medium">
+            {featured.description && (
+              <span className="mt-4 max-w-70 text-[0.9375rem] leading-normal">{featured.description}</span>
+            )}
+            <span className="mt-5 inline-flex items-center gap-2.5 text-[0.9375rem] font-semibold">
               {item.menuLabels?.featuredCta}
               <ArrowRight
                 aria-hidden="true"
@@ -180,7 +169,7 @@ function FeaturedPanel({ item }: { item: NavItem }) {
           </span>
         </Link>
 
-        <div className="flex flex-col gap-4 p-8 pb-6">
+        <div className="flex flex-col gap-4 p-10 pb-7">
           <p className="px-4 font-mono text-xs font-medium tracking-[0.12em] uppercase text-muted">
             {item.menuLabels?.list}
           </p>
@@ -196,12 +185,13 @@ function FeaturedPanel({ item }: { item: NavItem }) {
                 <span className="font-display text-xl leading-[1.35] font-medium text-ink transition-colors group-hover/item:text-brand">
                   {link.label}
                 </span>
+                {link.description && <span className="text-sm leading-normal text-muted">{link.description}</span>}
               </Link>
             ))}
           </div>
 
           {item.allLink && (
-            <div className="mt-2 border-t border-line px-4 pt-5">
+            <div className="mt-auto border-t border-line px-4 pt-5">
               <Link
                 href={item.allLink.href}
                 className="group/all inline-flex min-h-8 items-center gap-2.5 text-[0.9375rem] font-semibold text-brand"

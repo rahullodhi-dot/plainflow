@@ -1,4 +1,3 @@
-import { siteConfig } from "@/config/site";
 import type { FooterContent, NavItem } from "@/types";
 
 /**
@@ -10,46 +9,54 @@ export const mainNavigation: NavItem[] = [
   {
     label: "Case studies",
     href: "/case-studies",
-    // One link per sector. Customers are never named, so labels describe the industry.
-    // Kept as plain links: importing the case study data would send it all to the browser.
+    menuStyle: "featured",
+    menuLabels: {
+      featured: "Featured story",
+      featuredCta: "Read the story",
+      list: "Customer stories",
+    },
+    // The first story is the featured card. Customers are never named, so each one shows
+    // its sector. Kept as plain links: importing the case study data would send it all
+    // to the browser.
     children: [
       {
-        label: "All case studies",
-        href: "/case-studies",
-        description: "Every customer story in one place",
-        icon: "book-open",
-      },
-      {
-        label: "Real estate",
-        href: "/case-studies/real-estate-fund-reporting",
-        description: "Quarterly investor reporting",
-        icon: "building",
-      },
-      {
-        label: "Manufacturing",
-        href: "/case-studies/manufacturing-inventory-valuation",
-        description: "Inventory valuation and cash",
-        icon: "factory",
-      },
-      {
-        label: "Media services",
-        href: "/case-studies/media-services-client-profitability",
-        description: "Payroll and client profitability",
-        icon: "megaphone",
-      },
-      {
-        label: "Medical technology",
+        label: "Consolidation across 35 companies",
+        mobileLabel: "Medical technology",
         href: "/case-studies/medtech-multi-entity-consolidation",
-        description: "Multi-entity consolidation",
-        icon: "stethoscope",
+        category: "Medical technology group",
+        description: "Financial reporting time fell by 70% across the group.",
+        illustration: "consolidation",
       },
       {
-        label: "SaaS",
+        label: "75% faster inventory valuation",
+        mobileLabel: "Manufacturing",
+        href: "/case-studies/manufacturing-inventory-valuation",
+        category: "Manufacturing",
+        description: "Without replacing the ERP",
+      },
+      {
+        label: "Margin reports in 30 minutes",
+        mobileLabel: "Media services",
+        href: "/case-studies/media-services-client-profitability",
+        category: "Media services",
+        description: "Down from three to five days",
+      },
+      {
+        label: "Investor reporting, traced to source",
+        mobileLabel: "Real estate",
+        href: "/case-studies/real-estate-fund-reporting",
+        category: "Real estate",
+        description: "Automated quarterly investor reports",
+      },
+      {
+        label: "A controlled month-end close",
+        mobileLabel: "SaaS",
         href: "/case-studies/saas-month-end-close",
-        description: "Month-end close and finance operations",
-        icon: "cloud",
+        category: "SaaS",
+        description: "Five connected finance workflows",
       },
     ],
+    allLink: { label: "View all case studies", href: "/case-studies" },
   },
   {
     label: "Resources",
@@ -92,7 +99,6 @@ export const mainNavigation: NavItem[] = [
       {
         label: "A new CFO’s first 100 days",
         href: "/blog/new-cfo-first-100-days",
-        category: "CFO role",
         image: "/images/blog/new-cfo-100-days.jpg",
       },
       { label: "The cost of a slow close", href: "/blog/cost-of-slow-month-end-close", category: "Month-end close" },
@@ -131,7 +137,7 @@ export const footerContent: FooterContent = {
   company: {
     title: "Company",
     links: [
-      { label: "How it works", href: "/#how-it-works" },
+      { label: "What we do", href: "/#how-it-works" },
       { label: "Case studies", href: "/case-studies" },
       { label: "FAQ", href: "/faq" },
       { label: "About", href: "/about" },
@@ -140,17 +146,17 @@ export const footerContent: FooterContent = {
   },
   contact: {
     title: "Get in touch",
-    ctaLabel: "Book a demo",
-    ctaHref: siteConfig.bookDemoHref,
     email: "info@plainflow.ai",
+    address: ["7701 Highway 41N,", "Evansville, IN 47725"],
   },
   copyright: "© 2026 Plainflow Solutions Pte. Ltd. Singapore.",
   compliance: {
     code: "SOC 2 Type II",
-    text: "compliant",
+    text: "compliant.",
   },
   social: [
-    { label: "Plainflow on LinkedIn", href: "https://www.linkedin.com/company/plainflow-ai/", icon: "linkedin" },
-    { label: "Plainflow on YouTube", href: "https://www.youtube.com/@PlainflowAI", icon: "youtube" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/plainflow-ai/", icon: "linkedin" },
+    { label: "Instagram", href: "https://www.instagram.com/plainflow_ai/", icon: "instagram" },
+    { label: "YouTube", href: "https://www.youtube.com/@PlainflowAI", icon: "youtube" },
   ],
 };

@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 import { FounderNameText } from "@/components/shared/FounderNameText";
-import { siteConfig } from "@/config/site";
 import type { CaseStudiesPageContent } from "@/types";
 
 export interface TocItem {
@@ -75,9 +74,9 @@ export function CaseStudyRail({ items, labels }: CaseStudyRailProps) {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={(e) => scrollToSection(e, item.id)}
-                className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[0.9375rem] transition-colors ${
+                className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-base transition-colors ${
                   isActive
-                    ? "bg-[#F1F1F3] font-semibold text-ink"
+                    ? "bg-mist font-semibold text-ink"
                     : "text-muted hover:text-ink"
                 }`}
               >
@@ -94,20 +93,30 @@ export function CaseStudyRail({ items, labels }: CaseStudyRailProps) {
         </nav>
       </div>
 
-      {/* Mini Demo Walkthrough CTA Card */}
-      <div className="mt-8 rounded-[1.25rem] bg-[#F7F7F8] p-6 shadow-[inset_0_0_0_0.0625rem_#EDEDEF]">
-        <p className="font-display text-[1.1875rem] font-semibold leading-[1.3] text-ink">
-          {labels.cardTitle}
-        </p>
+      {/* Walkthrough card. The closing banner holds the page's only Book a demo button */}
+      <div className="mt-8 rounded-[1.25rem] bg-mist p-6 shadow-[inset_0_0_0_0.0625rem_var(--color-mist-line)]">
+        <p className="font-display text-lg leading-[1.3] font-semibold text-ink">{labels.cardTitle}</p>
         <p className="mt-2 text-sm leading-[1.6] text-muted">
           <FounderNameText text={labels.cardText} />
         </p>
         <Link
-          href={siteConfig.bookDemoHref}
-          className="mt-[1.125rem] inline-flex h-[2.875rem] items-center gap-2.5 rounded-full bg-brand px-[1.625rem] font-sans text-sm font-semibold text-white shadow-[0_18px_36px_-14px_rgba(179,18,30,0.75),inset_0_1px_0_rgba(255,255,255,0.3)] transition-transform hover:-translate-y-0.5 hover:bg-brand-hover"
+          href={labels.founder.href}
+          aria-label={labels.founder.ariaLabel}
+          className="group mt-4.5 flex items-center gap-3 border-t border-mist-line pt-4.5"
         >
-          <span>{labels.cardCta}</span>
-          <ArrowRight className="h-3.5 w-3.5" />
+          <Image
+            src={labels.founder.image}
+            alt=""
+            width={44}
+            height={44}
+            className="size-11 rounded-full object-cover object-top"
+          />
+          <span>
+            <span className="block text-sm font-semibold text-ink transition-colors group-hover:text-brand">
+              {labels.founder.name}
+            </span>
+            <span className="block text-sm text-muted">{labels.founder.role}</span>
+          </span>
         </Link>
       </div>
     </aside>

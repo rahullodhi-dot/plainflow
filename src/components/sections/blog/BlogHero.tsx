@@ -1,35 +1,74 @@
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Reveal } from "@/components/ui/Reveal";
-import type { BlogPageContent } from "@/types";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+import { PageHero, PageHeroText } from "@/components/shared/PageHero";
+import { cn } from "@/lib/utils";
+import type { BlogFeaturedArticle, BlogPageContent } from "@/types";
 
 interface BlogHeroProps {
   hero: BlogPageContent["hero"];
+  featured: BlogFeaturedArticle;
 }
 
-/** Introductory heading for the /blog page. */
-export function BlogHero({ hero }: BlogHeroProps) {
+/** Top of /blog: heading on the left, the featured article on the right. */
+export function BlogHero({ hero, featured }: BlogHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-white px-5 pt-9 pb-7 sm:px-10 lg:px-20 lg:pt-16 lg:pb-12">
+    <PageHero
+      eyebrow={hero.eyebrow}
+      title={
+        <>
+          {hero.title.lead} <span className="text-brand">{hero.title.highlight}</span>
+        </>
+      }
+      aside={<FeaturedArticle featured={featured} />}
+    >
+      <PageHeroText>{hero.description}</PageHeroText>
+    </PageHero>
+  );
+}
+
+/** Featured article: a small chart card with the same bars as the article, then its title. */
+function FeaturedArticle({ featured }: { featured: BlogFeaturedArticle }) {
+  const { slug, badge, readTime, title, detail } = featured;
+  const chart = detail.hero;
+
+  return (
+    <Link href={`/blog/${slug}`} className="group block">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 [background-image:radial-gradient(rgba(78,159,216,0.34)_1px,transparent_1.2px)] [background-size:1.375rem_1.375rem] lg:[background-size:1.625rem_1.625rem] [mask-image:radial-gradient(60%_70%_at_0%_0%,#000,transparent)] lg:[mask-image:radial-gradient(55%_80%_at_0%_0%,#000,transparent_70%)]"
-      />
-
-      <div className="relative mx-auto max-w-[56.25rem]">
-        <Reveal immediate>
-          <Eyebrow dashes="start" dashClassName="bg-sky" className="text-sky-dark">
-            {hero.eyebrow}
-          </Eyebrow>
-
-          <h1 className="mt-[1.375rem] font-display text-[2.5rem] font-semibold leading-[1.1] tracking-[-0.015em] text-ink sm:text-5xl lg:text-[4rem] lg:leading-[1.12] lg:tracking-[-0.02em]">
-            {hero.title.lead} <span className="text-brand">{hero.title.highlight}</span>
-          </h1>
-
-          <p className="mt-4 max-w-[38.75rem] font-sans text-base leading-[1.6] text-body sm:text-[1.0625rem] lg:mt-6 lg:text-lg">
-            {hero.description}
-          </p>
-        </Reveal>
+        className="flex flex-col justify-between gap-8 rounded-3xl bg-[radial-gradient(70%_90%_at_100%_0%,rgba(139,0,13,0.55),transparent_70%),linear-gradient(160deg,#0C0C12,#050507)] p-6 text-white sm:p-9 lg:h-68"
+      >
+        <div className="grid grid-cols-[max-content_minmax(0,1fr)_max-content] items-center gap-3 font-mono text-xs text-white/70 lg:text-sm">
+          {chart.bars.map((bar) => (
+            <div key={bar.label} className="contents">
+              <span>{bar.label}</span>
+              <div className="h-4 rounded-md bg-white/[0.07]">
+                <span
+                  className={cn("block h-full rounded-md", bar.highlight ? "bg-brand-bright" : "bg-sky-soft")}
+                  style={{ width: `${bar.percent}%` }}
+                />
+              </div>
+              <span className={cn("text-right", bar.highlight ? "text-white" : "text-sky-soft")}>{bar.value}</span>
+            </div>
+          ))}
+        </div>
+        <p className="heading-section">
+          {chart.lead}
+          <br />
+          <span className="text-brand-bright">{chart.highlight}</span>
+        </p>
       </div>
-    </section>
+
+      <p className="mt-5 font-mono text-xs font-medium tracking-[0.08em] text-sky-deep uppercase">
+        {badge} · {readTime}
+      </p>
+      <h2 className="mt-2.5 font-display text-xl leading-[1.35] font-semibold text-ink transition-colors group-hover:text-brand">
+        {title}
+      </h2>
+      <span className="mt-3 inline-flex items-center gap-2 text-base font-semibold text-brand">
+        Read article
+        <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+      </span>
+    </Link>
   );
 }

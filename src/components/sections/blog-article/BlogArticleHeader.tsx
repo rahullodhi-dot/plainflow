@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Check, Copy } from "lucide-react";
 
+import { PageHero, PageHeroText } from "@/components/shared/PageHero";
 import type { BlogAuthor } from "@/types";
 
 interface BlogArticleHeaderProps {
@@ -18,6 +19,7 @@ interface BlogArticleHeaderProps {
   heroBannerImage?: string;
 }
 
+/** Top of a blog article: reading progress, breadcrumb, title, author, dates and share links. */
 export function BlogArticleHeader({
   category,
   title,
@@ -71,61 +73,29 @@ export function BlogArticleHeader({
         />
       </div>
 
-      <header className="relative overflow-hidden bg-white">
-        {heroBannerImage && (
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-[14.375rem] overflow-hidden sm:h-[calc(100%-2.5rem)] lg:h-[calc(100%-4.5rem)]"
+      <PageHero
+        breadcrumb={
+          <Link
+            href="/blog"
+            className="inline-flex min-h-11 items-center gap-2 font-mono text-xs font-medium tracking-[0.08em] text-muted uppercase transition-colors hover:text-brand"
           >
-            <Image
-              src={heroBannerImage}
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover motion-safe:animate-[bhDrift_26s_ease-in-out_infinite_alternate]"
-            />
-          </div>
-        )}
-
-        <div
-          className={
-            heroBannerImage
-              ? "relative mt-40 rounded-t-[1.375rem] bg-white px-5 pt-7 sm:mx-12 sm:mt-21 sm:rounded-t-[1.625rem] sm:px-10 sm:pt-9.5 lg:mx-auto lg:mt-22 lg:max-w-[62.5rem] lg:rounded-t-[1.75rem] lg:px-14 lg:pt-11"
-              : "mx-auto max-w-[90rem] px-5 pt-10 pb-10 sm:px-8 sm:pt-14 sm:pb-12 lg:px-20"
-          }
-        >
-          {/* Breadcrumbs matching prototype: "← Blog / Category" */}
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-2.5 font-mono text-xs font-medium tracking-[0.08em] uppercase text-muted"
-          >
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 text-muted transition-colors hover:text-ink"
-            >
-              <span aria-hidden="true">←</span>
-              <span>Blog</span>
-            </Link>
-            <span aria-hidden="true" className="text-[#C4C4CA]">/</span>
-            <span className="text-brand">{category}</span>
-          </nav>
-
-          {/* Article Main Headline */}
-          <div className="mt-4.5 sm:mt-6.5 max-w-[62.5rem]">
-            <h1 className="font-display text-3xl font-semibold leading-[1.14] tracking-[-0.025em] text-ink [text-wrap:balance] sm:text-4xl lg:text-[2.875rem]">
-              {title}
-            </h1>
-
-            {subtitle && (
-              <p className="mt-4 sm:mt-6 max-w-[47.5rem] font-sans text-[1.0625rem] leading-[1.6] text-body sm:text-[1.1875rem] lg:text-[1.125rem]">
-                {subtitle}
-              </p>
-            )}
-          </div>
+            <span aria-hidden="true">←</span> Blog
+          </Link>
+        }
+        eyebrow={category}
+        title={title}
+        aside={
+          heroBannerImage && (
+            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl bg-mist lg:aspect-auto lg:h-108">
+              <Image src={heroBannerImage} alt="" fill priority sizes="(max-width: 1024px) 100vw, 35rem" className="object-cover" />
+            </div>
+          )
+        }
+      >
+        {subtitle && <PageHeroText>{subtitle}</PageHeroText>}
 
           {/* Author, Date & Social Share Row */}
-          <div className="mt-6 sm:mt-9 flex flex-wrap items-center justify-between gap-4 sm:gap-6 border-y border-sky-soft/60 py-4 sm:py-5.5">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-mist-line pt-5">
             <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               {author.avatar ? (
                 <Image
@@ -157,12 +127,11 @@ export function BlogArticleHeader({
               {/* Vertical divider */}
               <span aria-hidden="true" className="hidden sm:block h-9 w-px bg-[#E4E4E7] mx-1.5" />
 
-              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs sm:text-[0.8125rem] text-muted">
-                <span>Published {date}</span>
-                <span aria-hidden="true" className="hidden sm:inline">·</span>
-                <span className="font-medium text-ink">Updated {updatedDate ?? date}</span>
-                <span aria-hidden="true" className="hidden sm:inline">·</span>
-                <span>{readTime}</span>
+              <p className="text-sm leading-[1.5] text-muted">
+                <span className="block">
+                  Published {date} · {readTime}
+                </span>
+                <span className="block font-medium text-ink">Updated {updatedDate ?? date}</span>
               </p>
             </div>
 
@@ -217,8 +186,7 @@ export function BlogArticleHeader({
               )}
             </div>
           </div>
-        </div>
-      </header>
+      </PageHero>
     </>
   );
 }

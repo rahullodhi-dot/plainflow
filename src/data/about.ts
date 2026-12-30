@@ -36,7 +36,7 @@ export const aboutContent: AboutPageContent = {
     title: "The software stopped where the complexity started.",
     paragraphs: [
       "Traditional ERPs were architected decades ago for single entities with single charts of accounts. When a business expands internationally, acquires subsidiaries, or operates across multiple ledgers, ERPs become disconnected silos. Finance teams are left bridging the gaps with fragile spreadsheets, late-night emails, and manual reconciliations.",
-      "We started Plainflow to solve this fundamental bottleneck. Instead of forcing companies through multi-year, multi-million dollar 'rip-and-replace' migrations, Plainflow sits as an intelligent orchestration layer on top of existing ledgers—harmonizing entities, eliminating intercompany balances, and translating currencies in real time.",
+      "We started Plainflow to solve this fundamental bottleneck. Instead of forcing companies through multi-year, multi-million dollar 'rip-and-replace' migrations, Plainflow sits as an orchestration layer on top of existing ledgers—harmonizing entities, eliminating intercompany balances, and translating currencies in real time.",
     ],
     founderQuote:
       "We believe financial consolidation shouldn't be an operational bottleneck that halts business velocity. Our mission is to give CFOs and controllers absolute confidence in their numbers in days, not weeks.",
@@ -50,8 +50,17 @@ export const aboutContent: AboutPageContent = {
   name: {
     eyebrow: "Our name",
     titleLines: ["Plain first.", "Then flow."],
-    description:
-      "Plain is understanding how the work really gets done: the exceptions, the workarounds and the judgment calls nobody wrote down. Flow is what happens once that is understood. The agents take the matching, chasing and re-keying, and your people keep the judgment.",
+    meanings: [
+      {
+        word: "Plain",
+        text: "is understanding how the work really gets done: the exceptions, the workarounds and the judgment calls nobody wrote down.",
+      },
+      {
+        word: "Flow",
+        text: "is what happens once that is understood. The agents take the matching, chasing and re-keying, and your people keep the judgment.",
+      },
+    ],
+    image: "/images/plain-first-waves.webp",
   },
   principles: {
     eyebrow: "Our core principles",
@@ -61,25 +70,25 @@ export const aboutContent: AboutPageContent = {
     items: [
       {
         number: "01",
-        title: "Preserve Existing Systems",
+        title: "Preserve existing systems",
         description:
           "We never demand rip-and-replace. Your team can keep using SAP, NetSuite, Oracle, QuickBooks, or Excel. Plainflow unifies them on top without disrupting daily operations.",
       },
       {
         number: "02",
-        title: "Auditability Over Black-Box AI",
+        title: "Auditability over black-box AI",
         description:
           "AI shouldn't be a magic box that produces unverifiable numbers. We make sure that every single metric, variance, and translation traces back directly to the source journal entry.",
       },
       {
         number: "03",
-        title: "Task-Specific Model Architecture",
+        title: "Task-specific model architecture",
         description:
           "We run private, open-weight models for routine high-volume data matching so financial figures never leave your perimeter, reserving frontier models with human controllers for complex judgment calls.",
       },
       {
         number: "04",
-        title: "Enterprise-Grade Reliability",
+        title: "Enterprise-grade reliability",
         description:
           "Bank-grade encryption, SOC 2 compliance, and deterministic reconciliation controls designed for IPO-ready and publicly traded enterprises.",
       },

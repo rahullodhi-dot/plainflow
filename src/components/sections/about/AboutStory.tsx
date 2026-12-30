@@ -19,15 +19,15 @@ export function AboutStory({ story }: AboutStoryProps) {
           {/* Left Column: Narrative */}
           <Reveal>
             <div>
-              <Eyebrow dashes="start" dashClassName="bg-sky" className="text-sky-dark">
+              <Eyebrow dashes="start" dashClassName="bg-sky">
                 {eyebrow}
               </Eyebrow>
 
-              <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.015em] text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
+              <h2 className="heading-section mt-4 text-ink">
                 {title}
               </h2>
 
-              <div className="mt-6 space-y-5 font-sans text-base leading-relaxed text-body sm:text-lg">
+              <div className="mt-6 space-y-5 font-sans text-base leading-relaxed text-body">
                 {paragraphs.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
@@ -37,7 +37,7 @@ export function AboutStory({ story }: AboutStoryProps) {
 
           {/* Right Column: Founder Statement Card */}
           <Reveal delay={100}>
-            <div className="relative overflow-hidden rounded-[1.75rem] border border-sky-soft/60 bg-gradient-to-b from-[#F7F7F8] to-[#F1F1F3] p-8 sm:p-10 shadow-sm">
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-sky-soft/60 bg-mist p-8 sm:p-10 shadow-sm">
               {/* Subtle ambient red radial glow */}
               <div
                 aria-hidden="true"

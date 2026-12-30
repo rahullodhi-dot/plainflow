@@ -1,6 +1,5 @@
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
-import { siteConfig } from "@/config/site";
 import { founderVideoContent } from "@/data/home";
 
 import { FounderVideoPlayer } from "./FounderVideoPlayer";
@@ -9,13 +8,13 @@ import { FounderNameText } from "@/components/shared/FounderNameText";
 /**
  * Founder video section ("From the founder").
  *
- * Used on the homepage (after the case studies) and on the founder's page.
+ * Used on the homepage, after "Why Plainflow".
  * Features an animated video player card with glowing aura,
  * poster preview, and founder credentials.
  *
  * All text and metadata come from src/data/home.ts (founderVideoContent).
  */
-export function FounderVideo({ linkFounder = true }: { linkFounder?: boolean }) {
+export function FounderVideo() {
   const { eyebrow, title, description, video, founder } = founderVideoContent;
 
   return (
@@ -54,7 +53,7 @@ export function FounderVideo({ linkFounder = true }: { linkFounder?: boolean }) 
           <div>
             <Eyebrow dashes="start">{eyebrow}</Eyebrow>
 
-            <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.015em] text-ink sm:text-4xl lg:mt-5 lg:text-[2.75rem] lg:leading-[1.12]">
+            <h2 className="heading-section mt-4 text-ink lg:mt-5">
               {title.lead}{" "}
               <span className="text-brand">{title.highlight}</span>
               {title.end}
@@ -70,8 +69,6 @@ export function FounderVideo({ linkFounder = true }: { linkFounder?: boolean }) 
           <FounderVideoPlayer
             video={video}
             founder={founder}
-            bookHref={siteConfig.bookDemoHref}
-            linkFounder={linkFounder}
           />
         </Reveal>
       </div>

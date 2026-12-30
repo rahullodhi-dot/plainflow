@@ -10,12 +10,12 @@ import { closingCtaContent } from "@/data/home";
  *
  * Sits directly above the footer.
  * Dark background with soft brand red light, a headline with one word in a red box,
- * a short description and two calls to action (book a demo, or write to us).
+ * a short description and one call to action.
  *
  * All text and links come from src/data/home.ts (closingCtaContent).
  */
 export function ClosingCta() {
-  const { eyebrow, title, description, primaryCta, secondaryCta } = closingCtaContent;
+  const { eyebrow, title, description, primaryCta } = closingCtaContent;
 
   return (
     <section
@@ -95,7 +95,7 @@ export function ClosingCta() {
           )}
 
           {/* Headline */}
-          <h2 className="mx-auto max-w-250 font-display text-[2.5rem] leading-[1.15] font-semibold tracking-[-0.015em] text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.14]">
+          <h2 className="heading-section mx-auto max-w-250 text-white">
             {title.lead}{" "}
             <span className="inline-block rounded-[0.2em] bg-brand px-[0.22em] pb-[0.06em] text-white shadow-[0_0.625rem_1.625rem_-0.5rem_rgba(179,18,30,0.7),inset_0_0.0625rem_0_rgba(255,255,255,0.25)]">
               {title.badge}
@@ -119,16 +119,6 @@ export function ClosingCta() {
               className="min-h-14 px-7.5 text-base shadow-[0_1.125rem_2.25rem_-0.75rem_rgba(179,18,30,0.7)]"
             >
               {primaryCta.label}
-            </ButtonLink>
-
-            <ButtonLink
-              href={secondaryCta.href}
-              variant="secondary"
-              shape="pill"
-              size="md"
-              className="min-h-14 px-7.5 text-base text-white shadow-[inset_0_0_0_0.09375rem_rgba(255,255,255,0.35)] backdrop-blur-sm max-sm:bg-white/6 hover:bg-white/10 hover:shadow-[inset_0_0_0_0.09375rem_rgba(255,255,255,0.7)] before:hidden"
-            >
-              {secondaryCta.label}
             </ButtonLink>
           </div>
         </Reveal>

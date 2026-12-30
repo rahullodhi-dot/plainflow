@@ -45,7 +45,7 @@ export function CfoNewsletter({ newsletter }: CfoNewsletterProps) {
               <div>
                 <Eyebrow dashes="start">{eyebrow}</Eyebrow>
 
-                <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.25rem] lg:leading-[1.2]">
+                <h2 className="heading-section text-balance mt-4 text-ink">
                   {title}
                 </h2>
 
@@ -64,7 +64,7 @@ export function CfoNewsletter({ newsletter }: CfoNewsletterProps) {
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@company.com"
+                        placeholder="Work email"
                         className="h-13 w-full rounded-full border border-sky-soft/80 bg-white px-5 text-sm text-ink shadow-xs focus:border-brand focus:outline-none sm:flex-1"
                       />
                       <button

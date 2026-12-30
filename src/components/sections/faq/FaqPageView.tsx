@@ -3,8 +3,7 @@
 import { Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
-import { ButtonLink } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { PageHero, PageHeroText } from "@/components/shared/PageHero";
 import type { FaqCategory, FaqItem, FaqPageContent } from "@/types";
 import { FounderNameText } from "@/components/shared/FounderNameText";
 
@@ -203,67 +202,18 @@ export function FaqPageView({ content }: FaqPageViewProps) {
     </nav>
   );
 
-  const supportCard = (
-    <div className="rounded-[1.25rem] bg-ink p-6 text-white sm:p-6.5">
-      <h2 className="font-display text-lg font-semibold sm:text-[1.1875rem]">
-        {content.supportCard.title}
-      </h2>
-      <p className="mt-1.5 text-sm leading-relaxed text-white/70">
-        <FounderNameText text={content.supportCard.description} />
-      </p>
-      <div className="mt-4.5">
-        <ButtonLink
-          href={content.supportCard.buttonHref}
-          variant="primary"
-          shape="pill"
-          size="sm"
-          withArrow
-        >
-          {content.supportCard.buttonLabel}
-        </ButtonLink>
-      </div>
-    </div>
-  );
-
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-night text-white">
-        <div
-          aria-hidden="true"
-          className="absolute -top-[12.5rem] -right-[13.75rem] size-[56.25rem] rounded-full bg-[radial-gradient(closest-side,rgba(139,0,13,0.5),transparent)]"
-        />
-        <div
-          aria-hidden="true"
-          className="animate-faq-drift absolute inset-0 bg-[radial-gradient(rgba(169,203,234,0.18)_1px,transparent_1.2px)] bg-size-[26px_26px] [-webkit-mask-image:radial-gradient(60%_80%_at_20%_20%,black,transparent_75%)] [mask-image:radial-gradient(60%_80%_at_20%_20%,black,transparent_75%)]"
-        />
-        <div className="absolute inset-x-0 bottom-0 z-10 h-1.5 bg-gradient-to-r from-sky-soft to-sky" />
-
-        <div className="relative mx-auto grid max-w-[90rem] grid-cols-1 items-end gap-9 px-5 pt-14 pb-16 sm:px-8 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_32.5rem] lg:gap-20 lg:px-20 lg:pt-[4.5rem] lg:pb-[5.25rem]">
-          <div>
-            <Eyebrow
-              dashes="start"
-              dashClassName="bg-brand-bright"
-              className="animate-fade-up text-sky-soft"
-            >
-              {content.hero.eyebrow}
-            </Eyebrow>
-            <h1 className="mt-5 font-display text-[2.5rem] leading-[1.06] font-semibold tracking-[-0.025em] text-white sm:text-5xl lg:mt-[1.375rem] lg:text-[4rem] lg:leading-[1.06]">
-              <span className="block overflow-hidden pb-[0.06em]">
-                <span className="animate-line-rise block">{content.hero.title.lead}</span>
-              </span>
-              <span className="block overflow-hidden pb-[0.06em]">
-                <span className="animate-line-rise block text-brand-bright [animation-delay:100ms]">
-                  {content.hero.title.highlight}
-                </span>
-              </span>
-            </h1>
-            <p className="animate-fade-up mt-4 max-w-[35rem] text-base leading-relaxed text-white/70 [animation-delay:200ms] sm:text-lg sm:leading-[1.6]">
-              {content.hero.description}
-            </p>
-          </div>
-
-          <div className="animate-fade-up [animation-delay:250ms]">
-            <label className="flex h-14 items-center gap-3 rounded-2xl bg-white px-5 text-muted shadow-[0_1.5rem_3.125rem_-1.5rem_rgba(0,0,0,0.8)] transition-shadow duration-300 focus-within:shadow-[0_0_0_2px_var(--color-sky),0_1.5rem_3.125rem_-1.5rem_rgba(0,0,0,0.8)] sm:h-[3.75rem]">
+      <PageHero
+        eyebrow={content.hero.eyebrow}
+        title={
+          <>
+            {content.hero.title.lead} <span className="block text-brand">{content.hero.title.highlight}</span>
+          </>
+        }
+        aside={
+          <div className="rounded-3xl bg-mist p-6 sm:p-10">
+            <label className="flex h-14 items-center gap-3 rounded-2xl bg-white px-5 text-muted shadow-[inset_0_0_0_0.0625rem_var(--color-line-strong)] transition-shadow duration-300 focus-within:shadow-[inset_0_0_0_0.125rem_var(--color-sky)] sm:h-[3.75rem]">
               <Search aria-hidden="true" className="size-[1.125rem] shrink-0" />
               <input
                 type="search"
@@ -277,13 +227,15 @@ export function FaqPageView({ content }: FaqPageViewProps) {
             </label>
             <p
               aria-live="polite"
-              className="mt-3.5 font-mono text-xs tracking-[0.08em] text-white/60 uppercase"
+              className="mt-3.5 font-mono text-xs tracking-[0.08em] text-muted uppercase"
             >
               {countLabel}
             </p>
           </div>
-        </div>
-      </section>
+        }
+      >
+        <PageHeroText>{content.hero.description}</PageHeroText>
+      </PageHero>
 
       <section className="bg-white pt-7 pb-14 sm:pt-8 sm:pb-20 lg:pt-[5.5rem] lg:pb-28">
         <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-20">
@@ -320,7 +272,6 @@ export function FaqPageView({ content }: FaqPageViewProps) {
                 {content.topicsLabel}
               </p>
               {topicNavigation}
-              <div className="mt-8">{supportCard}</div>
             </aside>
 
             <div className="min-w-0 lg:max-w-[51.25rem]">
@@ -343,7 +294,7 @@ export function FaqPageView({ content }: FaqPageViewProps) {
                       </p>
                       <h2
                         id={`faq-heading-${category.id}`}
-                        className="mt-3 font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]"
+                        className="mt-3 heading-section text-ink"
                       >
                         {category.title}
                       </h2>
@@ -368,8 +319,6 @@ export function FaqPageView({ content }: FaqPageViewProps) {
               )}
             </div>
           </div>
-
-          <div className="mt-12 lg:hidden">{supportCard}</div>
         </div>
       </section>
     </>

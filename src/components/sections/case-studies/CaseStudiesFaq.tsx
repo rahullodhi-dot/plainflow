@@ -1,11 +1,8 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
 import { FaqAccordion } from "@/components/sections/home/FaqAccordion";
+import { FaqMoreLink } from "@/components/shared/FaqMoreLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import type { CaseStudiesPageContent } from "@/types";
-import { FounderNameText } from "@/components/shared/FounderNameText";
 
 interface CaseStudiesFaqProps {
   faq: CaseStudiesPageContent["faq"];
@@ -16,11 +13,10 @@ interface CaseStudiesFaqProps {
 /**
  * Case studies FAQ section.
  *
- * Mobile: Intro -> FAQ list -> Dark support card (per CaseStudiesR.dc.html & CaseStudyR.dc.html).
- * Tablet/Desktop: Intro & Support card in column 1, FAQ accordion in column 2.
+ * Phones stack the intro above the questions; tablets and desktop place them side by side.
  */
 export function CaseStudiesFaq({ faq, variant = "index" }: CaseStudiesFaqProps) {
-  const { eyebrow, title, subtitle, card, items } = faq;
+  const { eyebrow, title, subtitle, moreLink, items } = faq;
   const isDetail = variant === "detail";
 
   return (
@@ -44,54 +40,21 @@ export function CaseStudiesFaq({ faq, variant = "index" }: CaseStudiesFaqProps) 
             <Reveal>
               <Eyebrow dashes="start">{eyebrow}</Eyebrow>
 
-              <h2 className="mt-3.5 lg:mt-[1.125rem] font-display text-[1.875rem] font-semibold leading-[1.12] tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.75rem]">
+              <h2 className="heading-section mt-3.5 lg:mt-[1.125rem] text-ink">
                 {title}
               </h2>
 
-              <p className="mt-4 font-sans text-base leading-[1.65] text-[#4A4A52]">
+              <p className="mt-4 font-sans text-base leading-[1.65] text-body">
                 {subtitle}
               </p>
+              <FaqMoreLink link={moreLink} />
             </Reveal>
           </div>
 
-          {/* FAQ Accordion List (appears before dark card on mobile, right col on sm+/lg+) */}
-          <Reveal delay={150} className="w-full sm:col-start-2 sm:row-start-1 sm:row-span-2">
+          {/* FAQ Accordion List */}
+          <Reveal delay={150} className="w-full sm:col-start-2">
             <FaqAccordion items={items} />
           </Reveal>
-
-          {/* Support Card (appears after FAQ list on mobile, below intro in col 1 on sm+/lg+) */}
-          <div className="sm:col-start-1 sm:row-start-2 sm:self-start">
-            <div className="mt-2 sm:mt-0 lg:mt-8 rounded-[1.25rem] bg-ink p-[1.5rem_1.625rem] text-white">
-              <h3 className="font-display text-[1.1875rem] font-semibold">
-                {card.title}
-              </h3>
-              <p className="mt-1.5 text-sm leading-[1.6] text-white/70">
-                <FounderNameText text={card.description} />
-              </p>
-
-              <div className="mt-[1.125rem] flex flex-wrap items-center gap-[1.125rem]">
-                {isDetail && (
-                  <Link
-                    href={card.buttonHref}
-                    className="inline-flex h-[2.875rem] items-center justify-center gap-2.5 rounded-[0.875rem] lg:rounded-full bg-brand px-6 font-sans text-sm font-semibold text-white shadow-[0_14px_28px_-14px_rgba(179,18,30,0.75)] transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
-                  >
-                    <span>{card.buttonLabel}</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                )}
-
-                <Link
-                  href={card.allQuestionsHref}
-                  className={`text-sm font-semibold transition-colors hover:text-white ${
-                    isDetail ? "text-sky-soft" : "inline-flex items-center gap-2 text-white"
-                  }`}
-                >
-                  {card.allQuestionsLabel}
-                  {!isDetail && <ArrowRight className="inline h-4 w-4" />}
-                </Link>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
