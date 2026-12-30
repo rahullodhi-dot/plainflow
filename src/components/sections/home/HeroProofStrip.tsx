@@ -13,14 +13,14 @@ const claimDivider = "sm:border-l sm:border-sky-soft/60 lg:border-sky-soft";
 
 /**
  * Trust strip under the hero (ProofStripD.dc.html on desktop, HomeR.dc.html on mobile).
- * Four claims with icons, then a line saying who Plainflow is for.
+ * Four claims with icons.
  * Phones show the claims as a two by two grid of small cards; tablet and desktop show them in one row.
  */
 export function HeroProofStrip({ content, className }: HeroProofStripProps) {
   return (
     <div
       className={cn(
-        "w-full text-left text-ink sm:border-y sm:border-sky-soft lg:h-28 lg:w-320",
+        "w-full text-left text-ink sm:border-y sm:border-sky-soft lg:w-320",
         className,
       )}
     >
@@ -47,16 +47,6 @@ export function HeroProofStrip({ content, className }: HeroProofStripProps) {
           );
         })}
       </ul>
-
-      <p
-        className={cn(
-          "mt-4 px-1 text-center text-sm leading-[1.55] text-body",
-          "sm:mt-0 sm:border-t sm:border-sky-soft/60 sm:px-2.5 sm:py-4 sm:text-center",
-          "lg:flex lg:h-10 lg:items-center lg:border-line lg:px-0 lg:py-0 lg:text-left",
-        )}
-      >
-        {content.audience}
-      </p>
     </div>
   );
 }

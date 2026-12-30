@@ -8,6 +8,7 @@ import type {
   HeroFlowItem,
   HeroProofContent,
   HomeFaqContent,
+  HomeIntroContent,
   HomeQuoteContent,
   HomeResultsContent,
   HowItWorksContent,
@@ -25,9 +26,9 @@ export const heroContent = {
     highlight: "Your finance software didn’t.",
   },
   description:
-    "Plainflow builds AI agents that consolidate, reconcile and report across the ERPs, entities and spreadsheets in your group. They run inside your own cloud, and every figure traces back to the source transaction.",
+    "Multiple entities. Multiple ERPs. Endless spreadsheets. Your team is still chasing numbers, matching intercompany balances and stitching reports together by hand. Plainflow takes on these messy parts, using the systems you already have.",
   secondaryCta: {
-    label: "See what we do",
+    label: "See how it works",
     href: "#how-it-works",
   },
   /** Screen reader description of the laptop diagram, which is otherwise decorative. */
@@ -85,7 +86,7 @@ export const heroDashboard: HeroDashboardContent = {
   },
 };
 
-/** Trust strip under the hero: four short claims, then who Plainflow is for. */
+/** Security strip under the hero: four short claims. */
 export const heroProof: HeroProofContent = {
   claims: [
     { icon: "shield-check", text: "SOC 2 Type II compliant" },
@@ -93,8 +94,14 @@ export const heroProof: HeroProofContent = {
     { icon: "lock", text: "Read-only by default" },
     { icon: "trace", text: "Every figure traced to source" },
   ],
-  audience:
-    "For finance teams in PE-backed groups, businesses integrating an acquisition, and the advisory firms that serve them.",
+};
+
+/** What Plainflow does, straight under the hero. */
+export const homeIntroContent: HomeIntroContent = {
+  eyebrow: "What we do",
+  title: "We run the work between your ERPs and your board report.",
+  description:
+    "Plainflow builds AI agents that consolidate, reconcile and report across every ERP, entity and spreadsheet in your group. We learn the exceptions nobody wrote down, then AI agents do the matching and an accountant reviews the figures. Every number traces to its source transaction, and your data stays in your own cloud.",
 };
 
 /**
@@ -103,7 +110,7 @@ export const heroProof: HeroProofContent = {
  * so the numbers always add up when one of them changes.
  */
 export const howItWorksContent: HowItWorksContent = {
-  eyebrow: "What we do",
+  eyebrow: "How it works",
   title: { lead: "Three steps. None of them is", highlight: "“replace your ERP.”", end: "" },
   subtitle:
     "Before anything is built, an accountant on our team writes down how your finance team really works, exceptions and workarounds included. Then the three steps below run on the systems you already have.",
@@ -131,7 +138,7 @@ export const howItWorksContent: HowItWorksContent = {
     },
   ],
   assurance:
-    "Each automation runs alongside your current process until every control passes. Nothing goes live on faith.",
+    "Each automation runs alongside your current process until every control passes. Nothing goes live without passing every check.",
   panelBadge: "Sample data",
   controls: { play: "Play animation", pause: "Pause animation", stageLabel: "Animated example: {step}" },
   connect: {
@@ -178,12 +185,12 @@ export const howItWorksContent: HowItWorksContent = {
 export const whyPlainflowContent: WhyPlainflowContent = {
   eyebrow: "Why Plainflow",
   title: {
-    lead: "Built for groups with too many moving parts for",
-    highlight: "one tool",
+    lead: "Built for groups that have outgrown",
+    highlight: "one system",
     end: ".",
   },
   description:
-    "Different ERPs, charts of accounts, currencies and accounting standards. We bring them into one set of statements, and we don’t ask you to replace anything first.",
+    "For finance teams in PE-backed groups, companies integrating an acquisition, and the advisory firms that serve them. We bring different ERPs, charts of accounts, currencies and accounting standards into one set of statements, and you don’t have to replace anything.",
   cards: [
     {
       title: "Made for many entities",
@@ -244,7 +251,7 @@ export const founderVideoContent: FounderVideoContent = {
 };
 
 /**
- * Three customer results, straight under the hero. The figures come from the published
+ * Three customer results, after How it works. The figures come from the published
  * case studies (src/data/caseStudies.ts), so change them there as well.
  */
 export const homeResultsContent: HomeResultsContent = {

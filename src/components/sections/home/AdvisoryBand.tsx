@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { siteConfig } from "@/config/site";
 import { advisoryBandContent } from "@/data/home";
+import { newTabProps } from "@/lib/utils";
 
 /**
  * Light banner for advisory firms, between the homepage questions and the closing call to
@@ -23,6 +24,7 @@ export function AdvisoryBand() {
           </div>
           <Link
             href={siteConfig.bookDemoHref}
+            {...newTabProps(siteConfig.bookDemoHref)}
             className="inline-flex min-h-11 flex-none items-center gap-2 text-base font-semibold text-brand underline-offset-4 hover:underline"
           >
             {ctaLabel} <span aria-hidden="true">→</span>

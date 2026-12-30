@@ -5,7 +5,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { homeResultsContent } from "@/data/home";
 
-/** Three customer results under the homepage hero, each linking to its case study. */
+/** Three customer results on the homepage, each linking to its case study. */
 export function HomeResults() {
   const { eyebrow, title, readLabel, allLink, items } = homeResultsContent;
 

@@ -79,7 +79,7 @@ other items. Limits that exist because of the design:
   The line drawing and chip positions are designed for four rows.
 - `heroDashboard.metrics`: keep exactly 3 (the screen shows a three column grid).
 - `heroDashboard.sidebar`: up to 6 short labels fit on the laptop screen.
-- `heroProof` (strip under the hero): keep exactly 4 claims and one short audience line.
+- `heroProof` (strip under the hero): keep exactly 4 claims.
   The strip has a fixed height on desktop and must stay inside the first screen.
 
 ### How it works section (`howItWorksContent` in `src/data/home.ts`)
@@ -95,10 +95,10 @@ other items. Limits that exist because of the design:
 - Animation timings live in the scene components (`how-it-works/scenes/`), not in the data.
 
 ### Homepage section order
-The team set this order; keep it in `app/page.tsx`: hero with the security strip, three customer
-results, what we do, why Plainflow, one customer quote, founder, five FAQs, advisory firm banner,
+The team set this order; keep it in `app/page.tsx`: hero with the security strip, what we do,
+how it works, three customer results, why Plainflow, one customer quote, founder, five FAQs, advisory firm banner,
 closing call to action. The old scroll zoom (`components/sections/home/scroll-zoom/`) is switched
-off, because it needs What we do to come straight after the hero.
+off, because it needs How it works to come straight after the hero.
 
 ### Desktop hero must fit the first screen
 The header, hero text, laptop and proof strip are designed to fit in one screen on

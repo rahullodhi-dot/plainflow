@@ -178,15 +178,20 @@ export interface HowItWorksContent {
   };
 }
 
-/** The trust strip under the hero: counted stats first, then short claims with icons. */
+/** The security strip under the hero: short claims with icons. */
 export interface HeroProofContent {
   /** Short claims with an icon. Keep exactly 4: the desktop strip is a four column row. */
   claims: {
     icon: HeroIconKey;
     text: string;
   }[];
-  /** One line under the claims saying who Plainflow is for. */
-  audience: string;
+}
+
+/** Short "What we do" block between the homepage hero and How it works. */
+export interface HomeIntroContent {
+  eyebrow: string;
+  title: string;
+  description: string;
 }
 
 export interface HeroDashboardContent {
@@ -316,7 +321,7 @@ export interface HomeResult {
   href: string;
 }
 
-/** Three customer results under the homepage hero. */
+/** Three customer results on the homepage. */
 export interface HomeResultsContent {
   eyebrow: string;
   title: string;

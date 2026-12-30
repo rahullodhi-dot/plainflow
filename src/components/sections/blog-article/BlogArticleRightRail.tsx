@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
+import { newTabProps } from "@/lib/utils";
 
 interface BlogArticleRightRailProps {
   keyTakeaways: string[];
@@ -41,6 +42,7 @@ export function BlogArticleRightRail({ keyTakeaways, ctaTitle }: BlogArticleRigh
 
         <Link
           href={siteConfig.bookDemoHref}
+          {...newTabProps(siteConfig.bookDemoHref)}
           className="mt-5 inline-flex h-11.5 items-center gap-2 rounded-full bg-brand px-5.5 font-sans text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
         >
           <span>Book a demo</span>

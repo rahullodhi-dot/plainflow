@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ComponentProps } from "react";
 
-import { cn } from "@/lib/utils";
+import { cn, newTabProps } from "@/lib/utils";
 
 type ButtonVariant = "primary" | "secondary";
 type ButtonSize = "sm" | "md";
@@ -48,6 +48,7 @@ const shapeClasses: Record<ButtonShape, string> = {
 /**
  * Link styled as a button. Most calls to action on a marketing site navigate
  * somewhere, so this renders a Next.js Link rather than a <button>.
+ * Links to other websites (Book a demo goes to Calendly) open in a new tab by themselves.
  */
 export function ButtonLink({
   variant = "primary",
@@ -61,6 +62,7 @@ export function ButtonLink({
   return (
     <Link
       className={cn(baseClasses, variantClasses[variant], sizeClasses[size], shapeClasses[shape], className)}
+      {...newTabProps(linkProps.href)}
       {...linkProps}
     >
       <span className="text-center">{children}</span>

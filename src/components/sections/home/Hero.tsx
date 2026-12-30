@@ -25,8 +25,8 @@ export function Hero() {
       className={
         // Phones read left aligned like an editorial page; tablet and desktop are centred
         "relative overflow-hidden px-5 pt-10 pb-2 text-left sm:px-10 sm:pt-14 sm:text-center lg:overflow-visible " +
-        // Desktop height is the 914px design scaled by --hero-fit, so the page below follows directly
-        "lg:h-[calc(57.125rem*var(--hero-fit))] lg:px-20 lg:pt-0 lg:pb-0"
+        // Desktop height is the 872px design scaled by --hero-fit, so the page below follows directly
+        "lg:h-[calc(54.5rem*var(--hero-fit))] lg:px-20 lg:pt-0 lg:pb-0"
       }
     >
       {/* Mobile and tablet background: soft blue dot grid that fades out at the edges */}
@@ -68,7 +68,7 @@ export function Hero() {
         <p
           className={
             "mt-5 max-w-140 animate-fade-up text-[0.9375rem] leading-[1.65] text-body [animation-delay:220ms] sm:mx-auto sm:mt-4 sm:text-lg sm:leading-[1.6] " +
-            "lg:mt-3.5 lg:max-w-245 lg:animate-fade-up lg:text-[1.0625rem] lg:leading-[1.55] lg:[animation-delay:900ms]"
+            "lg:mt-3.5 text-balance lg:max-w-275 lg:animate-fade-up lg:text-[1.0625rem] lg:leading-[1.55] lg:[animation-delay:900ms]"
           }
         >
           {description}

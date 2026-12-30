@@ -6,6 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { siteConfig } from "@/config/site";
 import type { AboutPageContent } from "@/types";
 import { FounderNameText } from "@/components/shared/FounderNameText";
+import { newTabProps } from "@/lib/utils";
 
 interface AboutCtaProps {
   cta: AboutPageContent["cta"];
@@ -41,6 +42,7 @@ export function AboutCta({ cta }: AboutCtaProps) {
               <div className="mt-9">
                 <Link
                   href={siteConfig.bookDemoHref}
+                  {...newTabProps(siteConfig.bookDemoHref)}
                   className="inline-flex h-12 items-center gap-2.5 rounded-full bg-brand px-8 font-sans text-sm font-semibold text-white shadow-[0_1rem_2rem_-0.75rem_rgba(139,0,13,0.8)] transition-all hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-[0_1.5rem_2.5rem_-0.75rem_rgba(139,0,13,0.9)]"
                 >
                   <span>{buttonLabel}</span>

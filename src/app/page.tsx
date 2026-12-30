@@ -6,6 +6,7 @@ import { AdvisoryBand } from "@/components/sections/home/AdvisoryBand";
 import { ClosingCta } from "@/components/sections/home/ClosingCta";
 import { Hero } from "@/components/sections/home/Hero";
 import { HomeFaq } from "@/components/sections/home/HomeFaq";
+import { HomeIntro } from "@/components/sections/home/HomeIntro";
 import { HomeQuote } from "@/components/sections/home/HomeQuote";
 import { HomeResults } from "@/components/sections/home/HomeResults";
 import { HowItWorks } from "@/components/sections/home/how-it-works/HowItWorks";
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 
 /**
  * Homepage. The order of the sections was set by the team: hero with the security strip,
- * three customer results, what we do, why Plainflow, one quote, the founder, five questions,
+ * what we do, how it works, three customer results, why Plainflow, one quote, the founder, five questions,
  * the advisory firm banner and the closing call to action.
  */
 export default function HomePage() {
@@ -31,8 +32,9 @@ export default function HomePage() {
       <Header />
       <main id="main-content">
         <Hero />
-        <HomeResults />
+        <HomeIntro />
         <HowItWorks />
+        <HomeResults />
         <WhyPlainflow />
         <HomeQuote />
         <FounderVideo />

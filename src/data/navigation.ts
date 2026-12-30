@@ -137,7 +137,7 @@ export const footerContent: FooterContent = {
   company: {
     title: "Company",
     links: [
-      { label: "What we do", href: "/#how-it-works" },
+      { label: "How it works", href: "/#how-it-works" },
       { label: "Case studies", href: "/case-studies" },
       { label: "FAQ", href: "/faq" },
       { label: "About", href: "/about" },
