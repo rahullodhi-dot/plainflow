@@ -1,6 +1,7 @@
 import { siteConfig } from "@/config/site";
 import { pickFaq } from "@/data/faq";
 import { footerContent } from "@/data/navigation";
+import { keepTogether } from "@/lib/format";
 import type { SolutionsPageContent } from "@/types";
 
 /**
@@ -54,11 +55,11 @@ export const solutionsContent: SolutionsPageContent = {
         linkHref: "/case-studies/medtech-multi-entity-consolidation",
       },
       related: ["uc-interco", "uc-board"],
-      image: "/images/solutions/01-consolidation-status.jpg",
+      image: "/images/solutions/uc-consolidation.webp",
       imageAlt:
-        "ERP, spreadsheet and ledger screens flowing into one consolidated report",
-      imageWidth: 1402,
-      imageHeight: 1122,
+        "An ERP, a spreadsheet and a ledger flowing into one consolidated report",
+      imageWidth: 1680,
+      imageHeight: 1344,
     },
     {
       id: "uc-interco",
@@ -74,11 +75,11 @@ export const solutionsContent: SolutionsPageContent = {
         "Flag only the real exceptions",
       ],
       related: ["uc-close", "uc-data"],
-      image: "/images/solutions/02-intercompany-status.jpg",
+      image: "/images/solutions/uc-intercompany.webp",
       imageAlt:
         "Entity A and Entity B ledgers in two currencies, matched line by line with one exception flagged",
-      imageWidth: 1200,
-      imageHeight: 960,
+      imageWidth: 1680,
+      imageHeight: 1344,
     },
     {
       id: "uc-board",
@@ -98,10 +99,10 @@ export const solutionsContent: SolutionsPageContent = {
         linkHref: "/case-studies/media-services-client-profitability",
       },
       related: ["uc-close", "uc-audit"],
-      image: "/images/solutions/03-reporting-packet.jpg",
+      image: "/images/solutions/uc-board-packet.webp",
       imageAlt: "All divisions flowing into one board packet",
-      imageWidth: 1200,
-      imageHeight: 960,
+      imageWidth: 1680,
+      imageHeight: 1344,
     },
     {
       id: "uc-audit",
@@ -121,10 +122,10 @@ export const solutionsContent: SolutionsPageContent = {
         linkHref: "/case-studies/real-estate-fund-reporting",
       },
       related: ["uc-board", "uc-data"],
-      image: "/images/solutions/04-audit-status.jpg",
+      image: "/images/solutions/uc-audit.webp",
       imageAlt: "A report line traced to the matching invoice, both showing 4,250",
-      imageWidth: 1200,
-      imageHeight: 960,
+      imageWidth: 1680,
+      imageHeight: 1344,
     },
     {
       id: "uc-data",
@@ -144,11 +145,11 @@ export const solutionsContent: SolutionsPageContent = {
         linkHref: "/case-studies/manufacturing-inventory-valuation",
       },
       related: ["uc-close", "uc-risk"],
-      image: "/images/solutions/05-data-status.jpg",
+      image: "/images/solutions/uc-data.webp",
       imageAlt:
         "Three source systems with different field names feeding one clean ledger",
-      imageWidth: 1200,
-      imageHeight: 960,
+      imageWidth: 1680,
+      imageHeight: 1344,
     },
     {
       id: "uc-risk",
@@ -164,11 +165,11 @@ export const solutionsContent: SolutionsPageContent = {
         "Finance and risk share one view",
       ],
       related: ["uc-data", "uc-audit"],
-      image: "/images/solutions/06-risk-status.jpg",
+      image: "/images/solutions/uc-risk.webp",
       imageAlt:
         "Market activity chart with a live alert on a sudden spike, shared by finance and risk",
-      imageWidth: 1200,
-      imageHeight: 960,
+      imageWidth: 1680,
+      imageHeight: 1344,
     },
   ],
   productShowcase: {
@@ -188,35 +189,35 @@ export const solutionsContent: SolutionsPageContent = {
         id: "close",
         title: "Close",
         description: "Every close task on one timeline, agents and people.",
-        image: "/images/solutions/product-close-status.webp",
+        image: "/images/solutions/product-close-v2.webp",
         imageAlt: "Close screen in Plainflow, sample data",
       },
       {
         id: "trace",
         title: "Trace to source",
         description: "Follow any figure back to the invoice behind it.",
-        image: "/images/solutions/product-trace-status.webp",
+        image: "/images/solutions/product-trace-v2.webp",
         imageAlt: "Trace to source screen in Plainflow, sample data",
       },
       {
         id: "board-pack",
         title: "Board packet",
         description: "Statements and commentary, ready as PDF or PowerPoint.",
-        image: "/images/solutions/product-board-packet.webp",
+        image: "/images/solutions/product-board-v2.webp",
         imageAlt: "Board packet screen in Plainflow, sample data",
       },
       {
         id: "cash",
         title: "Cash",
         description: "Thirteen weeks ahead, across every currency.",
-        image: "/images/solutions/product-cash.webp",
+        image: "/images/solutions/product-cash-v2.webp",
         imageAlt: "Cash screen in Plainflow, sample data",
       },
       {
         id: "ask",
         title: "Ask Plainflow",
         description: "Ask in plain words. Every answer cites its ledger lines.",
-        image: "/images/solutions/product-ask-status.webp",
+        image: "/images/solutions/product-ask-v2.webp",
         imageAlt: "Ask Plainflow screen in Plainflow, sample data",
       },
     ],
@@ -253,7 +254,7 @@ export const solutionsContent: SolutionsPageContent = {
       {
         step: "02",
         title: "Automate",
-        lead: "Turn that understanding into AI-powered workflows.",
+        lead: `Turn that understanding into ${keepTogether("AI-powered")} workflows.`,
         description:
           "Connect systems, reconcile data, resolve exceptions and automate repeatable tasks.",
       },

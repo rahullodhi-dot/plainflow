@@ -20,13 +20,13 @@ interface UseCaseCardProps {
  *
  * Mirrors Solutions.dc.html & SolutionsR.dc.html:
  * - Alternates orientation on desktop: even indices image left, odd indices image right.
- * - Clean illustration frame on warm stone (#F2F0ED) with subtle hover zoom.
+ * - Clean illustration frame on the same cool gray (mist) as the pictures with subtle hover zoom.
  * - Category eyebrow, headline, concise problem sentence, 3 checkmark bullets, and case study link.
  */
 export function UseCaseCard({ useCase, index, related, messyPartLabel, relatedLabel }: UseCaseCardProps) {
   const isImageRight = index % 2 !== 0;
 
-  const illustrationClasses = `group relative block aspect-[4/3.2] w-full overflow-hidden rounded-[1.25rem] bg-[#F2F0ED] shadow-[0_2.5rem_4.375rem_-3rem_rgba(10,10,14,0.45),inset_0_0_0_0.0625rem_rgba(10,10,14,0.05)] sm:aspect-auto sm:h-full sm:min-h-[26.25rem] sm:rounded-[1.625rem] lg:h-[27.5rem] lg:min-h-0 ${
+  const illustrationClasses = `group relative block aspect-[4/3.2] w-full overflow-hidden rounded-[1.25rem] bg-mist shadow-[0_2.5rem_4.375rem_-3rem_rgba(10,10,14,0.45),inset_0_0_0_0.0625rem_rgba(10,10,14,0.05)] sm:aspect-auto sm:h-full sm:min-h-[26.25rem] sm:rounded-[1.625rem] lg:h-[27.5rem] lg:min-h-0 ${
     isImageRight ? "sm:order-2" : "sm:order-1"
   }`;
 

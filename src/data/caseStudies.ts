@@ -28,6 +28,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
     },
     metrics: [],
     stage: {
+      label: "Example: ledgers from many systems combined into one consolidated P&L.",
       command: "Consolidate Q3 across 35 entities",
       systems: [
         { name: "SAP", country: "DE", x0: "25.4375rem", y0: "-14.75rem", x1: "0rem", y1: "-8.4375rem", delay: "0.0s" },

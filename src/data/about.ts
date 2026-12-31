@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config/site";
 import { founderPageHref } from "@/data/founder";
+import { keepTogether } from "@/lib/format";
 import type { AboutPageContent } from "@/types";
 
 export const aboutContent: AboutPageContent = {
@@ -72,7 +73,7 @@ export const aboutContent: AboutPageContent = {
         number: "01",
         title: "Preserve existing systems",
         description:
-          "We never demand rip-and-replace. Your team can keep using SAP, NetSuite, Oracle, QuickBooks, or Excel. Plainflow unifies them on top without disrupting daily operations.",
+          `We never demand ${keepTogether("rip-and-replace")}. Your team can keep using SAP, NetSuite, Oracle, QuickBooks, or Excel. Plainflow unifies them on top without disrupting daily operations.`,
       },
       {
         number: "02",

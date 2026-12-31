@@ -68,7 +68,7 @@ export function FlowChip({
       <div
         onPointerEnter={onPointerEnter}
         onPointerLeave={onPointerLeave}
-        className="flex size-full items-center gap-2.5 rounded-full border bg-white pr-5 pl-2.25"
+        className="flex h-full w-max min-w-full items-center gap-2 rounded-full border bg-white pr-4 pl-2"
         style={{ borderColor: mixColor(COLORS.border[0], COLORS.border[1], borderAmount), boxShadow: shadow }}
       >
         <span
@@ -82,7 +82,8 @@ export function FlowChip({
         >
           <Icon aria-hidden="true" strokeWidth={1.7} className="size-5.5" />
         </span>
-        <span className="text-[0.9375rem] leading-[1.25] font-semibold whitespace-nowrap text-ink">
+        {/* Divided by --hero-fit, so the label never drops under 12px when the hero shrinks */}
+        <span className="text-[max(0.9375rem,calc(var(--text-xs)/var(--hero-fit)))] leading-[1.25] font-semibold tracking-[-0.01em] whitespace-nowrap text-ink">
           {item.label}
         </span>
       </div>

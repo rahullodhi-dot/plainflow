@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { keepTogether } from "@/lib/format";
 import type { FooterContent, NavItem } from "@/types";
 
 /**
@@ -163,7 +164,7 @@ const askAiQuestion = encodeURIComponent(
  * Sourced directly from Footer.dc.html in the design prototype.
  */
 export const footerContent: FooterContent = {
-  tagline: "Consolidation, reporting and automation for multi-entity groups.",
+  tagline: `Consolidation, reporting and automation for ${keepTogether("multi-entity")} groups.`,
   description:
     "AI agents that run inside your systems and handle the exceptions your procedure never mentioned.",
   services: {

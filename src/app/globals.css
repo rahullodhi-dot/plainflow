@@ -313,13 +313,13 @@
     }
   }
 
-  /* Case studies hero 12-second consolidation story loop */
-  --animate-cmd-a: cmdA 12s var(--ease-out-expo) infinite both;
-  --animate-type-text: typeText 12s steps(34, end) infinite both;
-  --animate-tl-a: tlA 12s var(--ease-out-expo) infinite both;
-  --animate-pl-a: plA 12s var(--ease-out-expo) infinite both;
-  --animate-bar-a: barA 12s var(--ease-out-expo) infinite both;
-  --animate-ck-a: ckA 12s var(--ease-out-expo) infinite both;
+  /* Case studies hero: the 12-second consolidation story. Plays once and stays on the finished report */
+  --animate-cmd-a: cmdA 12s var(--ease-out-expo) both;
+  --animate-type-text: typeText 12s steps(34, end) both;
+  --animate-tl-a: tlA 12s var(--ease-out-expo) both;
+  --animate-pl-a: plA 12s var(--ease-out-expo) both;
+  --animate-bar-a: barA 12s var(--ease-out-expo) both;
+  --animate-ck-a: ckA 12s var(--ease-out-expo) both;
   --animate-ct-a: ctA 12s ease infinite both;
 
   @keyframes cmdA {
@@ -328,14 +328,9 @@
       transform: translateY(0.875rem);
     }
     4%,
-    86% {
+    100% {
       opacity: 1;
       transform: translateY(0);
-    }
-    94%,
-    100% {
-      opacity: 0;
-      transform: translateY(-0.625rem);
     }
   }
 
@@ -358,11 +353,11 @@
     }
     27% {
       opacity: 1;
-      transform: translate(var(--x1), var(--y1)) scale(1) rotate(0deg);
+      transform: translate(calc(var(--x1) * var(--spread)), calc(var(--y1) * var(--spread))) scale(1) rotate(0deg);
     }
     38% {
       opacity: 1;
-      transform: translate(var(--x1), var(--y1)) scale(1);
+      transform: translate(calc(var(--x1) * var(--spread)), calc(var(--y1) * var(--spread))) scale(1);
     }
     47%,
     100% {
@@ -378,14 +373,9 @@
       transform: translateY(1.5rem) scale(0.86);
     }
     53%,
-    86% {
+    100% {
       opacity: 1;
       transform: translateY(0) scale(1);
-    }
-    94%,
-    100% {
-      opacity: 0;
-      transform: translateY(-0.375rem) scale(0.97);
     }
   }
 
@@ -407,14 +397,9 @@
       transform: translateY(0.75rem) scale(0.6);
     }
     64%,
-    86% {
+    100% {
       opacity: 1;
       transform: translateY(0) scale(1);
-    }
-    94%,
-    100% {
-      opacity: 0;
-      transform: scale(0.95);
     }
   }
 

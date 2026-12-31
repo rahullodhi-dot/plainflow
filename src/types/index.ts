@@ -1102,6 +1102,8 @@ export interface CaseStudiesPageContent {
       label: string;
     }[];
     stage: {
+      /** Read out by screen readers in place of the animated picture. */
+      label: string;
       command: string;
       systems: {
         name: string;

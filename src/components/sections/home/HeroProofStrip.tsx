@@ -35,7 +35,8 @@ export function HeroProofStrip({ content, className }: HeroProofStripProps) {
                 "flex flex-col items-start gap-2.5 rounded-2xl bg-white/85 p-3.5 text-label leading-[1.3] font-semibold",
                 "shadow-[0_0_0_1px_#E7E7EA,0_0.75rem_1.5rem_-1.25rem_rgba(10,10,11,0.35)]",
                 "sm:flex-row sm:items-center sm:justify-center sm:gap-3 sm:rounded-none sm:bg-transparent sm:px-2.5 sm:py-5 sm:text-sm sm:shadow-none",
-                "lg:justify-start lg:px-6 lg:py-0 lg:text-note",
+                // Divided by --hero-fit, so the claims never drop under 12px when the hero shrinks
+                "lg:justify-start lg:gap-2.5 lg:px-4 lg:py-0 lg:text-[max(var(--text-note),calc(var(--text-xs)/var(--hero-fit)))]",
                 index > 0 ? claimDivider : "lg:pl-0",
               )}
             >

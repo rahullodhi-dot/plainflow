@@ -115,7 +115,7 @@ export const aiTrustDetail: BlogArticleDetail = {
         "One group preparing for an IPO needed to consolidate 36 entities. Using AI-built workings reviewed by people, its month-end close went from six weeks to six days, with every step traceable for public-market investors.",
         {
           type: "image",
-          src: "/images/solutions/product-trace.webp",
+          src: "/images/solutions/product-trace-v2.webp",
           alt: "Tracing a reported figure back to its invoice in Plainflow, with sample data.",
           width: 1300,
           height: 838,

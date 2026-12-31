@@ -18,3 +18,11 @@ export function fillTemplate(template: string, values: Record<string, string | n
     key in values ? String(values[key]) : match,
   );
 }
+
+/**
+ * Keeps a hyphenated word such as "multi-entity" on one line. An invisible "word joiner"
+ * after each hyphen stops the browser from breaking the line there.
+ */
+export function keepTogether(word: string): string {
+  return word.replaceAll("-", "-\u2060");
+}
