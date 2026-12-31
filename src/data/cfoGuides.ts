@@ -164,7 +164,6 @@ export const cfoGuidesContent: CfoGuidesPageContent = {
     title: "Straight answers.",
     subtitle:
       "If it can’t be traced, it isn’t published. That goes for our answers too.",
-    moreLink: { label: "See all questions", href: "/faq" },
     items: pickFaq(["free", "writer", "share"]),
   },
 };

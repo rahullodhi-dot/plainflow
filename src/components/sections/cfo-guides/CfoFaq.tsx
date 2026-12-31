@@ -1,5 +1,4 @@
 import { FaqAccordion } from "@/components/sections/home/FaqAccordion";
-import { FaqMoreLink } from "@/components/shared/FaqMoreLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import type { CfoGuidesPageContent } from "@/types";
@@ -12,11 +11,11 @@ interface CfoFaqProps {
  * CFO Guides FAQ section.
  *
  * 2-column layout:
- * - Left column: sticky title, description and a link to every question.
+ * - Left column: sticky title and description.
  * - Right column: interactive accordion with three questions about the guides.
  */
 export function CfoFaq({ faq }: CfoFaqProps) {
-  const { eyebrow, title, subtitle, moreLink, items } = faq;
+  const { eyebrow, title, subtitle, items } = faq;
 
   return (
     <section className="bg-white pt-10 pb-24 sm:pt-14 sm:pb-28 lg:pt-16 lg:pb-32">
@@ -34,7 +33,6 @@ export function CfoFaq({ faq }: CfoFaqProps) {
               <p className="mt-4 font-sans text-base leading-relaxed text-body">
                 {subtitle}
               </p>
-              <FaqMoreLink link={moreLink} />
             </Reveal>
           </div>
 

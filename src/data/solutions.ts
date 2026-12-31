@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config/site";
 import { pickFaq } from "@/data/faq";
+import { footerContent } from "@/data/navigation";
 import type { SolutionsPageContent } from "@/types";
 
 /**
@@ -26,7 +27,11 @@ export const solutionsContent: SolutionsPageContent = {
       "That’s the other messy 20%. And it’s probably the most valuable knowledge in your finance operation.",
       "Plainflow makes financial operations not only automated but understood, documented and repeatable so you can scale.",
     ],
-    quickSolveHeading: "Pick the problem you’re solving",
+    quickSolve: {
+      heading: "Pick your biggest problem.",
+      contactLink: { label: "Contact us", href: `mailto:${footerContent.contact.email}` },
+      text: " if you don’t see your biggest problem here. Plainflow can automate any workflow in your business, leveraging your data, in your environment, with your team in control.",
+    },
   },
   messyPartLabel: "The messy part",
   relatedLabel: "Related:",
@@ -266,8 +271,7 @@ export const solutionsContent: SolutionsPageContent = {
     title: "Straight answers.",
     subtitle:
       "If it can’t be traced, it isn’t published. That goes for our answers too.",
-    moreLink: { label: "See all questions", href: "/faq" },
-    items: pickFaq(["erp", "systems", "agents"]),
+    items: pickFaq(["systems", "agents", "missing"]),
   },
   cta: {
     eyebrow: "Your use case",

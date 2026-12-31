@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { CookieSettingsButton } from "@/components/layout/CookieSettingsButton";
 import { Logo } from "@/components/layout/Logo";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { footerContent } from "@/data/navigation";
+import { newTabProps } from "@/lib/utils";
 import type { FooterColumn } from "@/types";
 
 const columnTitleClasses =
@@ -20,8 +21,8 @@ function IconTile({ children }: { children: ReactNode }) {
   );
 }
 
-/** A titled column of footer links. */
-function LinkColumn({ column }: { column: FooterColumn }) {
+/** A titled column of footer links. `children` is an extra list item under them. */
+function LinkColumn({ column, children }: { column: FooterColumn; children?: ReactNode }) {
   return (
     <div>
       <p className={columnTitleClasses}>{column.title}</p>
@@ -36,6 +37,31 @@ function LinkColumn({ column }: { column: FooterColumn }) {
             </Link>
           </li>
         ))}
+        {children}
+      </ul>
+    </div>
+  );
+}
+
+/** Row of links that open an AI assistant with a question about Plainflow typed in. */
+function AskAiRow({ askAi }: { askAi: FooterColumn }) {
+  return (
+    <div className="mt-9 flex flex-col gap-3.5 border-t border-sky-soft pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 lg:mt-12">
+      <p className="font-display text-lg font-semibold text-ink">{askAi.title}</p>
+      <ul className="flex flex-wrap gap-2.5">
+        {askAi.links.map((link) => (
+          <li key={link.label}>
+            <a
+              href={link.href}
+              {...newTabProps(link.href)}
+              aria-label={`${askAi.title} with ${link.label} (opens in a new tab)`}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-sky-soft bg-white px-4.5 text-note font-medium text-body transition-colors hover:border-brand hover:text-brand"
+            >
+              {link.label}
+              <ArrowUpRight aria-hidden="true" className="size-4 text-brand" />
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   );
@@ -43,10 +69,11 @@ function LinkColumn({ column }: { column: FooterColumn }) {
 
 /**
  * Global website footer, used on the homepage and by the (site) layout.
- * Four columns on desktop: brand, services, company and contact details.
+ * Four columns on desktop: brand, services, company and contact details. Below them the
+ * "Ask AI" links and the copyright line.
  */
 export function Footer() {
-  const { tagline, description, services, company, contact, copyright, compliance, social } = footerContent;
+  const { tagline, description, services, company, askAi, contact, copyright, compliance, social } = footerContent;
 
   return (
     <footer id="footer" className="relative border-t border-mist-line bg-mist pt-12 pb-8 text-left lg:pt-17 lg:pb-9">
@@ -59,7 +86,11 @@ export function Footer() {
           </div>
 
           <LinkColumn column={services} />
-          <LinkColumn column={company} />
+          <LinkColumn column={company}>
+            <li>
+              <CookieSettingsButton />
+            </li>
+          </LinkColumn>
 
           <div>
             <p className={columnTitleClasses}>{contact.title}</p>
@@ -88,8 +119,8 @@ export function Footer() {
                 </span>
               </address>
 
-              {/* Social profiles, opening in a new tab */}
-              <ul className="flex flex-wrap gap-x-5 gap-y-2 lg:max-w-75">
+              {/* Social profiles as icons only, opening in a new tab. The name is read out by screen readers. */}
+              <ul className="flex flex-wrap gap-3">
                 {social.map((profile) => (
                   <li key={profile.href}>
                     <a
@@ -97,12 +128,11 @@ export function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Plainflow on ${profile.label} (opens in a new tab)`}
-                      className="inline-flex min-h-9 items-center gap-2.5 text-base text-body transition-colors hover:text-brand"
+                      className="block rounded-full transition-opacity hover:opacity-70"
                     >
                       <IconTile>
                         <SocialIcon icon={profile.icon} className="size-4" />
                       </IconTile>
-                      {profile.label}
                     </a>
                   </li>
                 ))}
@@ -111,13 +141,14 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar with copyright and compliance */}
-        <div className="mt-9 flex flex-wrap items-center justify-between gap-2 border-t border-sky-soft pt-5 text-sm text-muted lg:mt-12 lg:pt-6">
-          <span>{copyright}</span>
-          <CookieSettingsButton />
+        <AskAiRow askAi={askAi} />
+
+        {/* Compliance first, on the left: the cookie notice sits in the right corner on tablet and desktop and would cover it */}
+        <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-sky-soft pt-5 text-sm text-muted lg:pt-6">
           <span>
             <span className="font-mono font-medium">{compliance.code}</span> {compliance.text}
           </span>
+          <span>{copyright}</span>
         </div>
       </div>
     </footer>

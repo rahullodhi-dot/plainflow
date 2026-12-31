@@ -102,10 +102,10 @@ export function SolutionsPillars({ pillars }: SolutionsPillarsProps) {
                       : "relative grid min-w-0 grid-cols-[3rem_minmax(0,1fr)] gap-4 pb-9 sm:block sm:pb-0"
                   }
                 >
-                  {/* Step node and animated connector line */}
+                  {/* Step number, centred over its card from tablet up, and the line to the next number */}
                   <div className="relative h-auto sm:h-14">
                     <span
-                      className={`relative z-10 flex size-11 items-center justify-center rounded-full border border-sky-soft/40 bg-ink font-mono text-label font-medium text-sky-soft after:pointer-events-none after:absolute after:-inset-px after:rounded-full after:border-[0.09375rem] after:border-brand-bright after:opacity-0 sm:size-14 sm:text-sm motion-safe:animate-[hpN_12s_linear_both] motion-safe:after:animate-[hpR_12s_var(--ease-out-expo)_both] ${stepDelay} ${
+                      className={`relative z-10 flex size-11 items-center justify-center rounded-full border border-sky-soft/40 bg-ink font-mono text-label font-medium text-sky-soft after:pointer-events-none after:absolute after:-inset-px after:rounded-full after:border-[0.09375rem] after:border-brand-bright after:opacity-0 sm:mx-auto sm:size-14 sm:text-sm motion-safe:animate-[hpN_12s_linear_both] motion-safe:after:animate-[hpR_12s_var(--ease-out-expo)_both] ${stepDelay} ${
                         index === 1
                           ? "motion-safe:after:[animation-delay:4s]"
                           : index === 2
@@ -119,7 +119,7 @@ export function SolutionsPillars({ pillars }: SolutionsPillarsProps) {
                     {!isLast && (
                       <span
                         aria-hidden="true"
-                        className="absolute top-13 -bottom-7 left-[1.375rem] w-px bg-sky-soft/22 sm:top-7 sm:right-[-1rem] sm:bottom-auto sm:left-[4.25rem] sm:h-px sm:w-auto lg:right-[-2.75rem]"
+                        className="absolute top-13 -bottom-7 left-[1.375rem] w-px bg-sky-soft/22 sm:top-7 sm:right-[calc(-50%+0.75rem)] sm:bottom-auto sm:left-[calc(50%+2.5rem)] sm:h-px sm:w-auto lg:right-[calc(-50%-1rem)]"
                       >
                         {/* Animated gradient fill */}
                         <i

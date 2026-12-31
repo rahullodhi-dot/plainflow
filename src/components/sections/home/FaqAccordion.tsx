@@ -8,6 +8,13 @@ import type { FaqItem } from "@/types";
 
 interface FaqAccordionProps {
   items: FaqItem[];
+  /** Adds schema.org FAQPage attributes, so search engines and AI tools can read the answers. */
+  withSchema?: boolean;
+}
+
+/** Microdata attributes for one element, or nothing when the list has no schema. */
+function schemaItem(withSchema: boolean, type: string, itemProp?: string) {
+  return withSchema ? { itemScope: true, itemType: `https://schema.org/${type}`, itemProp } : {};
 }
 
 /**
@@ -17,7 +24,7 @@ interface FaqAccordionProps {
  * Supports smooth keyboard disclosure, animated expand/collapse,
  * and rotating indicator icons matching the prototype.
  */
-export function FaqAccordion({ items }: FaqAccordionProps) {
+export function FaqAccordion({ items, withSchema = false }: FaqAccordionProps) {
   // First question open by default, as in the prototype
   const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
 
@@ -26,7 +33,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full" {...schemaItem(withSchema, "FAQPage")}>
       {items.map((item, index) => {
         const isOpen = openId === item.id;
         const isLast = index === items.length - 1;
@@ -34,6 +41,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
         return (
           <div
             key={item.id}
+            {...schemaItem(withSchema, "Question", "mainEntity")}
             className={cn(
               "border-t border-sky-soft/70 transition-[background-color,box-shadow] duration-500",
               isLast && "border-b",
@@ -62,7 +70,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
               </span>
 
               {/* Question Title */}
-              <span className="font-display text-base font-semibold leading-snug tracking-[-0.01em] text-ink transition-colors group-hover:text-brand sm:text-xl">
+              <span itemProp={withSchema ? "name" : undefined} className="font-display text-base font-semibold leading-snug tracking-[-0.01em] text-ink transition-colors group-hover:text-brand sm:text-xl">
                 {item.question}
               </span>
 
@@ -92,6 +100,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
 
             {/* Answer Drawer. inert keeps links in a closed answer out of the keyboard order */}
             <div
+              {...schemaItem(withSchema, "Answer", "acceptedAnswer")}
               inert={!isOpen}
               className={`grid transition-[grid-template-rows,opacity] duration-400 ease-out ${
                 isOpen
@@ -101,7 +110,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
             >
               <div className="overflow-hidden">
                 <div className="pt-0 pb-5 lg:pt-1 lg:pr-8 lg:pb-6.5 lg:pl-[3.75rem]">
-                  <p className="max-w-[40rem] font-sans text-note leading-relaxed text-body lg:text-base">
+                  <p itemProp={withSchema ? "text" : undefined} className="max-w-[40rem] font-sans text-note leading-relaxed text-body lg:text-base">
                     <FounderNameText text={item.answer} />
                   </p>
                 </div>

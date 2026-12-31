@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JetBrains_Mono, Poppins, Space_Grotesk } from "next/font/google";
 
 import { CookieConsent } from "@/components/layout/CookieConsent";
+import { ScrollToTopOnSamePage } from "@/components/layout/ScrollToTopOnSamePage";
 import { siteConfig } from "@/config/site";
 
 import "./globals.css";
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {children}
         <CookieConsent />
+        <ScrollToTopOnSamePage />
       </body>
     </html>
   );

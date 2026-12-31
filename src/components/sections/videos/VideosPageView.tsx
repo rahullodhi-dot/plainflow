@@ -12,6 +12,7 @@ import { VideoPlayerDialog } from "@/components/shared/VideoPlayerDialog";
 import { PageHero, PageHeroText } from "@/components/shared/PageHero";
 import type { VideoArticleLink, VideoLibraryItem, VideosPageContent } from "@/types";
 import { FounderNameText } from "@/components/shared/FounderNameText";
+import { OpenFromAddress } from "@/components/shared/OpenFromAddress";
 
 interface VideosPageViewProps {
   content: VideosPageContent;
@@ -26,6 +27,11 @@ export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
   const [filter, setFilter] = useState<VideoFilter>("all");
   const [activeVideo, setActiveVideo] = useState<VideoLibraryItem | null>(null);
   const closePlayer = useCallback(() => setActiveVideo(null), []);
+  // A menu link such as /videos?talk=L2 opens that talk
+  const openTalk = useCallback(
+    (talkId: string) => setActiveVideo(content.videos.find((video) => video.id === talkId) ?? null),
+    [content.videos],
+  );
   const featuredVideo = content.videos[0];
 
   const longVideos = useMemo(
@@ -63,6 +69,7 @@ export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
 
   return (
     <>
+      <OpenFromAddress param="talk" onOpen={openTalk} />
       <PageHero
         eyebrow={content.hero.eyebrow}
         title={

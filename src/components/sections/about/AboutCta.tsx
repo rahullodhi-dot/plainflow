@@ -1,19 +1,16 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
+import { FounderNameText } from "@/components/shared/FounderNameText";
+import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
-import { siteConfig } from "@/config/site";
 import type { AboutPageContent } from "@/types";
-import { FounderNameText } from "@/components/shared/FounderNameText";
-import { newTabProps } from "@/lib/utils";
 
 interface AboutCtaProps {
   cta: AboutPageContent["cta"];
 }
 
+/** Closing call to action on /about: book a demo, or read the CFO guides. */
 export function AboutCta({ cta }: AboutCtaProps) {
-  const { eyebrow, title, description, buttonLabel } = cta;
+  const { eyebrow, title, description, primaryCta, secondaryCta } = cta;
 
   return (
     <section className="bg-white pb-20 sm:pb-24 lg:pb-28">
@@ -39,15 +36,18 @@ export function AboutCta({ cta }: AboutCtaProps) {
                 <FounderNameText text={description} />
               </p>
 
-              <div className="mt-9">
-                <Link
-                  href={siteConfig.bookDemoHref}
-                  {...newTabProps(siteConfig.bookDemoHref)}
-                  className="inline-flex h-12 items-center gap-2.5 rounded-full bg-brand px-8 font-sans text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-brand-hover"
+              <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+                <ButtonLink href={primaryCta.href} shape="pill" withArrow>
+                  {primaryCta.label}
+                </ButtonLink>
+                <ButtonLink
+                  href={secondaryCta.href}
+                  variant="secondary"
+                  shape="pill"
+                  className="text-white shadow-[inset_0_0_0_0.09375rem_rgba(255,255,255,0.4)] hover:text-ink hover:shadow-none"
                 >
-                  <span>{buttonLabel}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                  {secondaryCta.label}
+                </ButtonLink>
               </div>
             </div>
           </div>

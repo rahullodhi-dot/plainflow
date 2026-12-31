@@ -11,7 +11,7 @@ export const videosPageContent: VideosPageContent = {
   hero: {
     eyebrow: "Founder Talks",
     title: {
-      lead: "Finance, explained",
+      lead: "AI in finance, explained",
       highlight: "plainly.",
     },
     description:
@@ -28,7 +28,7 @@ export const videosPageContent: VideosPageContent = {
   },
   library: {
     eyebrow: "The library",
-    title: "Every video, in one place.",
+    title: "Explainers and quick takes for finance teams.",
     filterLabel: "Filter videos",
     allLabel: "All",
     longLabel: "Explainers",

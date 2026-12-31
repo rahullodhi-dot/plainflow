@@ -1,5 +1,4 @@
 import { FaqAccordion } from "@/components/sections/home/FaqAccordion";
-import { FaqMoreLink } from "@/components/shared/FaqMoreLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import type { SolutionsPageContent } from "@/types";
@@ -12,7 +11,7 @@ interface SolutionsFaqProps {
  * Solutions page FAQ section.
  *
  * 2-column layout on tablet and desktop:
- * - Left column: sticky title, description and a link to /faq.
+ * - Left column: sticky title and description.
  * - Right column: interactive accordion with three product questions.
  */
 export function SolutionsFaq({ faq }: SolutionsFaqProps) {
@@ -32,7 +31,6 @@ export function SolutionsFaq({ faq }: SolutionsFaqProps) {
               <p className="mt-4 font-sans text-base leading-relaxed text-body">
                 {faq.subtitle}
               </p>
-              <FaqMoreLink link={faq.moreLink} />
             </Reveal>
           </div>
 

@@ -39,11 +39,15 @@ export function Hero() {
       <HeroWaves />
 
       {/* On desktop the whole column shrinks from the top centre to fit the screen */}
-      <div className="relative flex flex-col items-start sm:items-center lg:origin-top lg:scale-(--hero-fit) lg:pt-7.5">
+      <div className="relative flex flex-col items-start sm:items-center lg:origin-top lg:scale-(--hero-fit) lg:pt-5">
         <Eyebrow
           dashes="both"
           dashClassName="hidden lg:block"
-          className="animate-fade-up leading-[1.6] max-[389px]:text-xs max-[389px]:tracking-[0.05em] sm:justify-center"
+          // Divided by --hero-fit, so the label keeps its size when the hero shrinks on short screens
+          className={
+            "animate-fade-up leading-[1.6] max-[389px]:tracking-[0.05em] min-[390px]:text-label sm:justify-center sm:text-sm " +
+            "lg:text-[calc(var(--text-sm)/var(--hero-fit))]"
+          }
         >
           {/* Phones only: one short dash before the label, like the other section eyebrows */}
           <span aria-hidden="true" className="mr-2.5 inline-block h-[0.09375rem] w-4 bg-sky align-middle min-[390px]:mr-3 min-[390px]:w-6 sm:hidden" />
@@ -67,8 +71,10 @@ export function Hero() {
 
         <p
           className={
-            "mt-5 max-w-140 animate-fade-up text-note leading-[1.65] text-body [animation-delay:220ms] sm:mx-auto sm:mt-4 sm:text-lg sm:leading-[1.6] " +
-            "lg:mt-3.5 text-balance lg:max-w-275 lg:animate-fade-up lg:text-[1.0625rem] lg:leading-[1.55] lg:[animation-delay:900ms]"
+            "mt-5 max-w-140 animate-fade-up text-base leading-[1.65] text-body [animation-delay:220ms] sm:mx-auto sm:mt-4 sm:text-lg sm:leading-[1.6] " +
+            // Never under 16px, however far the hero shrinks. The box keeps a fixed height: a third
+            // line uses the empty space above the laptop, so nothing below it moves.
+            "lg:mt-3 lg:h-13 text-balance lg:max-w-290 lg:animate-fade-up lg:text-[max(1.125rem,calc(var(--text-base)/var(--hero-fit)))] lg:leading-[1.45] lg:[animation-delay:900ms]"
           }
         >
           {description}

@@ -72,6 +72,10 @@ Keep the placeholders; change only the surrounding words.
 Edit `mainNavigation` in `src/data/navigation.ts`. Items with `children` become a
 dropdown on desktop and a collapsible group on mobile. Both menus update together.
 
+The Resources menu shows columns: a child with a `column` gets an icon, a few direct links and an
+"All ..." link. `/videos?talk=L1` opens that talk and `/faq?question=erp` opens that answer, using the
+ids in `videos.ts` and `faq.ts`. If a title changes there, change it in the menu too.
+
 ### Add or remove an item in a list
 Add or remove the object in the array in the data file. Keep the same shape as the
 other items. Limits that exist because of the design:
@@ -111,7 +115,8 @@ pure CSS. Do not add new elements inside the desktop hero, and do not remove the
 ### Frequently asked questions
 `src/data/faq.ts` is the master copy. Other pages pick questions by id with `pickFaq([...])`, so the
 same question always has the same answer. Limits set by the team: homepage 5, Product & Solutions 3,
-CFO Guides 3, About none. Case study pages have their own questions about that story.
+CFO Guides 3, About none. Do not show the same question on two of these pages.
+Case study pages have their own questions about that story.
 
 ### Cookies and analytics
 Google Tag Manager loads only after the visitor accepts the cookie notice
@@ -156,7 +161,8 @@ Edit `src/config/site.ts`.
 - Tailwind classes only. No CSS modules, no styled-components, no new global CSS unless it
   is a design token or keyframe in `globals.css`.
 - Headings use the shared scale in `globals.css`: `heading-home` (homepage h1), `heading-page`
-  (h1), `heading-section` (h2), `heading-card` (h3). Do not set heading sizes by hand.
+  (h1), `heading-section` (h2), `heading-section-narrow` (h2 in a half-width tablet column),
+  `heading-card` (h3). Do not set heading sizes by hand.
 - Every page except the homepage starts with `PageHero` (`components/shared/PageHero.tsx`), so all
   page tops share one white background, height and layout.
 - Colour meaning in product screens and pictures: red is only for the brand and buttons, green

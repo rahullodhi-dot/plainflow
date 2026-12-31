@@ -51,7 +51,7 @@ export function CaseStudyCard({
                 aria-hidden="true"
                 className="absolute inset-0 bg-[linear-gradient(0deg,rgba(5,5,8,0.72)_0%,rgba(5,5,8,0)_50%),linear-gradient(160deg,rgba(139,0,13,0)_50%,rgba(139,0,13,0.28)_100%)]"
               />
-              <span className="absolute top-4 left-[1.125rem] inline-flex h-[1.875rem] items-center rounded-full bg-ink/45 px-3 font-mono text-xs font-medium tracking-[0.08em] text-white uppercase backdrop-blur-md lg:top-[1.625rem] lg:left-7 lg:h-8 lg:px-3.5">
+              <span className="absolute top-4 left-[1.125rem] mr-[1.125rem] inline-flex min-h-[1.875rem] items-center rounded-2xl bg-ink/45 px-3 py-1.5 font-mono text-xs font-medium tracking-[0.08em] text-white uppercase backdrop-blur-md lg:top-[1.625rem] lg:left-7 lg:mr-7 lg:min-h-8 lg:px-3.5">
                 {study.industry.split(" · ").slice(0, 2).join(" · ")}
               </span>
               <div className="absolute bottom-[1.125rem] left-5 text-white drop-shadow-[0_8px_30px_rgba(0,0,0,0.35)] lg:bottom-[1.625rem] lg:left-8">

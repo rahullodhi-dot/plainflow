@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import type { FooterContent, NavItem } from "@/types";
 
 /**
@@ -62,33 +63,61 @@ export const mainNavigation: NavItem[] = [
     href: "/cfo-guides",
     menuLabels: {
       featured: "Featured guide",
-      featuredCta: "Get the free guide",
-      list: "Learn and explore",
+      featuredCta: "Read the guide",
     },
+    // The first guide is the featured card, the rest are three columns of direct links.
+    // `?talk=` and `?question=` open that video or answer: use the ids from videos.ts and
+    // faq.ts, and keep the titles the same as there.
     children: [
       {
-        label: "Designing the new AI finance stack",
+        label: "A CFO’s guide to designing the new AI finance stack",
         mobileLabel: "Guide: the new AI finance stack",
         href: "/cfo-guides#ai-finance-stack",
-        image: "/images/cfo-guides/background-night-city.webp",
+        description: "Free · 13-page PDF",
+        illustration: "guide",
       },
       {
         label: "CFO Guides",
         href: "/cfo-guides",
-        category: "Read",
         description: "Practical reading for finance leaders",
+        column: {
+          icon: "guides",
+          links: [
+            {
+              label: "The CFO’s guide to evaluating AI partners",
+              href: "/cfo-guides#evaluating-ai-partners",
+              note: "Free · 10-page PDF",
+            },
+          ],
+          allLabel: "All CFO guides",
+        },
       },
       {
         label: "Founder Talks",
         href: "/videos",
-        category: "Watch",
-        description: "Explainers and quick takes from our founder",
+        description: "Explainers and quick takes",
+        column: {
+          icon: "talks",
+          links: [
+            { label: "What every finance person should know", href: "/videos?talk=L1", category: "Explainer" },
+            { label: "What is the right AI finance stack today?", href: "/videos?talk=L2", category: "Explainer" },
+          ],
+          allLabel: "All founder talks",
+        },
       },
       {
         label: "FAQs",
         href: "/faq",
-        category: "Ask",
         description: "Quick answers to common questions",
+        column: {
+          icon: "questions",
+          links: [
+            { label: "What does Plainflow do?", href: "/faq?question=what" },
+            { label: "Do we have to replace our ERP?", href: "/faq?question=erp" },
+            { label: "Where does our data live?", href: "/faq?question=data" },
+          ],
+          allLabel: "All FAQs",
+        },
       },
     ],
   },
@@ -124,6 +153,11 @@ export const mainNavigation: NavItem[] = [
   { label: "About", href: "/about" },
 ];
 
+// The question the "Ask AI about Plainflow" links type into each assistant
+const askAiQuestion = encodeURIComponent(
+  `Summarize what Plainflow (${siteConfig.url}) is, who it is built for, and how it helps finance teams with several entities consolidate and report without replacing their ERP.`,
+);
+
 /**
  * Global footer columns and metadata.
  * Sourced directly from Footer.dc.html in the design prototype.
@@ -153,6 +187,17 @@ export const footerContent: FooterContent = {
       { label: "About", href: "/about" },
       // Opens a new email to the same address as contact.email below
       { label: "Contact", href: "mailto:info@plainflow.ai" },
+    ],
+  },
+  askAi: {
+    title: "Ask AI about Plainflow",
+    links: [
+      { label: "ChatGPT", href: `https://chatgpt.com/?q=${askAiQuestion}` },
+      { label: "Claude", href: `https://claude.ai/new?q=${askAiQuestion}` },
+      // udm=50 is Google's AI search, which runs on Gemini. The Gemini app itself has no
+      // documented way to open with a question typed in.
+      { label: "Google AI", href: `https://www.google.com/search?udm=50&q=${askAiQuestion}` },
+      { label: "Perplexity", href: `https://www.perplexity.ai/search/new?q=${askAiQuestion}` },
     ],
   },
   contact: {

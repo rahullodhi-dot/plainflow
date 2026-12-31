@@ -10,6 +10,8 @@ interface SolutionsHeroProps {
 
 /** Top of /product-and-solutions: heading, introduction and quick links to the six use cases. */
 export function SolutionsHero({ hero, useCases }: SolutionsHeroProps) {
+  const { heading, contactLink, text } = hero.quickSolve;
+
   return (
     <PageHero
       eyebrow={hero.eyebrow}
@@ -19,9 +21,13 @@ export function SolutionsHero({ hero, useCases }: SolutionsHeroProps) {
         </>
       }
       aside={
-        <nav aria-label={hero.quickSolveHeading}>
-          <p className="mb-3.5 font-mono text-xs font-medium tracking-[0.08em] text-muted uppercase">
-            {hero.quickSolveHeading}
+        <nav aria-label={heading}>
+          <p className="font-display text-xl font-semibold text-ink">{heading}</p>
+          <p className="mt-1.5 mb-4 text-note leading-normal text-body">
+            <a href={contactLink.href} className="font-semibold text-brand underline-offset-4 hover:underline">
+              {contactLink.label}
+            </a>
+            {text}
           </p>
           <ul className="grid gap-3 sm:grid-cols-2">
             {useCases.map((useCase) => (

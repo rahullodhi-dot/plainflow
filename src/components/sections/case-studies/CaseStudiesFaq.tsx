@@ -1,5 +1,4 @@
 import { FaqAccordion } from "@/components/sections/home/FaqAccordion";
-import { FaqMoreLink } from "@/components/shared/FaqMoreLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import type { CaseStudiesPageContent } from "@/types";
@@ -16,7 +15,7 @@ interface CaseStudiesFaqProps {
  * Phones stack the intro above the questions; tablets and desktop place them side by side.
  */
 export function CaseStudiesFaq({ faq, variant = "index" }: CaseStudiesFaqProps) {
-  const { eyebrow, title, subtitle, moreLink, items } = faq;
+  const { eyebrow, title, subtitle, items } = faq;
   const isDetail = variant === "detail";
 
   return (
@@ -47,13 +46,13 @@ export function CaseStudiesFaq({ faq, variant = "index" }: CaseStudiesFaqProps) 
               <p className="mt-4 font-sans text-base leading-[1.65] text-body">
                 {subtitle}
               </p>
-              <FaqMoreLink link={moreLink} />
             </Reveal>
           </div>
 
           {/* FAQ Accordion List */}
           <Reveal delay={150} className="w-full sm:col-start-2">
-            <FaqAccordion items={items} />
+            {/* Only the story pages: their questions appear nowhere else on the site */}
+            <FaqAccordion items={items} withSchema={isDetail} />
           </Reveal>
         </div>
       </div>

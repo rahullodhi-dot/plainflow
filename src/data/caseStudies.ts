@@ -464,7 +464,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       challenge: "Thirty-five companies kept 48 sets of books across four ERP platforms. Controllers exported trial balances and built schedules by hand; at one entity the monthly close took more than 100 staff hours.",
       whatPlainflowDid: "Plainflow connects read-only to each ERP, standardizes the data, matches intercompany transactions and prepares consolidation schedules. Controllers approve every stage.",
       quote: {
-        text: "This work with the Plainflow team gave us a stronger foundation for both speed and accuracy, aligning KPIs and providing timely visibility across divisions and countries for our IPO readiness.",
+        text: "This work with the Plainflow team gave us a stronger foundation for both [speed and accuracy], aligning KPIs and providing timely visibility across divisions and countries for our IPO readiness.",
         fullText: "As we get to our listed company status, both speed and accuracy of Financial Reporting, in this case driven by the automation tool you have worked to synthesize together, will play a pivotal role. This work with the Plainflow team gave us a stronger foundation for both, aligning KPIs and providing timely visibility across divisions and countries for our IPO readiness.",
         role: "Group CEO",
       },
@@ -493,11 +493,11 @@ export const caseStudiesContent: CaseStudiesPageContent = {
         messyParts: [
           {
             title: "Different entities, different financial rules.",
-            description: "Thirty-five companies maintained 48 sets of books across four ERP platforms (SAP Business One, Microsoft Dynamics NAV, Exact and Xero) and different local accounting conventions. Controllers had to extract, map and standardize each entity’s financial data before it could be consolidated.",
+            description: "Thirty-five companies maintained 48 sets of books across four ERP platforms (SAP Business One, Microsoft Dynamics NAV, Exact and Xero) and different local accounting conventions. Differences in languages, financial-year settings, currencies and depreciation rules created opportunities for data to be omitted or misclassified. Controllers had to extract, map and standardize each entity’s financial data before it could be consolidated.",
           },
           {
             title: "Intercompany transactions had to reconcile across entities.",
-            description: "Every related-party transaction had to be identified, matched on both sides, disclosed correctly and eliminated during consolidation. Different account codes, descriptions and data formats made this difficult to manage manually.",
+            description: "Companies bought and sold from one another across the group. Every related-party transaction had to be identified, matched on both sides, disclosed correctly and eliminated during consolidation. Different account codes, descriptions and data formats made this difficult to manage manually.",
           },
           {
             title: "Every acquisition added another layer of complexity.",
@@ -576,12 +576,12 @@ export const caseStudiesContent: CaseStudiesPageContent = {
       quote: {
         text: "My intention was to ensure that we are building a solution that genuinely reduces manual effort for AP while strengthening vendor verification and controls, rather than simply shifting the existing activities from Excel to another platform.",
         fullText: "My intention was to ensure that we are building a solution that genuinely reduces manual effort for AP while strengthening vendor verification and controls, rather than simply shifting the existing activities from Excel to another platform.",
-        role: "Assistant Director, Accounting",
+        role: "Assistant Director, Accounting (Accounts Payable)",
       },
       image: "/images/case-studies/saas.jpg",
       badge: { value: "5", label: "workflows, one platform" },
       metrics: [
-        { label: "Workflows live", value: "5" },
+        { label: "Connected workflows", value: "5" },
         { label: "Actions tracked in 30 days", value: "1,915" },
         { label: "Scope to first close", value: "~5 weeks" },
       ],
@@ -733,8 +733,7 @@ export const caseStudiesContent: CaseStudiesPageContent = {
     title: "Straight answers.",
     subtitle:
       "If it can’t be traced, it isn’t published. That goes for our answers too.",
-    moreLink: { label: "See all questions", href: "/faq" },
-    items: pickFaq(["results", "time", "industries", "ref", "diff"]),
+    items: pickFaq(["results", "industries", "ref", "engagement", "own"]),
   },
   cta: {
     eyebrow: "Your story is next",

@@ -54,7 +54,7 @@ export const faqPageContent: FaqPageContent = {
           number: "03",
           question: "Do we have to replace our ERP?",
           answer:
-            "No. We work with the ERPs you have. There are pre-built connectors for SAP, NetSuite, Dynamics, Tally and others, and where there is no connector your ERP’s own export is enough to start.",
+            "No. We work with the ERPs you have. There are pre-built connectors for SAP, NetSuite, Microsoft Dynamics, Tally and others, and where there is no connector your ERP’s own export is enough to start.",
         },
         {
           id: "who",
@@ -161,14 +161,14 @@ export const faqPageContent: FaqPageContent = {
           number: "16",
           question: "How long until we see results?",
           answer:
-            "It depends on how many entities and systems you run. We map that with you on the first call.",
+            "About five to eight weeks in our published customer stories. The exact time depends on how many entities and systems you run, and we map that with you on the first call.",
         },
         {
           id: "systems",
           number: "17",
-          question: "Which systems can Plainflow connect to?",
+          question: "Which ERPs and accounting systems does Plainflow work with?",
           answer:
-            "ERP systems, spreadsheets and legacy systems, across multiple entities. If you rely on a specific system, ask on your call and we’ll confirm how it connects.",
+            "ERPs and accounting systems such as SAP, NetSuite, Microsoft Dynamics, Tally, Exact and Xero, plus spreadsheets, bank files and legacy systems. If you rely on a specific system, ask on your call and we’ll confirm how it connects.",
         },
         {
           id: "leave",

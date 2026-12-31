@@ -57,7 +57,7 @@ export const aboutContent: AboutPageContent = {
       },
       {
         word: "Flow",
-        text: "is what happens once that is understood. The agents take the matching, chasing and re-keying, and your people keep the judgment.",
+        text: "is what happens once that is understood. The agents take the matching, chasing and rekeying, and your people keep the judgment.",
       },
     ],
     image: "/images/plain-first-waves.webp",
@@ -101,23 +101,14 @@ export const aboutContent: AboutPageContent = {
       "A dedicated group of finance veterans, systems architects, and enterprise engineers.",
     members: [
       {
-        name: "Naveen Agnihotri",
-        role: "Founder & CEO",
-        avatar: "/images/naveen-agnihotri.jpg",
-        profileHref: founderPageHref,
-        bio: "AI entrepreneur and investor, building technology companies since 2005. PhD from Columbia University, with research at MIT.",
-      },
-      {
         name: "Plainflow Finance Practice",
         role: "Finance & Accounting Leadership",
-        avatar: "",
         initials: "PF",
         bio: "Chartered accountants and controllers with decades of combined experience across Fortune 500 consolidations, IPOs, and cross-border M&A.",
       },
       {
         name: "Plainflow Engineering",
         role: "AI & Distributed Systems",
-        avatar: "",
         initials: "PE",
         bio: "Engineers specializing in high-throughput financial data pipelines, private model inference, and deterministic transaction verification.",
       },
@@ -128,7 +119,7 @@ export const aboutContent: AboutPageContent = {
     title: "See Plainflow on your own entity structure.",
     description:
       "Schedule a 30-minute walkthrough with Naveen to see how Plainflow untangles multi-entity closes in production.",
-    buttonLabel: "Book a demo",
-    buttonHref: siteConfig.bookDemoHref,
+    primaryCta: { label: "Book a demo", href: siteConfig.bookDemoHref },
+    secondaryCta: { label: "Explore the CFO guides", href: "/cfo-guides" },
   },
 };

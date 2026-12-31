@@ -9,7 +9,7 @@ import type { WhyPlainflowCard } from "@/types";
  * Heading and intro, then four numbered reason cards beside a photo.
  */
 export function WhyPlainflow() {
-  const { eyebrow, title, description, cards } = whyPlainflowContent;
+  const { eyebrow, title, description, cards, image } = whyPlainflowContent;
 
   return (
     <section
@@ -58,8 +58,8 @@ export function WhyPlainflow() {
           <Reveal delay={240} className="h-full lg:col-span-5">
             <div className="relative aspect-[4/3] h-full overflow-hidden rounded-[1.25rem] bg-ink lg:aspect-auto lg:min-h-full">
               <Image
-                src="/images/man-data-M-cropped.jpg"
-                alt="Finance executive standing inside glowing data architecture walls"
+                src={image.src}
+                alt={image.alt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"

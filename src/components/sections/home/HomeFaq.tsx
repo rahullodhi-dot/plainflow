@@ -1,4 +1,3 @@
-import { FaqMoreLink } from "@/components/shared/FaqMoreLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { homeFaqContent } from "@/data/home";
@@ -11,7 +10,7 @@ import { FaqAccordion } from "./FaqAccordion";
  * All text content originates from src/data/home.ts (homeFaqContent).
  */
 export function HomeFaq() {
-  const { eyebrow, title, subtitle, moreLink, items } = homeFaqContent;
+  const { eyebrow, title, subtitle, items } = homeFaqContent;
 
   return (
     <section id="faq" className="relative bg-white pt-14 pb-10 sm:pt-20 lg:pt-14 lg:pb-12">
@@ -30,7 +29,6 @@ export function HomeFaq() {
               <p className="mt-4 font-sans text-base leading-relaxed text-body">
                 {subtitle}
               </p>
-              <FaqMoreLink link={moreLink} />
             </Reveal>
           </div>
 

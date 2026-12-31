@@ -6,6 +6,7 @@ import { CaseStudyDetailHero } from "@/components/sections/case-study/CaseStudyD
 import { CaseStudyRail, type TocItem } from "@/components/sections/case-study/CaseStudyRail";
 import { CaseStudyRelated } from "@/components/sections/case-study/CaseStudyRelated";
 import { CaseStudyResults } from "@/components/sections/case-study/CaseStudyResults";
+import { CaseStudySchema } from "@/components/sections/case-study/CaseStudySchema";
 import { CaseStudiesCta } from "@/components/sections/case-studies/CaseStudiesCta";
 import { CaseStudiesFaq } from "@/components/sections/case-studies/CaseStudiesFaq";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
@@ -107,7 +108,8 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
       )}
 
       {/* 3. Main Body with Sticky TOC Rail and Deep-Dive Article */}
-      <div className="bg-white pt-11 pb-4 lg:pt-18 lg:pb-30">
+      <div className="bg-white pt-11 pb-4 lg:pt-18 lg:pb-30" itemScope itemType="https://schema.org/Article">
+        <CaseStudySchema study={study} />
         <div className="mx-auto max-w-[60rem] px-5 sm:px-10 lg:max-w-[90rem] lg:px-20">
           <div className="grid grid-cols-1 items-start lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:gap-30">
             {/* Sticky Navigation Rail */}

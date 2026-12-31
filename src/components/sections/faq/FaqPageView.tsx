@@ -1,11 +1,12 @@
 "use client";
 
 import { Search } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { PageHero, PageHeroText } from "@/components/shared/PageHero";
 import type { FaqCategory, FaqItem, FaqPageContent } from "@/types";
 import { FounderNameText } from "@/components/shared/FounderNameText";
+import { OpenFromAddress } from "@/components/shared/OpenFromAddress";
 
 interface FaqPageViewProps {
   content: FaqPageContent;
@@ -38,6 +39,7 @@ function FaqQuestion({
 
   return (
     <div
+      id={`faq-question-${item.id}`}
       className={`border-t border-sky-soft/70 ${isLast ? "border-b" : ""}`}
       itemProp="mainEntity"
       itemScope
@@ -177,6 +179,13 @@ export function FaqPageView({ content }: FaqPageViewProps) {
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  // A menu link such as /faq?question=erp opens that answer and brings it into view
+  const openQuestion = useCallback((questionId: string) => {
+    setSearch("");
+    setOpenQuestionId(questionId);
+    document.getElementById(`faq-question-${questionId}`)?.scrollIntoView({ block: "center" });
+  }, []);
+
   const topicNavigation = (
     <nav aria-label={content.topicsLabel}>
       {content.categories.map((category) => (
@@ -212,6 +221,7 @@ export function FaqPageView({ content }: FaqPageViewProps) {
 
   return (
     <>
+      <OpenFromAddress param="question" onOpen={openQuestion} />
       <PageHero
         eyebrow={content.hero.eyebrow}
         title={

@@ -127,7 +127,7 @@ export const howItWorksContent: HowItWorksContent = {
       number: "02",
       title: "Consolidate",
       description:
-        "Charts of accounts are mapped to one group structure. Intercompany is eliminated, currencies are translated, and timing differences are carried, not buried. We propose the mapping; your team approves it.",
+        "Charts of accounts are mapped to one group structure. FX is translated, intercompany is eliminated, and timing differences are carried, not buried. We propose the mapping; your team approves it.",
       caption: "Accounts are mapped once. FX and eliminations run automatically.",
     },
     {
@@ -161,7 +161,7 @@ export const howItWorksContent: HowItWorksContent = {
     ],
     total: {
       label: "Consolidated group",
-      note: "FX and intercompany eliminated",
+      note: "FX translated, intercompany eliminated",
       closedIn: "Consolidated in 3 days",
     },
   },
@@ -214,6 +214,10 @@ export const whyPlainflowContent: WhyPlainflowContent = {
         "The agents run inside your environment and are read-only by default. Anything written back goes through an approval gate and leaves an audit trail. SOC 2 Type II compliant.",
     },
   ],
+  image: {
+    src: "/images/why-plainflow-data-room.webp",
+    alt: "Finance executive standing in a room with walls of glowing financial data",
+  },
 };
 
 /** Banner for advisory firms, under the homepage questions. */
@@ -304,7 +308,6 @@ export const homeFaqContent: HomeFaqContent = {
   title: "Questions we hear in the first meeting.",
   subtitle:
     "“Does it make up numbers?” “Where does our data go?” The questions every CFO asks first, answered.",
-  moreLink: { label: "See all questions", href: "/faq" },
   items: pickFaq(["what", "diff", "erp", "data", "time"]),
 };
 

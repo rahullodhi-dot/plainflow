@@ -49,7 +49,7 @@ export function UseCaseCard({ useCase, index, related, messyPartLabel, relatedLa
       <div className="mx-auto max-w-[60rem] px-5 sm:px-10 lg:max-w-[90rem] lg:px-20">
         <Reveal>
           <div
-            className={`grid grid-cols-1 items-center gap-6 sm:grid-cols-2 sm:gap-8 lg:gap-20 ${
+            className={`grid grid-cols-1 items-center gap-6 sm:grid-cols-2 sm:gap-7 lg:gap-20 ${
               isImageRight
                 ? "lg:grid-cols-[minmax(0,1fr)_35rem]"
                 : "lg:grid-cols-[35rem_minmax(0,1fr)]"
@@ -72,7 +72,7 @@ export function UseCaseCard({ useCase, index, related, messyPartLabel, relatedLa
             <div className={isImageRight ? "sm:order-1" : "sm:order-2"}>
               <Eyebrow dashes="start">{useCase.tag}</Eyebrow>
 
-              <h2 className="heading-section mt-4 text-ink [text-wrap:balance]">
+              <h2 className="heading-section-narrow mt-4 text-ink">
                 {useCase.heading}
               </h2>
 

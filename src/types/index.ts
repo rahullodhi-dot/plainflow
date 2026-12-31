@@ -3,7 +3,7 @@ export interface NavLink {
   /** Shorter label for the mobile menu. Falls back to `label`. */
   mobileLabel?: string;
   /** Line drawing on the featured card, for links without a photo. */
-  illustration?: "consolidation";
+  illustration?: "consolidation" | "guide";
   label: string;
   href: string;
   /** Short line under the label in a desktop dropdown, e.g. "Watch walkthroughs and explainers". */
@@ -12,6 +12,28 @@ export interface NavLink {
   category?: string;
   /** Background photo used on the featured card in the desktop Blog mega-menu. */
   image?: string;
+  /**
+   * Turns the link into a column of the desktop menu: an icon and title, a few direct
+   * links, then a link to the whole page. The mobile menu shows only the link itself.
+   */
+  column?: {
+    icon: NavIconKey;
+    links: NavColumnLink[];
+    allLabel: string;
+  };
+}
+
+/** Icon keys for the menu columns. Mapped to Lucide icons in Navigation.tsx. */
+export type NavIconKey = "guides" | "talks" | "questions";
+
+/** A direct link inside a menu column, e.g. one guide or one question. */
+export interface NavColumnLink {
+  label: string;
+  href: string;
+  /** Small red line above the label, e.g. "Explainer". */
+  category?: string;
+  /** Small grey line under the label, e.g. "Free · 10-page PDF". */
+  note?: string;
 }
 
 /**
@@ -22,13 +44,15 @@ export interface NavItem extends NavLink {
   children?: NavLink[];
   /**
    * Every dropdown is a wide panel across the header, so all menus look the same. The
-   * first child is shown as a large featured card and the rest as a two column grid.
+   * first child is shown as a large featured card and the rest as a two column grid,
+   * or as columns of direct links when they have a `column`.
    */
   /** Headings for the panel. */
   menuLabels?: {
     featured: string;
     featuredCta: string;
-    list: string;
+    /** Small heading above the grid. Not used when the children are columns. */
+    list?: string;
   };
   /** Link under the children, e.g. "View all articles". Shown on desktop and mobile. */
   allLink?: NavLink;
@@ -46,6 +70,8 @@ export interface FooterContent {
   description: string;
   services: FooterColumn;
   company: FooterColumn;
+  /** Links that open an AI assistant with a question about Plainflow already typed in. */
+  askAi: FooterColumn;
   contact: {
     title: string;
     /** Visible text of the email link, e.g. "Contact us". */
@@ -295,6 +321,8 @@ export interface WhyPlainflowContent {
   description: string;
   /** Keep 4: desktop shows them as one row of four columns. */
   cards: WhyPlainflowCard[];
+  /** Tall picture beside the cards. It fills its frame, so the edges may be cropped. */
+  image: { src: string; alt: string };
 }
 
 /** Light banner for advisory firms, just above the closing call to action on the homepage. */
@@ -451,18 +479,11 @@ export interface VideosPageContent {
   videos: VideoLibraryItem[];
 }
 
-/** Link from a page's FAQ section to the full FAQ page. */
-export interface FaqMoreLinkContent {
-  label: string;
-  href: string;
-}
-
 /** FAQ section content on the homepage. */
 export interface HomeFaqContent {
   eyebrow: string;
   title: string;
   subtitle: string;
-  moreLink: FaqMoreLinkContent;
   items: FaqItem[];
 }
 
@@ -540,7 +561,12 @@ export interface SolutionsPageContent {
     };
     /** One entry per paragraph under the headline. */
     description: string[];
-    quickSolveHeading: string;
+    /** Intro above the use case links. `text` follows straight after the contact link. */
+    quickSolve: {
+      heading: string;
+      contactLink: { label: string; href: string };
+      text: string;
+    };
   };
   /** Small label above the problem each use case solves. */
   messyPartLabel: string;
@@ -572,7 +598,6 @@ export interface SolutionsPageContent {
     eyebrow: string;
     title: string;
     subtitle: string;
-    moreLink: FaqMoreLinkContent;
     items: FaqItem[];
   };
   cta: {
@@ -706,7 +731,6 @@ export interface CfoGuidesPageContent {
     eyebrow: string;
     title: string;
     subtitle: string;
-    moreLink: FaqMoreLinkContent;
     items: FaqItem[];
   };
 }
@@ -857,14 +881,13 @@ export interface AboutPrinciple {
   description: string;
 }
 
+/** One team in the "Leadership & Team" section. */
 export interface AboutTeamMember {
   name: string;
   role: string;
   bio: string;
-  avatar: string;
-  initials?: string;
-  /** Personal page, if the member has one. The name and photo link there. */
-  profileHref?: string;
+  /** Two letters shown in the red circle. */
+  initials: string;
 }
 
 export interface AboutPageContent {
@@ -911,8 +934,8 @@ export interface AboutPageContent {
     eyebrow: string;
     title: string;
     description: string;
-    buttonLabel: string;
-    buttonHref: string;
+    primaryCta: { label: string; href: string };
+    secondaryCta: { label: string; href: string };
   };
 }
 
@@ -1163,7 +1186,6 @@ export interface CaseStudiesPageContent {
     eyebrow: string;
     title: string;
     subtitle: string;
-    moreLink: FaqMoreLinkContent;
     items: FaqItem[];
   };
   cta: {

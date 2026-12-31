@@ -3,13 +3,16 @@
 import { cookieNoticeContent } from "@/data/cookies";
 import { saveCookieChoice } from "@/lib/cookieConsent";
 
-/** Footer button that opens the cookie notice again, so visitors can change their choice. */
+/**
+ * Opens the cookie notice again, so visitors can change their choice.
+ * Sits in the footer's Company column and looks like the links above it.
+ */
 export function CookieSettingsButton() {
   return (
     <button
       type="button"
       onClick={() => saveCookieChoice(null)}
-      className="min-h-6 cursor-pointer underline-offset-4 hover:text-brand hover:underline"
+      className="block cursor-pointer py-1.75 text-base text-body transition-colors hover:text-brand lg:mt-3 lg:py-0"
     >
       {cookieNoticeContent.settingsLabel}
     </button>
