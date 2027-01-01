@@ -119,7 +119,7 @@ export function SolutionsPillars({ pillars }: SolutionsPillarsProps) {
                     {!isLast && (
                       <span
                         aria-hidden="true"
-                        className="absolute top-13 -bottom-7 left-[1.375rem] w-px bg-sky-soft/22 sm:top-7 sm:right-[calc(-50%+0.75rem)] sm:bottom-auto sm:left-[calc(50%+2.5rem)] sm:h-px sm:w-auto lg:right-[calc(-50%-1rem)]"
+                        className="absolute top-13 -bottom-7 left-[1.375rem] w-px bg-brand-bright/45 sm:top-7 sm:right-[calc(-50%+0.75rem)] sm:bottom-auto sm:left-[calc(50%+2.5rem)] sm:h-px sm:w-auto lg:right-[calc(-50%-1rem)]"
                       >
                         {/* Animated gradient fill */}
                         <i
@@ -129,8 +129,8 @@ export function SolutionsPillars({ pillars }: SolutionsPillarsProps) {
                         <b
                           className={`absolute top-0 -left-[0.21875rem] size-2 rounded-full bg-white opacity-0 shadow-[0_0_0_0.25rem_rgba(221,43,76,0.35),0_0_1.375rem_0.375rem_rgba(221,43,76,0.7)] sm:-top-[0.21875rem] sm:left-0 motion-safe:animate-[hpCy_12s_var(--ease-in-out-cubic)_both] sm:motion-safe:animate-[hpC_12s_var(--ease-in-out-cubic)_both] ${stepDelay}`}
                         />
-                        {/* Arrowhead on tablet & desktop, at the end of the line */}
-                        <span className="hidden sm:absolute sm:top-1/2 sm:-right-1 sm:block sm:-translate-y-1/2 sm:text-brand-bright">
+                        {/* Arrowhead on tablet & desktop. Its tip sits exactly on the end of the line, so the two read as one arrow */}
+                        <span className="hidden sm:absolute sm:top-1/2 sm:-right-[0.3125rem] sm:block sm:-translate-y-1/2 sm:text-brand-bright">
                           <ChevronRight className="block size-4" />
                         </span>
                       </span>

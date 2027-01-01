@@ -11,6 +11,7 @@ const buttonClasses = "min-h-11 flex-1 cursor-pointer rounded-full px-5 text-sm 
 /**
  * Cookie notice at the bottom of every page, rendered by the root layout.
  * Google Tag Manager loads only after the visitor accepts.
+ * On phones the footer adds space while the notice is open (it looks for the id), so nothing stays covered.
  */
 export function CookieConsent() {
   // "pending" while the page renders on the server, so the notice never flashes for people who already chose
@@ -39,6 +40,7 @@ export function CookieConsent() {
 
       {choice === null && (
         <section
+          id="cookie-notice"
           aria-label={cookieNoticeContent.label}
           className="fixed inset-x-3 bottom-3 z-40 rounded-2xl border border-line bg-white p-4 shadow-[0_1.5rem_3rem_-1rem_rgba(10,10,14,0.35)] sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-96 sm:p-5"
         >

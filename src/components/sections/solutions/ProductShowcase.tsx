@@ -40,7 +40,7 @@ export function ProductShowcase({ showcase }: ProductShowcaseProps) {
   }, [activeIndex]);
 
   return (
-    <section id="product" className="mt-12 bg-[#F1F7FC] lg:mt-24">
+    <section id="product" className="bg-[#F1F7FC]">
       <div className="mx-auto w-full max-w-[60rem] px-5 pt-13 pb-11 sm:px-10 lg:max-w-[90rem] lg:px-20 lg:py-[4.5rem]">
         <div className="grid grid-cols-1 items-center lg:grid-cols-[21.875rem_minmax(0,1fr)] lg:gap-16">
           {/* Left Column (Desktop) / Top Header + Pill Tabs (Mobile & Tablet) */}

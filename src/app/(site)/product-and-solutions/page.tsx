@@ -24,8 +24,8 @@ export const metadata: Metadata = {
  *
  * Mirrors Solutions.dc.html & SolutionsR.dc.html:
  * 1. Dark atmosphere Hero with radial glow and 6-use-case quick-jump matrix.
- * 2. 6 alternating Use Case Deep-Dive Cards with illustrations, bullets, and case study links.
- * 3. Interactive "See the product" 6-screen showcase; the tabs switch the screen.
+ * 2. Interactive "See the product" 6-screen showcase; the tabs switch the screen. The team asked for it near the top.
+ * 3. 6 alternating Use Case Deep-Dive Cards with illustrations, bullets, and case study links.
  * 4. "How Plainflow works." 3-step animated workflow (Understand, Automate, Control).
  * 5. 2-Column FAQ section with sticky intro/card and accordion.
  * 6. Closing CTA banner card.
@@ -38,8 +38,11 @@ export default function ProductAndSolutionsPage() {
       {/* Hero section */}
       <SolutionsHero hero={hero} useCases={useCases} />
 
+      {/* Interactive "See the product" 6-screen showcase */}
+      <ProductShowcase showcase={productShowcase} />
+
       {/* 6 Use Case Deep-Dive Cards */}
-      <div>
+      <div className="pb-12 lg:pb-24">
         {useCases.map((useCase, index) => (
           <UseCaseCard
             key={useCase.id}
@@ -51,9 +54,6 @@ export default function ProductAndSolutionsPage() {
           />
         ))}
       </div>
-
-      {/* Interactive "See the product" 6-screen showcase */}
-      <ProductShowcase showcase={productShowcase} />
 
       {/* How Plainflow works: 3 animated workflow steps */}
       <SolutionsPillars pillars={pillars} />

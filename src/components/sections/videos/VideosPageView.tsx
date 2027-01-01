@@ -233,16 +233,20 @@ export function VideosPageView({ content, articleLinks }: VideosPageViewProps) {
               <FounderNameText text={content.cta.description} />
             </p>
           </div>
-          <ButtonLink
-            href={content.cta.buttonHref}
-            variant="primary"
-            size="md"
-            shape="pill"
-            className="relative flex-none"
-            withArrow
-          >
-            {content.cta.buttonLabel}
-          </ButtonLink>
+          <div className="relative flex flex-none flex-wrap gap-4">
+            <ButtonLink href={content.cta.buttonHref} variant="primary" size="md" shape="pill" withArrow>
+              {content.cta.buttonLabel}
+            </ButtonLink>
+            <ButtonLink
+              href={content.cta.secondaryCta.href}
+              variant="secondary"
+              size="md"
+              shape="pill"
+              className="text-white shadow-[inset_0_0_0_0.09375rem_rgba(255,255,255,0.4)] hover:text-ink hover:shadow-none"
+            >
+              {content.cta.secondaryCta.label}
+            </ButtonLink>
+          </div>
         </Reveal>
       </section>
 

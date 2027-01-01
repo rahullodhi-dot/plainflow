@@ -76,7 +76,7 @@ export function Footer() {
   const { tagline, description, services, company, askAi, contact, copyright, compliance, social } = footerContent;
 
   return (
-    <footer id="footer" className="relative border-t border-mist-line bg-mist pt-12 pb-8 text-left lg:pt-17 lg:pb-9">
+    <footer id="footer" className="relative border-t border-mist-line bg-mist pt-12 pb-8 text-left max-sm:in-[body:has(#cookie-notice)]:pb-44 lg:pt-17 lg:pb-9">
       <div className="mx-auto max-w-[60rem] px-5 sm:px-10 lg:max-w-[90rem] lg:px-20">
         <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-[21.25rem_18.75rem_max-content_max-content] lg:justify-between lg:gap-10">
           <div>

@@ -470,6 +470,7 @@ export interface VideosPageContent {
     backgroundImage: string;
     buttonLabel: string;
     buttonHref: string;
+    secondaryCta: { label: string; href: string };
   };
   player: {
     closeLabel: string;

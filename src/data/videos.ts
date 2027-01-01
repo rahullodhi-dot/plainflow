@@ -48,6 +48,7 @@ export const videosPageContent: VideosPageContent = {
     backgroundImage: "/images/solutions/cta-bg.jpg",
     buttonLabel: "Book a demo",
     buttonHref: siteConfig.bookDemoHref,
+    secondaryCta: { label: "Explore the CFO guides", href: "/cfo-guides" },
   },
   player: {
     closeLabel: "Close video",
